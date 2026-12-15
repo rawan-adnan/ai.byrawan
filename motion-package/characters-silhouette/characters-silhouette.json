@@ -1,0 +1,81 @@
+{
+ "character": "silhouette",
+ "colors": [
+  "black",
+  "white"
+ ],
+ "actions": [
+  {
+   "id": "01-stand",
+   "name_ar": "واقف",
+   "duration": 2,
+   "loop": true
+  },
+  {
+   "id": "02-wave",
+   "name_ar": "بيسلّم",
+   "duration": 1,
+   "loop": true
+  },
+  {
+   "id": "03-walk",
+   "name_ar": "ماشي",
+   "duration": 1,
+   "loop": true
+  },
+  {
+   "id": "04-think",
+   "name_ar": "بيفكّر",
+   "duration": 2.4,
+   "loop": true
+  },
+  {
+   "id": "05-idea",
+   "name_ar": "إجتو فكرة",
+   "duration": 2.4,
+   "loop": true
+  },
+  {
+   "id": "06-point",
+   "name_ar": "بيشرح",
+   "duration": 3,
+   "loop": true
+  },
+  {
+   "id": "07-confused",
+   "name_ar": "محتار",
+   "duration": 2,
+   "loop": true
+  },
+  {
+   "id": "08-celebrate",
+   "name_ar": "فرحان",
+   "duration": 1,
+   "loop": true
+  },
+  {
+   "id": "09-laptop",
+   "name_ar": "عم يشتغل",
+   "duration": 1,
+   "loop": true
+  },
+  {
+   "id": "10-run",
+   "name_ar": "عم يركض",
+   "duration": 0.667,
+   "loop": true
+  },
+  {
+   "id": "11-carry",
+   "name_ar": "حامل صندوق",
+   "duration": 1,
+   "loop": true
+  },
+  {
+   "id": "12-tired",
+   "name_ar": "تعبان",
+   "duration": 3,
+   "loop": true
+  }
+ ]
+}
