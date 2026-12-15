@@ -16,12 +16,12 @@ label{display:block;font-weight:700;margin-bottom:4px}input{width:100%;height:48
 #hero{height:280px;display:grid;place-items:center;font-weight:900;font-size:clamp(44px,7vw,78px);overflow:hidden}
 @media(max-width:720px){header .in{grid-template-columns:minmax(0,1fr)}#hero{order:-1;height:190px}}
 </style>
-<header><div class="in"><div><h1>معرض الحركات</h1><p>67 حركة، 61 منهن معتمدين و6 جداد ناطرين حكمك بأول الصفحة. اكتب كلمتك وشوفها عالحركات</p><label for="w">كلمتك</label><input id="w" maxlength="22" placeholder="مثلا: مجاني" autocomplete="off"></div><div id="hero" aria-hidden="true"></div></div></header>
+<header><div class="in"><div><h1>معرض الحركات</h1><p>67 حركة معتمدة، كل وحدة إلها معنى. اكتب كلمتك وشوفها عالحركات</p><label for="w">كلمتك</label><input id="w" maxlength="22" placeholder="مثلا: مجاني" autocomplete="off"></div><div id="hero" aria-hidden="true"></div></div></header>
 <style>
 nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1.5px solid var(--ink)}nav .in{display:flex;gap:10px;padding-block:10px;align-items:center}
 #f{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none}#f button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:22px;background:none;font-weight:700}#f button[aria-pressed=true]{background:var(--ink);color:#fff}
 #q{width:220px;height:44px}@media(max-width:720px){nav .in{flex-direction:column;align-items:stretch}#q{width:100%}}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;padding-block:22px 110px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;padding-block:22px 40px}
 article{border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;content-visibility:auto;contain-intrinsic-size:270px 400px}
 .st{height:200px;width:100%;border:0;padding:0;display:grid;place-items:center;font-weight:900;overflow:hidden;background:var(--bg)}
 .tx{padding:12px 16px 14px;display:flex;flex-direction:column;gap:4px;flex:1}h2{margin:0;font-size:23px;font-weight:900;line-height:1.2}.tx p{margin:0;color:var(--mut);font-size:17px;line-height:1.4}
@@ -33,7 +33,7 @@ article{border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;backgro
 </style>
 <nav><div class="in"><div id="f" role="group" aria-label="العائلة"></div><input id="q" type="search" placeholder="فتّش بالمعنى: كسر، نمو" aria-label="فتّش بالمعنى"></div></nav>
 <main class="in"><div id="none" hidden>ما في حركة بهالمعنى لسا</div><div id="g"></div></main>
-<div id="bar"><div class="in"><span id="n" aria-live="polite"></span><button id="cp">انسخ القائمة</button></div></div>
+<div id="bar" hidden><div class="in"><span id="n" aria-live="polite"></span><button id="cp">انسخ القائمة</button></div></div>
 <script>/*! Motion units — pure functions of time, no dependencies.
  *  const m = Motion.mount(el, 'drop-in', { text:'كلمة', start:1.2 });
  *  m.seek(t)  → draws the frame for second t (any order, any time)
@@ -395,11 +395,11 @@ article{border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;backgro
 })(window);
 </script>
 <script>{
-const $=i=>document.getElementById(i),NEW=['pop-in', 'push-out', 'highlight-knock', 'page-turn', 'swipe-premium', 'camera-push'],isNew=m=>NEW.includes(m.id),all=Motion.meta().sort((a,b)=>isNew(b)-isNew(a)||b.catalog-a.catalog),BG={'دخول':'#e7e2fa','خروج':'#f7e6ec','تأكيد':'#e1edf4','تحوّل':'#e2f0e9','تتابع':'#f7f6f3','انتقال مشهد':'#e7e2fa','كاميرا':'#e1edf4'};
+const $=i=>document.getElementById(i),NEW=[],isNew=m=>NEW.includes(m.id),all=Motion.meta().sort((a,b)=>isNew(b)-isNew(a)||b.catalog-a.catalog),BG={'دخول':'#e7e2fa','خروج':'#f7e6ec','تأكيد':'#e1edf4','تحوّل':'#e2f0e9','تتابع':'#f7f6f3','انتقال مشهد':'#e7e2fa','كاميرا':'#e1edf4'};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let votes={};try{votes=JSON.parse(localStorage.getItem('motion-votes')||'{}')}catch(e){}
 let fam='الكل',word='';const inF=(m,f)=>f=='الكل'||(f=='بالكتالوج'?m.catalog:f=='زيادة'?!m.catalog:f=='جديد'?isNew(m):m.fam==f);
-$('f').innerHTML=['الكل','جديد','بالكتالوج','زيادة',...Object.keys(BG)].map(x=>`<button aria-pressed="${x=='الكل'}" data-f="${x}">${x} ${all.filter(m=>inF(m,x)).length}</button>`).join('');
+$('f').innerHTML=['الكل','بالكتالوج','زيادة',...Object.keys(BG)].map(x=>`<button aria-pressed="${x=='الكل'}" data-f="${x}">${x} ${all.filter(m=>inF(m,x)).length}</button>`).join('');
 $('g').innerHTML=all.map(m=>`<article id="m-${m.id}" data-id="${m.id}"><button class="st" style="--bg:${BG[m.fam]}" aria-label="عيد حركة ${m.ar}"><span class="h"></span></button><div class="tx"><h2>${m.ar}</h2><span class="mean">${m.mean.join('، ')}</span><p>${m.use}</p><span class="meta"><bdi dir="ltr" class="id">${m.id}</bdi> · ${m.catalog?'بالكتالوج '+m.priority:'زيادة عن الكتالوج'} · ${m.dur} ث</span>${isNew(m)?`<div class="v"><button class="y" data-v="y">بتعجبني</button><button class="n" data-v="n">لأ</button></div>`:`<span class="ok">معتمدة</span>`}</div></article>`).join('');
 const live=new Map(),cards=[...$('g').children];
 function size(m,t,st){const W=st.clientWidth-36,per={link:1,balance:1,merge:1,'focus-shift':1}[m.id];if(m.id=='verb-cascade')return 32;if(m.target=='scene')return 38;if(m.id=='conclusion-press')return Math.min(36,W/(t.length*.52+.5));if(m.id=='bar-grow')return 46;if(m.id=='keyword-grow')return Math.min(46,W/(t.length*.5+2));const n=t.length*.46+(per?(m.demo2.length*.46+2.6):.9);return Math.max(22,Math.min(m.items&&m.id!='orbit'?42:m.id=='orbit'?38:58,W/n))}

@@ -1,0 +1,652 @@
+[
+ {
+  "id": "paper-soft",
+  "name_ar": "ورق ناعم",
+  "family": "ورق",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "دافي",
+   "هادي",
+   "قصصي"
+  ],
+  "use": "قصة أو كلام شخصي، أي قالب بدو إحساس إنساني",
+  "text": "dark",
+  "min_contrast": 13.6,
+  "loop": 6,
+  "colors": {
+   "bg": "#f4f0e6",
+   "line": "#8d7f66",
+   "accent": "#776bb5",
+   "soft": "#fffdf7"
+  },
+  "preview": "previews/paper-soft.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "notebook-grid",
+  "name_ar": "دفتر مربعات",
+  "family": "ورق",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "شرح",
+   "هندسي",
+   "مرتب"
+  ],
+  "use": "هوية «دفتر المهندسة»: شرح وخطوات",
+  "text": "dark",
+  "min_contrast": 14.1,
+  "loop": 6,
+  "colors": {
+   "bg": "#f7f6f3",
+   "line": "#171720",
+   "accent": "#776bb5",
+   "soft": "#e7e2fa"
+  },
+  "preview": "previews/notebook-grid.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "notebook-lines",
+  "name_ar": "دفتر مسطّر",
+  "family": "ورق",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "كتابة",
+   "مذكرات",
+   "مدرسة"
+  ],
+  "use": "كلام مكتوب، اعترافات، ملاحظات. الهامش عاليمين متل الدفتر العربي",
+  "text": "dark",
+  "min_contrast": 13.7,
+  "loop": 6,
+  "colors": {
+   "bg": "#fcfbf8",
+   "line": "#8fb4cc",
+   "accent": "#e08aa4",
+   "soft": "#e1edf4"
+  },
+  "preview": "previews/notebook-lines.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "dot-wave",
+  "name_ar": "نقاط عم تتنفس",
+  "family": "ورق",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "تصميم",
+   "نضيف",
+   "هادي"
+  ],
+  "use": "مساحة تصميم، أدوات، شرح خفيف",
+  "text": "dark",
+  "min_contrast": 9.8,
+  "loop": 6,
+  "colors": {
+   "bg": "#e2f0e9",
+   "line": "#4f8a6d",
+   "accent": "#776bb5",
+   "soft": "#bcdccc"
+  },
+  "preview": "previews/dot-wave.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "blueprint",
+  "name_ar": "مخطط هندسي",
+  "family": "ورق",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "هندسة",
+   "تخطيط",
+   "بناء"
+  ],
+  "use": "كيف بينبنى شي، خطة، كواليس مشروع",
+  "text": "light",
+  "min_contrast": 7.5,
+  "loop": 8,
+  "colors": {
+   "bg": "#23408e",
+   "line": "#dfe8ff",
+   "accent": "#ffffff",
+   "soft": "#5f7fd0"
+  },
+  "preview": "previews/blueprint.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "grid-machine",
+  "name_ar": "جوا الآلة",
+  "family": "شبكة",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "تقني",
+   "كواليس",
+   "غامق"
+  ],
+  "use": "كواليس الـAI: شبكة غامقة وإشارات عم تمشي فيها",
+  "text": "light",
+  "min_contrast": 16.2,
+  "loop": 6,
+  "colors": {
+   "bg": "#171720",
+   "line": "#fcfbf8",
+   "accent": "#a99ce8",
+   "soft": "#776bb5"
+  },
+  "preview": "previews/grid-machine.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "grid-cells",
+  "name_ar": "مربعات بتضوي",
+  "family": "شبكة",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "نشاط",
+   "كود",
+   "مرح"
+  ],
+  "use": "نشاط، تقدّم، GitHub، أي شي بينبنى يوم ورا يوم",
+  "text": "dark",
+  "min_contrast": 12.3,
+  "loop": 6,
+  "colors": {
+   "bg": "#fcfbf8",
+   "line": "#d9d4ee",
+   "accent": "#b9aeea",
+   "soft": "#bcdccc"
+  },
+  "preview": "previews/grid-cells.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "contour",
+  "name_ar": "خطوط طبوغرافية",
+  "family": "شبكة",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "عمق",
+   "بحث",
+   "استكشاف"
+  ],
+  "use": "بحث، رحلة، شي عم ينكتشف",
+  "text": "dark",
+  "min_contrast": 12.6,
+  "loop": 6,
+  "colors": {
+   "bg": "#e1edf4",
+   "line": "#4b7d9c",
+   "accent": "#776bb5",
+   "soft": "#b9d6e7"
+  },
+  "preview": "previews/contour.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "film-grain",
+  "name_ar": "حبيبات فيلم",
+  "family": "فيلم",
+  "layer": "over",
+  "blend": "overlay",
+  "mood": [
+   "سينمائي",
+   "خام",
+   "قديم"
+  ],
+  "use": "طبقة فوق أي مشهد، بتشيل الإحساس الرقمي",
+  "text": "any",
+  "min_contrast": null,
+  "loop": 2,
+  "colors": {
+   "bg": "#808080",
+   "line": "#ffffff",
+   "accent": "#ffffff",
+   "soft": "#000000"
+  },
+  "preview": "previews/film-grain.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "film-scratches",
+  "name_ar": "خدوش وغبار",
+  "family": "فيلم",
+  "layer": "over",
+  "blend": null,
+  "mood": [
+   "أرشيف",
+   "ذكريات",
+   "قديم"
+  ],
+  "use": "ذكريات، قبل زمان، فلاش باك. بتنحط فوق المشهد",
+  "text": "any",
+  "min_contrast": null,
+  "loop": 4,
+  "colors": {
+   "bg": "#000000",
+   "line": "#fffaf0",
+   "accent": "#1b1612",
+   "soft": "#000000"
+  },
+  "preview": "previews/film-scratches.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "light-leak",
+  "name_ar": "تسريب ضو",
+  "family": "فيلم",
+  "layer": "over",
+  "blend": "screen",
+  "mood": [
+   "دفا",
+   "حنين",
+   "صيف"
+  ],
+  "use": "لمسة دافية بتمرق على طرف المشهد",
+  "text": "any",
+  "min_contrast": null,
+  "loop": 6,
+  "colors": {
+   "bg": "#000000",
+   "line": "#ffd08a",
+   "accent": "#ff7a4d",
+   "soft": "#ff5c8a"
+  },
+  "preview": "previews/light-leak.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "film-sepia",
+  "name_ar": "شاشة سينما قديمة",
+  "family": "فيلم",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "أرشيف",
+   "تاريخ",
+   "قصة"
+  ],
+  "use": "خلفية كاملة لقصة قديمة أو «كيف بلشت»",
+  "text": "dark",
+  "min_contrast": 7.4,
+  "loop": 4,
+  "colors": {
+   "bg": "#d9c49a",
+   "line": "#fff6df",
+   "accent": "#3a2a17",
+   "soft": "#efe0bd"
+  },
+  "preview": "previews/film-sepia.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "neon-horizon",
+  "name_ar": "أفق نيون",
+  "family": "نيون",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "سرعة",
+   "مستقبل",
+   "ألعاب"
+  ],
+  "use": "انطلاق، مستقبل، إعلان قوي",
+  "text": "light",
+  "min_contrast": 7.8,
+  "loop": 4,
+  "colors": {
+   "bg": "#0a0714",
+   "line": "#b15cff",
+   "accent": "#ff4fa3",
+   "soft": "#2a1350"
+  },
+  "preview": "previews/neon-horizon.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "neon-tubes",
+  "name_ar": "لمبات نيون",
+  "family": "نيون",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "ليل",
+   "جرأة",
+   "درامي"
+  ],
+  "use": "إطار ضو حوالين الكلام، بيرجف شوي متل النيون الحقيقي",
+  "text": "light",
+  "min_contrast": 16.7,
+  "loop": 6,
+  "colors": {
+   "bg": "#0d0b16",
+   "line": "#7b5cff",
+   "accent": "#ff4fa3",
+   "soft": "#35d6e8"
+  },
+  "preview": "previews/neon-tubes.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "neon-rain",
+  "name_ar": "مطر ضو",
+  "family": "نيون",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "بيانات",
+   "سرعة",
+   "ليل"
+  ],
+  "use": "بيانات عم تنزل، تحميل، شي عم يصير بالخلفية",
+  "text": "light",
+  "min_contrast": 12.5,
+  "loop": 6,
+  "colors": {
+   "bg": "#080a14",
+   "line": "#5b7bff",
+   "accent": "#b9b0ff",
+   "soft": "#35d6e8"
+  },
+  "preview": "previews/neon-rain.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "aurora",
+  "name_ar": "شفق",
+  "family": "نيون",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "حلم",
+   "غموض",
+   "هادي"
+  ],
+  "use": "افتتاحية أو جملة عميقة على خلفية غامقة",
+  "text": "light",
+  "min_contrast": 8.4,
+  "loop": 6,
+  "colors": {
+   "bg": "#0b0a17",
+   "line": "#6a4cff",
+   "accent": "#ff5fa8",
+   "soft": "#27c3c9"
+  },
+  "preview": "previews/aurora.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "crt",
+  "name_ar": "شاشة قديمة",
+  "family": "نيون",
+  "layer": "over",
+  "blend": null,
+  "mood": [
+   "غليتش",
+   "خلل",
+   "Y2K"
+  ],
+  "use": "خطوط شاشة وخلل خاطف فوق المشهد: غلط، اختراق، رجعة بالزمن",
+  "text": "any",
+  "min_contrast": null,
+  "loop": 4,
+  "colors": {
+   "bg": "#000000",
+   "line": "#35f0ff",
+   "accent": "#ff3d9a",
+   "soft": "#000000"
+  },
+  "preview": "previews/crt.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glass-ribbed",
+  "name_ar": "زجاج مضلّع",
+  "family": "زجاج",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "فخم",
+   "منتج",
+   "عصري"
+  ],
+  "use": "عرض منتج أو إعلان فخم",
+  "text": "dark",
+  "min_contrast": 7.9,
+  "loop": 6,
+  "colors": {
+   "bg": "#f3effc",
+   "line": "#a99ce8",
+   "accent": "#efa9c0",
+   "soft": "#a7cfe6"
+  },
+  "preview": "previews/glass-ribbed.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glass-drops",
+  "name_ar": "زجاج سائل",
+  "family": "زجاج",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "سائل",
+   "لعب",
+   "عصري"
+  ],
+  "use": "قالب Liquid Glass: فقاعات زجاج بتكبّر الي وراها",
+  "text": "dark",
+  "min_contrast": 8.9,
+  "loop": 6,
+  "colors": {
+   "bg": "#e9e4fb",
+   "line": "#8d7be0",
+   "accent": "#f0a3bd",
+   "soft": "#9fd3c3"
+  },
+  "preview": "previews/glass-drops.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glass-panels",
+  "name_ar": "ألواح زجاج",
+  "family": "زجاج",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "واجهات",
+   "تطبيق",
+   "نضيف"
+  ],
+  "use": "خلفية لواجهات وكروت تطبيق",
+  "text": "dark",
+  "min_contrast": 8.1,
+  "loop": 6,
+  "colors": {
+   "bg": "#dfe9f7",
+   "line": "#8f9cf0",
+   "accent": "#f2a9c4",
+   "soft": "#8fd0d8"
+  },
+  "preview": "previews/glass-panels.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "color-shift",
+  "name_ar": "ألوان سادة بتتبدل",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "بسيط",
+   "نضيف",
+   "باستيل"
+  ],
+  "use": "ريل كلام: كل جملة لون، بتبديل ناعم بموجة",
+  "text": "dark",
+  "min_contrast": 14.1,
+  "loop": 8,
+  "colors": {
+   "bg": "#e7e2fa",
+   "line": "#e1edf4",
+   "accent": "#f7e6ec",
+   "soft": "#e2f0e9"
+  },
+  "preview": "previews/color-shift.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "halftone",
+  "name_ar": "نقط طباعة",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "كوميك",
+   "جريء",
+   "مرح"
+  ],
+  "use": "هوك مرح أو كوميدي",
+  "text": "dark",
+  "min_contrast": 14.6,
+  "loop": 4,
+  "colors": {
+   "bg": "#fde7a8",
+   "line": "#f08a5d",
+   "accent": "#f08a5d",
+   "soft": "#fff5d6"
+  },
+  "preview": "previews/halftone.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "memphis",
+  "name_ar": "أشكال ملونة",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "مرح",
+   "طاقة",
+   "إعلان"
+  ],
+  "use": "إعلان أو محتوى خفيف فيه طاقة",
+  "text": "dark",
+  "min_contrast": 7.3,
+  "loop": 6,
+  "colors": {
+   "bg": "#fcfbf8",
+   "line": "#171720",
+   "accent": "#ff7a6b",
+   "soft": "#ffd45c"
+  },
+  "preview": "previews/memphis.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "rays",
+  "name_ar": "أشعة بتدور",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "إعلان",
+   "احتفال",
+   "كشف"
+  ],
+  "use": "كشف أو إعلان، الكلمة بالنص",
+  "text": "dark",
+  "min_contrast": 13.3,
+  "loop": 6,
+  "colors": {
+   "bg": "#f7e6ec",
+   "line": "#efcbd8",
+   "accent": "#e7a9bf",
+   "soft": "#fff7fa"
+  },
+  "preview": "previews/rays.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "waves",
+  "name_ar": "موج طبقات",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "هادي",
+   "انسياب",
+   "طبيعة"
+  ],
+  "use": "كلام هادي، والموج تحت بيخلي المشهد عايش",
+  "text": "dark",
+  "min_contrast": 14.1,
+  "loop": 6,
+  "colors": {
+   "bg": "#eef5fa",
+   "line": "#b9d6e7",
+   "accent": "#8fb9d4",
+   "soft": "#d6e8f2"
+  },
+  "preview": "previews/waves.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "dust",
+  "name_ar": "غبار بالضو",
+  "family": "أشكال",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "عمق",
+   "سحر",
+   "هادي"
+  ],
+  "use": "افتتاحية هادية فيها عمق",
+  "text": "light",
+  "min_contrast": 13.6,
+  "loop": 8,
+  "colors": {
+   "bg": "#201c33",
+   "line": "#cfc6f5",
+   "accent": "#a99ce8",
+   "soft": "#3a3260"
+  },
+  "preview": "previews/dust.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ }
+]
