@@ -1,0 +1,1212 @@
+[
+ {
+  "id": "drop-in",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "نزول من فوق",
+  "meaning": [
+   "نزول",
+   "وصول",
+   "تثبيت"
+  ],
+  "use": "كلمة بتوصل وبتثبت بمكانها، بداية جملة",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.75,
+  "t_impact": 0.3,
+  "preview": "previews/drop-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "push-in-right",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "دفشة من اليمين",
+  "meaning": [
+   "دخول",
+   "إضافة",
+   "تالي"
+  ],
+  "use": "الكلمة الجاية بالجملة، ماشية مع اتجاه القراية",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.7,
+  "t_impact": 0.34,
+  "preview": "previews/push-in-right.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "push-in-left",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "دفشة من اليسار",
+  "meaning": [
+   "رجوع",
+   "عكس",
+   "مقاطعة"
+  ],
+  "use": "فكرة معاكسة، رجوع، أو مقاطعة",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.7,
+  "t_impact": 0.34,
+  "preview": "previews/push-in-left.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "rise-in",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "طلوع من تحت السطر",
+  "meaning": [
+   "كشف",
+   "طلوع",
+   "بداية"
+  ],
+  "use": "عنوان أو سطر كامل بهدوء",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.6,
+  "t_impact": 0.12,
+  "preview": "previews/rise-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "zoom-in-from-dot",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "تكبير من نقطة",
+  "meaning": [
+   "ظهور",
+   "ولادة",
+   "تكبير"
+  ],
+  "use": "شي جديد بيظهر من العدم",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.5,
+  "t_impact": 0.2,
+  "preview": "previews/zoom-in-from-dot.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "slam",
+  "in_catalog": false,
+  "priority": null,
+  "family": "دخول",
+  "name_ar": "خبطة تقيلة",
+  "meaning": [
+   "قوة",
+   "صدمة",
+   "خلاصة"
+  ],
+  "use": "أقوى كلمة بالريل، مرة أو مرتين بالكتير",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.8,
+  "t_impact": 0.22,
+  "preview": "previews/slam.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "stamp-in",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "تأكيد",
+  "name_ar": "ختم",
+  "meaning": [
+   "اعتماد",
+   "تأكيد",
+   "رسمي"
+  ],
+  "use": "حكم نهائي: معتمد، مرفوض، مجاني",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.6,
+  "t_impact": 0.2,
+  "preview": "previews/stamp-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "letters-fall",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "دخول",
+  "name_ar": "أحرف بتنزل",
+  "meaning": [
+   "بناء",
+   "ترتيب",
+   "نزول"
+  ],
+  "use": "كلمة بتنبنى قدام المشاهد",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1,
+  "t_impact": 0.2,
+  "preview": "previews/letters-fall.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "letters-rise",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "دخول",
+  "name_ar": "أحرف بتطلع",
+  "meaning": [
+   "طلوع",
+   "نمو",
+   "حماس"
+  ],
+  "use": "نمو أو تفاؤل، كلمة قصيرة",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1,
+  "t_impact": 0.1,
+  "preview": "previews/letters-rise.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "type-in",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "دخول",
+  "name_ar": "كتابة",
+  "meaning": [
+   "كتابة",
+   "برومبت",
+   "طلب"
+  ],
+  "use": "برومبت، رسالة، أو أي شي عم ينكتب",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.3,
+  "t_impact": 0,
+  "preview": "previews/type-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "zoom-cam",
+  "in_catalog": false,
+  "priority": null,
+  "family": "دخول",
+  "name_ar": "تقريب عالكاميرا",
+  "meaning": [
+   "تقريب",
+   "سرعة",
+   "تركيز"
+  ],
+  "use": "نقلة لتفصيل مهم",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.6,
+  "t_impact": 0.28,
+  "preview": "previews/zoom-cam.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "flip-in",
+  "in_catalog": false,
+  "priority": null,
+  "family": "دخول",
+  "name_ar": "قلبة لقدام",
+  "meaning": [
+   "كشف",
+   "وجه تاني",
+   "تغيير"
+  ],
+  "use": "كشف جواب كان مخبّى",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.8,
+  "t_impact": 0.22,
+  "preview": "previews/flip-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "scatter-gather",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "دخول",
+  "name_ar": "تجميع من الفوضى",
+  "meaning": [
+   "تجميع",
+   "ترتيب",
+   "حل"
+  ],
+  "use": "من فوضى لنظام، حل مشكلة",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.05,
+  "t_impact": 0.8,
+  "preview": "previews/scatter-gather.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "focus-in",
+  "in_catalog": false,
+  "priority": null,
+  "family": "دخول",
+  "name_ar": "وضوح تدريجي",
+  "meaning": [
+   "وضوح",
+   "فهم",
+   "هدوء"
+  ],
+  "use": "لحظة فهم، أو جملة هادية بلا صوت",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.9,
+  "t_impact": 0.5,
+  "preview": "previews/focus-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "weight",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "الكلمة بتتقل",
+  "meaning": [
+   "أهمية",
+   "وزن",
+   "تأكيد"
+  ],
+  "use": "الكلمة الي عليها نبرة الصوت (بدو خط variable)",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.55,
+  "t_impact": 0.1,
+  "preview": "previews/weight.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "stretch-release",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "تحوّل",
+  "name_ar": "مطّ وإفلات",
+  "meaning": [
+   "طول",
+   "كتير",
+   "مبالغة"
+  ],
+  "use": "كلمة بتنمط بالصوت: كتييير، طويييل",
+  "target": "any",
+  "phase": "emph",
+  "duration": 1.05,
+  "t_impact": 0.42,
+  "preview": "previews/stretch-release.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "press",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "كبسة زر",
+  "meaning": [
+   "كبسة",
+   "فعل",
+   "CTA"
+  ],
+  "use": "زر، أمر مباشر، احفظ وتابعني",
+  "target": "any",
+  "phase": "emph",
+  "duration": 0.6,
+  "t_impact": 0.1,
+  "preview": "previews/press.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "heartbeat",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "نبضة قلب",
+  "meaning": [
+   "حياة",
+   "شعور",
+   "حب"
+  ],
+  "use": "كلمة فيها شعور",
+  "target": "any",
+  "phase": "emph",
+  "duration": 1,
+  "t_impact": 0.08,
+  "preview": "previews/heartbeat.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "wave",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "موجة بتمرق",
+  "meaning": [
+   "حركة",
+   "استمرار",
+   "انسياب"
+  ],
+  "use": "شي شغّال أو عم يتحمّل",
+  "target": "text",
+  "phase": "emph",
+  "duration": 1.1,
+  "t_impact": 0.1,
+  "preview": "previews/wave.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "marker",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "قلم تحديد",
+  "meaning": [
+   "تمييز",
+   "مهم",
+   "تحديد"
+  ],
+  "use": "تمييز كلمة جوا جملة",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.5,
+  "t_impact": 0.05,
+  "preview": "previews/marker.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "underline",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "خط مستقيم تحت",
+  "meaning": [
+   "تأكيد",
+   "تمييز"
+  ],
+  "use": "تأكيد هادي. الخط مستقيم دايما (قاعدة روان)",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.45,
+  "t_impact": 0.05,
+  "preview": "previews/underline.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "circle",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "دايرة بالإيد",
+  "meaning": [
+   "تمييز",
+   "اختيار",
+   "هون"
+  ],
+  "use": "اختيار شي من بين أشياء، توقيع دفتر المهندسة",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.65,
+  "t_impact": 0.05,
+  "preview": "previews/circle.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "shake",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "رجفة",
+  "meaning": [
+   "خطر",
+   "غلط",
+   "رفض"
+  ],
+  "use": "خطأ أو تحذير",
+  "target": "any",
+  "phase": "emph",
+  "duration": 0.65,
+  "t_impact": 0.02,
+  "preview": "previews/shake.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "swing",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "معلّقة وعم تتمرجح",
+  "meaning": [
+   "انتظار",
+   "معلّق",
+   "تردد"
+  ],
+  "use": "شي لسا ما انحسم",
+  "target": "any",
+  "phase": "emph",
+  "duration": 2,
+  "t_impact": 0.1,
+  "preview": "previews/swing.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "strike",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "شطب",
+  "meaning": [
+   "إلغاء",
+   "رفض",
+   "مش هيك"
+  ],
+  "use": "شي ملغي أو مش صحيح",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.55,
+  "t_impact": 0.08,
+  "preview": "previews/strike.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "lens",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "عدسة بتفتش",
+  "meaning": [
+   "بحث",
+   "فحص",
+   "تدقيق"
+  ],
+  "use": "بحث، قراية، أو تدقيق بملف",
+  "target": "text",
+  "phase": "emph",
+  "duration": 1.7,
+  "t_impact": 0.1,
+  "preview": "previews/lens.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "light-on",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "ضو بيشعل",
+  "meaning": [
+   "فكرة",
+   "تشغيل",
+   "إلهام"
+  ],
+  "use": "تشغيل ميزة أو لحظة إلهام",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.9,
+  "t_impact": 0.1,
+  "preview": "previews/light-on.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "frame-lock",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تأكيد",
+  "name_ar": "قفل الهدف",
+  "meaning": [
+   "هدف",
+   "دقة",
+   "تحديد"
+  ],
+  "use": "تحديد شي بالضبط، أو كلمة لازم تنحفظ",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.6,
+  "t_impact": 0.3,
+  "preview": "previews/frame-lock.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "crack",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تحوّل",
+  "name_ar": "كسر",
+  "meaning": [
+   "كسر",
+   "فشل",
+   "خربت"
+  ],
+  "use": "شي انكسر، خطة فشلت، قاعدة انكسرت",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.7,
+  "t_impact": 0.12,
+  "preview": "previews/crack.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "shrink-away",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "خروج",
+  "name_ar": "تصغير واختفاء",
+  "meaning": [
+   "تصغير",
+   "اختفاء",
+   "قلّة"
+  ],
+  "use": "شي بيقل أو بيروح",
+  "target": "any",
+  "phase": "exit",
+  "duration": 0.4,
+  "t_impact": 0.05,
+  "preview": "previews/shrink-away.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "fade-dim",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "خروج",
+  "name_ar": "انبهات",
+  "meaning": [
+   "تراجع",
+   "خلفية",
+   "أقل أهمية"
+  ],
+  "use": "كلمة بترجع لورا لحتى يبين غيرها",
+  "target": "any",
+  "phase": "state",
+  "duration": 0.4,
+  "t_impact": 0,
+  "preview": "previews/fade-dim.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "hinge-fall",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "انفكت ووقعت",
+  "meaning": [
+   "سقوط",
+   "فشل",
+   "انهيار"
+  ],
+  "use": "فشل مضحك أو شي ما صمد",
+  "target": "any",
+  "phase": "exit",
+  "duration": 1.35,
+  "t_impact": 0.05,
+  "preview": "previews/hinge-fall.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "evaporate",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "تبخّر",
+  "meaning": [
+   "ضياع",
+   "نسيان",
+   "هدر"
+  ],
+  "use": "توكنز، وقت، أو معلومة عم تضيع",
+  "target": "text",
+  "phase": "exit",
+  "duration": 1.2,
+  "t_impact": 0,
+  "preview": "previews/evaporate.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "cut",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "قص",
+  "meaning": [
+   "قص",
+   "اختصار",
+   "فصل"
+  ],
+  "use": "اختصار أو حذف",
+  "target": "any",
+  "phase": "exit",
+  "duration": 0.8,
+  "t_impact": 0.14,
+  "preview": "previews/cut.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "erase",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "مسح بالممحاة",
+  "meaning": [
+   "مسح",
+   "حذف",
+   "من جديد"
+  ],
+  "use": "حذف أو بداية من جديد",
+  "target": "any",
+  "phase": "exit",
+  "duration": 0.85,
+  "t_impact": 0.05,
+  "preview": "previews/erase.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "explode",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "انفجار",
+  "meaning": [
+   "انفجار",
+   "انتشار",
+   "زيادة"
+  ],
+  "use": "انتشار، ترند، أو تفكيك",
+  "target": "text",
+  "phase": "exit",
+  "duration": 0.9,
+  "t_impact": 0.16,
+  "preview": "previews/explode.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "domino",
+  "in_catalog": false,
+  "priority": null,
+  "family": "خروج",
+  "name_ar": "دومينو",
+  "meaning": [
+   "تسلسل",
+   "نتيجة",
+   "انهيار"
+  ],
+  "use": "غلطة بتجر غلطة، سبب ونتيجة",
+  "target": "text",
+  "phase": "state",
+  "duration": 1.25,
+  "t_impact": 0.1,
+  "preview": "previews/domino.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "fly-by",
+  "in_catalog": true,
+  "priority": "P2",
+  "family": "خروج",
+  "name_ar": "مرّت جنب الكاميرا",
+  "meaning": [
+   "سرعة",
+   "عبور",
+   "انتقال"
+  ],
+  "use": "نقلة من مشهد لمشهد عبر الكلمة",
+  "target": "any",
+  "phase": "exit",
+  "duration": 0.5,
+  "t_impact": 0.3,
+  "preview": "previews/fly-by.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "flip-turn",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تحوّل",
+  "name_ar": "تبديل بقلبة",
+  "meaning": [
+   "تبديل",
+   "قبل وبعد",
+   "تصحيح"
+  ],
+  "use": "كلمة بتصير كلمة تانية",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.7,
+  "t_impact": 0.2,
+  "preview": "previews/flip-turn.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "swap-roll",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تحوّل",
+  "name_ar": "تبديل بدفشة",
+  "meaning": [
+   "تبديل",
+   "تحديث",
+   "تالي"
+  ],
+  "use": "نسخة جديدة بتدفش القديمة",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.6,
+  "t_impact": 0.1,
+  "preview": "previews/swap-roll.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "focus-shift",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تتابع",
+  "name_ar": "نقل التركيز",
+  "meaning": [
+   "مقارنة",
+   "اختيار",
+   "انتقال"
+  ],
+  "use": "تنقّل بين خيارين",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.6,
+  "t_impact": 0.08,
+  "preview": "previews/focus-shift.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "merge",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "اندماج",
+  "meaning": [
+   "جمع",
+   "اندماج",
+   "سوا"
+  ],
+  "use": "شيين بيصيروا شي واحد",
+  "target": "text",
+  "phase": "enter",
+  "duration": 0.95,
+  "t_impact": 0.4,
+  "preview": "previews/merge.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "link",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "خط ربط",
+  "meaning": [
+   "ربط",
+   "اتصال",
+   "إرسال"
+  ],
+  "use": "ربط أداتين أو سبب بنتيجة",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.2,
+  "t_impact": 0.15,
+  "preview": "previews/link.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "balance",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "ميزان",
+  "meaning": [
+   "مقارنة",
+   "أفضلية",
+   "فرق"
+  ],
+  "use": "مين أتقل بالمقارنة. الأولى (يمين) بتربح",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.7,
+  "t_impact": 0.45,
+  "preview": "previews/balance.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "stack-in",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "دخول",
+  "name_ar": "تكديس كروت",
+  "meaning": [
+   "تراكم",
+   "إضافة",
+   "كمية"
+  ],
+  "use": "أشياء بتتجمع فوق بعض",
+  "target": "items",
+  "phase": "enter",
+  "duration": 1.5,
+  "t_impact": 0.24,
+  "preview": "previews/stack-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "list-build",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تتابع",
+  "name_ar": "قائمة بتنعلّم",
+  "meaning": [
+   "خطوات",
+   "إنجاز",
+   "قائمة"
+  ],
+  "use": "خطوات أو متطلبات، كل وحدة بتنعلّم",
+  "target": "items",
+  "phase": "enter",
+  "duration": 2,
+  "t_impact": 0.1,
+  "preview": "previews/list-build.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "fan",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "مروحة كروت",
+  "meaning": [
+   "خيارات",
+   "تنوّع",
+   "عرض"
+  ],
+  "use": "كذا خيار بنفس الوقت",
+  "target": "items",
+  "phase": "enter",
+  "duration": 0.95,
+  "t_impact": 0.25,
+  "preview": "previews/fan.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "orbit",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "مدار حوالين الفكرة",
+  "meaning": [
+   "نظام",
+   "محور",
+   "سياق"
+  ],
+  "use": "فكرة بالنص وكل شي بيدور حواليها",
+  "target": "items",
+  "phase": "enter",
+  "duration": 3,
+  "t_impact": 0.2,
+  "preview": "previews/orbit.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "count-up",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تحوّل",
+  "name_ar": "عدّاد",
+  "meaning": [
+   "رقم",
+   "نتيجة",
+   "نمو"
+  ],
+  "use": "رقم حقيقي مع مصدره عالشاشة",
+  "target": "number",
+  "phase": "enter",
+  "duration": 1.3,
+  "t_impact": 1.05,
+  "preview": "previews/count-up.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "progress",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "شريط تحميل",
+  "meaning": [
+   "تحميل",
+   "تقدّم",
+   "وقت"
+  ],
+  "use": "شغل عم يصير، أو نسبة",
+  "target": "any",
+  "phase": "enter",
+  "duration": 1.5,
+  "t_impact": 0.15,
+  "preview": "previews/progress.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "bars",
+  "in_catalog": false,
+  "priority": null,
+  "family": "تتابع",
+  "name_ar": "أعمدة بتكبر",
+  "meaning": [
+   "نمو",
+   "زيادة",
+   "أرباح"
+  ],
+  "use": "نمو بالشعور، مش بيانات حقيقية",
+  "target": "any",
+  "phase": "enter",
+  "duration": 1.2,
+  "t_impact": 0.1,
+  "preview": "previews/bars.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "press-land",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تأكيد",
+  "name_ar": "وصول بكبسة",
+  "meaning": [
+   "وصول مهم",
+   "قرار"
+  ],
+  "use": "عنصر مهم بيوصل بكبسة وحدة حاسمة",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.55,
+  "t_impact": 0.12,
+  "preview": "previews/press-land.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "keyword-grow",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تأكيد",
+  "name_ar": "الكلمة المفتاحية بتكبر",
+  "meaning": [
+   "هاي هي الكلمة",
+   "تركيز",
+   "أهمية"
+  ],
+  "use": "الكلمة المهمة بتكبر وبتتلون وباقي السطر بيهدا. key = رقم الكلمة أو نصها",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.6,
+  "t_impact": 0.1,
+  "preview": "previews/keyword-grow.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "dot-track",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تأكيد",
+  "name_ar": "نقطة بتلحق الكلام",
+  "meaning": [
+   "تتبع الصوت",
+   "إرشاد العين"
+  ],
+  "use": "نقطة بتوقف عند الكلمة المنقالة. times = توقيت كل كلمة",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.9,
+  "t_impact": 0,
+  "preview": "previews/dot-track.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "morph-word",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "تحوّل",
+  "name_ar": "كلمة بتصير كلمة",
+  "meaning": [
+   "تحوّل معنى",
+   "استبدال"
+  ],
+  "use": "كلمة بتتحول لكلمة تانية بنفس المكان، حرف لحرف",
+  "target": "text",
+  "phase": "state",
+  "duration": 0.8,
+  "t_impact": 0.56,
+  "preview": "previews/morph-word.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "bar-grow",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "تحوّل",
+  "name_ar": "شريط بيكبر مع الرقم",
+  "meaning": [
+   "مقارنة",
+   "تقدم",
+   "رقم"
+  ],
+  "use": "رقم حقيقي مع شريطه. بلا % لازم value بين 0 و1",
+  "target": "number",
+  "phase": "enter",
+  "duration": 1.3,
+  "t_impact": 1.05,
+  "preview": "previews/bar-grow.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "word-by-word",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تتابع",
+  "name_ar": "كلمة كلمة",
+  "meaning": [
+   "كلام بينقال هلأ"
+  ],
+  "use": "كابشن مع الصوت، أول كلمة عاليمين. times = توقيت كل كلمة، key = الكلمة الحاملة",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.7,
+  "t_impact": 0,
+  "preview": "previews/word-by-word.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "verb-cascade",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "تتابع",
+  "name_ar": "شلال أفعال",
+  "meaning": [
+   "تعداد أفعال",
+   "إنجاز"
+  ],
+  "use": "أفعال ورا بعض بنفس الإيقاع",
+  "target": "items",
+  "phase": "enter",
+  "duration": 1.75,
+  "t_impact": 0,
+  "preview": "previews/verb-cascade.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "scene-rise",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "انتقال مشهد",
+  "name_ar": "مشهد بيطلع",
+  "meaning": [
+   "تقدم",
+   "فصل جديد"
+  ],
+  "use": "المشهد الجديد بيطلع والقديم بيروح. from وto ممكن يكونوا عناصر كاملة، وsize بالـem",
+  "target": "scene",
+  "phase": "state",
+  "duration": 0.85,
+  "t_impact": 0.1,
+  "preview": "previews/scene-rise.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "conclusion-press",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "انتقال مشهد",
+  "name_ar": "كبسة الخلاصة",
+  "meaning": [
+   "خلاصة",
+   "قفل"
+  ],
+  "use": "كل شي بيهدا والجملة الأخيرة بتثبت بكبستين",
+  "target": "text",
+  "phase": "state",
+  "duration": 1.1,
+  "t_impact": 0.42,
+  "preview": "previews/conclusion-press.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "outro-lock",
+  "in_catalog": true,
+  "priority": "P0",
+  "family": "انتقال مشهد",
+  "name_ar": "قفل الختام",
+  "meaning": [
+   "نهاية",
+   "توقيع"
+  ],
+  "use": "الاسم وزر المتابعة بآخر لقطة. img = رابط الصورة الرسمية",
+  "target": "text",
+  "phase": "enter",
+  "duration": 1.5,
+  "t_impact": 0.62,
+  "preview": "previews/outro-lock.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ }
+]
