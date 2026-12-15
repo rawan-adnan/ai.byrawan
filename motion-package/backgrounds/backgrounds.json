@@ -21,7 +21,7 @@
    "soft": "#fffdf7"
   },
   "preview": "previews/paper-soft.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -46,7 +46,7 @@
    "soft": "#e7e2fa"
   },
   "preview": "previews/notebook-grid.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -71,7 +71,7 @@
    "soft": "#e1edf4"
   },
   "preview": "previews/notebook-lines.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -96,7 +96,7 @@
    "soft": "#bcdccc"
   },
   "preview": "previews/dot-wave.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -121,7 +121,7 @@
    "soft": "#5f7fd0"
   },
   "preview": "previews/blueprint.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -146,7 +146,7 @@
    "soft": "#776bb5"
   },
   "preview": "previews/grid-machine.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -171,7 +171,7 @@
    "soft": "#bcdccc"
   },
   "preview": "previews/grid-cells.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -196,7 +196,7 @@
    "soft": "#b9d6e7"
   },
   "preview": "previews/contour.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -221,7 +221,7 @@
    "soft": "#000000"
   },
   "preview": "previews/film-grain.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -246,7 +246,7 @@
    "soft": "#000000"
   },
   "preview": "previews/film-scratches.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -271,7 +271,7 @@
    "soft": "#ff5c8a"
   },
   "preview": "previews/light-leak.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -296,7 +296,7 @@
    "soft": "#efe0bd"
   },
   "preview": "previews/film-sepia.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -321,7 +321,7 @@
    "soft": "#2a1350"
   },
   "preview": "previews/neon-horizon.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -346,7 +346,7 @@
    "soft": "#35d6e8"
   },
   "preview": "previews/neon-tubes.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -371,7 +371,7 @@
    "soft": "#35d6e8"
   },
   "preview": "previews/neon-rain.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -396,7 +396,7 @@
    "soft": "#27c3c9"
   },
   "preview": "previews/aurora.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -421,7 +421,7 @@
    "soft": "#000000"
   },
   "preview": "previews/crt.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -446,7 +446,7 @@
    "soft": "#a7cfe6"
   },
   "preview": "previews/glass-ribbed.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -471,7 +471,7 @@
    "soft": "#9fd3c3"
   },
   "preview": "previews/glass-drops.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -496,7 +496,7 @@
    "soft": "#8fd0d8"
   },
   "preview": "previews/glass-panels.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -521,7 +521,7 @@
    "soft": "#e2f0e9"
   },
   "preview": "previews/color-shift.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -546,7 +546,7 @@
    "soft": "#fff5d6"
   },
   "preview": "previews/halftone.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -571,7 +571,7 @@
    "soft": "#ffd45c"
   },
   "preview": "previews/memphis.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -596,7 +596,7 @@
    "soft": "#fff7fa"
   },
   "preview": "previews/rays.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -621,7 +621,7 @@
    "soft": "#d6e8f2"
   },
   "preview": "previews/waves.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -646,7 +646,7 @@
    "soft": "#3a3260"
   },
   "preview": "previews/dust.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  }
 ]
