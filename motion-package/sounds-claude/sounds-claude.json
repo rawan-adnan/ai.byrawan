@@ -1,0 +1,48 @@
+[
+ {
+  "file": "count-up.wav",
+  "name": "عدّ-كليك-بلاستيك",
+  "movements": [
+   "count-up",
+   "bar-grow"
+  ],
+  "use": "رقم بيعدّ وبيوقف عند الرقم الحقيقي",
+  "expresses": [
+   "عدّ",
+   "رقم",
+   "نمو",
+   "دليل"
+  ],
+  "grade": "أساسي (اقتراح، القرار لميلو)",
+  "duration": 1.3,
+  "t_impact": 1.05,
+  "approved": true,
+  "approved_by": "روان",
+  "approved_on": "2026-12-15",
+  "source": "مولّد بالكود من دوال هوية الصوت، بلا عينات خارجية",
+  "license": "أصلي",
+  "audition_id": "count_a"
+ },
+ {
+  "file": "morph-word.wav",
+  "name": "تحوّل-قطعة-بتركب",
+  "movements": [
+   "morph-word"
+  ],
+  "use": "كلمة بتصير كلمة تانية بنفس المكان",
+  "expresses": [
+   "تحوّل",
+   "استبدال",
+   "تركيب"
+  ],
+  "grade": "أساسي (اقتراح، القرار لميلو)",
+  "duration": 0.85,
+  "t_impact": 0.56,
+  "approved": true,
+  "approved_by": "روان",
+  "approved_on": "2026-12-15",
+  "source": "مولّد بالكود من دوال هوية الصوت، بلا عينات خارجية",
+  "license": "أصلي",
+  "audition_id": "morph_c"
+ }
+]
