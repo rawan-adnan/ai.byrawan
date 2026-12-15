@@ -16,7 +16,7 @@
   "duration": 0.75,
   "t_impact": 0.3,
   "preview": "previews/drop-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -36,7 +36,7 @@
   "duration": 0.7,
   "t_impact": 0.34,
   "preview": "previews/push-in-right.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -56,7 +56,7 @@
   "duration": 0.7,
   "t_impact": 0.34,
   "preview": "previews/push-in-left.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -76,7 +76,7 @@
   "duration": 0.6,
   "t_impact": 0.12,
   "preview": "previews/rise-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -96,7 +96,7 @@
   "duration": 0.5,
   "t_impact": 0.2,
   "preview": "previews/zoom-in-from-dot.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -116,7 +116,7 @@
   "duration": 0.8,
   "t_impact": 0.22,
   "preview": "previews/slam.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -136,7 +136,7 @@
   "duration": 0.6,
   "t_impact": 0.2,
   "preview": "previews/stamp-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -156,7 +156,7 @@
   "duration": 1,
   "t_impact": 0.2,
   "preview": "previews/letters-fall.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -176,7 +176,7 @@
   "duration": 1,
   "t_impact": 0.1,
   "preview": "previews/letters-rise.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -196,7 +196,7 @@
   "duration": 1.3,
   "t_impact": 0,
   "preview": "previews/type-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -216,7 +216,7 @@
   "duration": 0.6,
   "t_impact": 0.28,
   "preview": "previews/zoom-cam.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -236,7 +236,7 @@
   "duration": 0.8,
   "t_impact": 0.22,
   "preview": "previews/flip-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -256,7 +256,7 @@
   "duration": 1.05,
   "t_impact": 0.8,
   "preview": "previews/scatter-gather.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -276,7 +276,7 @@
   "duration": 0.9,
   "t_impact": 0.5,
   "preview": "previews/focus-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -296,7 +296,7 @@
   "duration": 0.55,
   "t_impact": 0.1,
   "preview": "previews/weight.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -316,7 +316,7 @@
   "duration": 1.05,
   "t_impact": 0.42,
   "preview": "previews/stretch-release.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -336,7 +336,7 @@
   "duration": 0.6,
   "t_impact": 0.1,
   "preview": "previews/press.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -356,7 +356,7 @@
   "duration": 1,
   "t_impact": 0.08,
   "preview": "previews/heartbeat.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -376,7 +376,7 @@
   "duration": 1.1,
   "t_impact": 0.1,
   "preview": "previews/wave.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -396,7 +396,7 @@
   "duration": 0.5,
   "t_impact": 0.05,
   "preview": "previews/marker.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -415,7 +415,7 @@
   "duration": 0.45,
   "t_impact": 0.05,
   "preview": "previews/underline.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -435,7 +435,7 @@
   "duration": 0.65,
   "t_impact": 0.05,
   "preview": "previews/circle.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -455,7 +455,7 @@
   "duration": 0.65,
   "t_impact": 0.02,
   "preview": "previews/shake.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -475,7 +475,7 @@
   "duration": 2,
   "t_impact": 0.1,
   "preview": "previews/swing.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -495,7 +495,7 @@
   "duration": 0.55,
   "t_impact": 0.08,
   "preview": "previews/strike.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -515,7 +515,7 @@
   "duration": 1.7,
   "t_impact": 0.1,
   "preview": "previews/lens.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -535,7 +535,7 @@
   "duration": 0.9,
   "t_impact": 0.1,
   "preview": "previews/light-on.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -555,7 +555,7 @@
   "duration": 0.6,
   "t_impact": 0.3,
   "preview": "previews/frame-lock.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -575,7 +575,7 @@
   "duration": 0.7,
   "t_impact": 0.12,
   "preview": "previews/crack.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -595,7 +595,7 @@
   "duration": 0.4,
   "t_impact": 0.05,
   "preview": "previews/shrink-away.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -615,7 +615,7 @@
   "duration": 0.4,
   "t_impact": 0,
   "preview": "previews/fade-dim.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -635,7 +635,7 @@
   "duration": 1.35,
   "t_impact": 0.05,
   "preview": "previews/hinge-fall.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -655,7 +655,7 @@
   "duration": 1.2,
   "t_impact": 0,
   "preview": "previews/evaporate.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -675,7 +675,7 @@
   "duration": 0.8,
   "t_impact": 0.14,
   "preview": "previews/cut.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -695,7 +695,7 @@
   "duration": 0.85,
   "t_impact": 0.05,
   "preview": "previews/erase.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -715,7 +715,7 @@
   "duration": 0.9,
   "t_impact": 0.16,
   "preview": "previews/explode.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -735,7 +735,7 @@
   "duration": 1.25,
   "t_impact": 0.1,
   "preview": "previews/domino.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -755,7 +755,7 @@
   "duration": 0.5,
   "t_impact": 0.3,
   "preview": "previews/fly-by.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -775,7 +775,7 @@
   "duration": 0.7,
   "t_impact": 0.2,
   "preview": "previews/flip-turn.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -795,7 +795,7 @@
   "duration": 0.6,
   "t_impact": 0.1,
   "preview": "previews/swap-roll.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -815,7 +815,7 @@
   "duration": 0.6,
   "t_impact": 0.08,
   "preview": "previews/focus-shift.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -835,7 +835,7 @@
   "duration": 0.95,
   "t_impact": 0.4,
   "preview": "previews/merge.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -855,7 +855,7 @@
   "duration": 1.2,
   "t_impact": 0.15,
   "preview": "previews/link.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -875,7 +875,7 @@
   "duration": 1.7,
   "t_impact": 0.45,
   "preview": "previews/balance.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -895,7 +895,7 @@
   "duration": 1.5,
   "t_impact": 0.24,
   "preview": "previews/stack-in.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -915,7 +915,7 @@
   "duration": 2,
   "t_impact": 0.1,
   "preview": "previews/list-build.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -935,7 +935,7 @@
   "duration": 0.95,
   "t_impact": 0.25,
   "preview": "previews/fan.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -955,7 +955,7 @@
   "duration": 3,
   "t_impact": 0.2,
   "preview": "previews/orbit.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -975,7 +975,7 @@
   "duration": 1.3,
   "t_impact": 1.05,
   "preview": "previews/count-up.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -995,7 +995,7 @@
   "duration": 1.5,
   "t_impact": 0.15,
   "preview": "previews/progress.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1015,7 +1015,7 @@
   "duration": 1.2,
   "t_impact": 0.1,
   "preview": "previews/bars.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1034,7 +1034,7 @@
   "duration": 0.55,
   "t_impact": 0.12,
   "preview": "previews/press-land.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1054,7 +1054,7 @@
   "duration": 0.6,
   "t_impact": 0.1,
   "preview": "previews/keyword-grow.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1073,7 +1073,7 @@
   "duration": 1.9,
   "t_impact": 0,
   "preview": "previews/dot-track.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1092,7 +1092,7 @@
   "duration": 0.8,
   "t_impact": 0.56,
   "preview": "previews/morph-word.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1112,7 +1112,7 @@
   "duration": 1.3,
   "t_impact": 1.05,
   "preview": "previews/bar-grow.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1130,7 +1130,7 @@
   "duration": 1.7,
   "t_impact": 0,
   "preview": "previews/word-by-word.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1149,7 +1149,7 @@
   "duration": 1.75,
   "t_impact": 0,
   "preview": "previews/verb-cascade.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1168,7 +1168,7 @@
   "duration": 0.85,
   "t_impact": 0.1,
   "preview": "previews/scene-rise.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1187,7 +1187,7 @@
   "duration": 1.1,
   "t_impact": 0.42,
   "preview": "previews/conclusion-press.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -1206,6 +1206,121 @@
   "duration": 1.5,
   "t_impact": 0.62,
   "preview": "previews/outro-lock.mp4",
+  "approved": true,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "pop-in",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "دخول",
+  "name_ar": "طلوع فجأة",
+  "meaning": [
+   "ظهور مفاجئ",
+   "منتج"
+  ],
+  "use": "عنصر بيطلع فجأة بحجمه الكامل، منتج أو مفاجأة",
+  "target": "any",
+  "phase": "enter",
+  "duration": 0.55,
+  "t_impact": 0.03,
+  "preview": "previews/pop-in.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "push-out",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "خروج",
+  "name_ar": "دفشة لبرا",
+  "meaning": [
+   "إزاحة",
+   "استبدال"
+  ],
+  "use": "عنصر بينزاح برا الشاشة. بيطلع مع اتجاه القراية، وdir بيعكسه",
+  "target": "any",
+  "phase": "exit",
+  "duration": 0.55,
+  "t_impact": 0.16,
+  "preview": "previews/push-out.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "highlight-knock",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "تأكيد",
+  "name_ar": "طقطقة تمييز",
+  "meaning": [
+   "انتبه هون",
+   "تمييز"
+  ],
+  "use": "دقتين على عنصر موجود أصلا",
+  "target": "any",
+  "phase": "emph",
+  "duration": 0.75,
+  "t_impact": 0.05,
+  "preview": "previews/highlight-knock.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "page-turn",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "انتقال مشهد",
+  "name_ar": "قلبة صفحة",
+  "meaning": [
+   "قصة",
+   "فصل",
+   "ورقي"
+  ],
+  "use": "قلبة بين فكرتين، وبتقلب متل الكتاب العربي: الكعب عاليمين",
+  "target": "scene",
+  "phase": "state",
+  "duration": 0.95,
+  "t_impact": 0.2,
+  "preview": "previews/page-turn.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "swipe-premium",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "انتقال مشهد",
+  "name_ar": "سوايب ناعم",
+  "meaning": [
+   "انتقال منتج",
+   "نعومة"
+  ],
+  "use": "سحبة ناعمة بين لقطتين. الجديدة بتيجي من اليسار متل السوايب العربي، وdir بيعكسه",
+  "target": "scene",
+  "phase": "state",
+  "duration": 0.9,
+  "t_impact": 0.1,
+  "preview": "previews/swipe-premium.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "camera-push",
+  "in_catalog": true,
+  "priority": "P1",
+  "family": "كاميرا",
+  "name_ar": "الكاميرا بتقرّب",
+  "meaning": [
+   "اقتراب",
+   "تركيز متزايد"
+  ],
+  "use": "تقريب هادي عالعنصر. depth:false بيشيل نقاط العمق",
+  "target": "any",
+  "phase": "state",
+  "duration": 2,
+  "t_impact": 1.6,
+  "preview": "previews/camera-push.mp4",
   "approved": null,
   "source": "كود أصلي"
  }

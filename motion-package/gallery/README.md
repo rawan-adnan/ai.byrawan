@@ -1,6 +1,6 @@
 # معرض مكتبة Motion
 
-من كلود، 2026-12-15. 61 حركة: 29 من «كتالوج مكتبة Motion v1» بنفس الـid، و32 زيادة. **ولا حركة معتمدة لسا، الحكم لروان.**
+من كلود، 2026-12-15. 67 حركة: 35 من «كتالوج مكتبة Motion v1» بنفس الـid، و32 زيادة. **روان اعتمدت 61 حركة (2026-12-15). الـ6 الجداد من P1 ناطرين حكمها:** `pop-in`، `push-out`، `highlight-knock`، `page-turn`، `swipe-premium`، `camera-push`.
 
 - `index.html`: المعرض الحي، ملف واحد بيفتح بالمتصفح
 - `motion.js`: كود الحركات، بلا مكتبات خارجية
@@ -11,24 +11,18 @@
 
 | عائلة | موجود | ناقص |
 |---|---|---|
-| دخول | `drop-in` (P0)، `push-in-right` (P0)، `push-in-left` (P0)، `rise-in` (P0)، `zoom-in-from-dot` (P0)، `letters-fall` (P1)، `letters-rise` (P1)، `scatter-gather` (P1)، `stack-in` (P0)، `type-in` (P1) | `pop-in` (P1)، `slide-paper-in` (P2) |
-| خروج | `shrink-away` (P0)، `fade-dim` (P0)، `fly-by` (P2) | `push-out` (P1)، `fold-away` (P2) |
-| تأكيد وتركيز | `press-land` (P0)، `keyword-grow` (P0)، `dot-track` (P0)، `stamp-in` (P1) | `highlight-knock` (P1)، `staple-fix` (P2)، `sparkle-detail` (P2) |
+| دخول | `drop-in` (P0)، `push-in-right` (P0)، `push-in-left` (P0)، `rise-in` (P0)، `zoom-in-from-dot` (P0)، `letters-fall` (P1)، `letters-rise` (P1)، `scatter-gather` (P1)، `stack-in` (P0)، `type-in` (P1)، `pop-in` (P1) | `slide-paper-in` (P2) |
+| خروج | `shrink-away` (P0)، `fade-dim` (P0)، `push-out` (P1)، `fly-by` (P2) | `fold-away` (P2) |
+| تأكيد وتركيز | `press-land` (P0)، `keyword-grow` (P0)، `dot-track` (P0)، `highlight-knock` (P1)، `stamp-in` (P1) | `staple-fix` (P2)، `sparkle-detail` (P2) |
 | تحوّل | `stretch-release` (P1)، `flip-turn` (P0)، `morph-word` (P1)، `count-up` (P0)، `bar-grow` (P1) | `drawer-reveal` (P2)، `envelope-reveal` (P2) |
 | تتابع وبناء | `word-by-word` (P0)، `verb-cascade` (P0)، `list-build` (P0)، `focus-shift` (P0) | `paper-shuffle-sort` (P2) |
-| انتقال مشهد | `scene-rise` (P0)، `conclusion-press` (P0)، `outro-lock` (P0) | `page-turn` (P1)، `swipe-premium` (P1)، `curtain-reveal` (P2)، `whip-pass` (P2) |
-| كاميرا | ولا شي | `camera-push` (P1)، `camera-drift` (P2)، `hover-float` (P2) |
+| انتقال مشهد | `scene-rise` (P0)، `page-turn` (P1)، `swipe-premium` (P1)، `conclusion-press` (P0)، `outro-lock` (P0) | `curtain-reveal` (P2)، `whip-pass` (P2) |
+| كاميرا | `camera-push` (P1) | `camera-drift` (P2)، `hover-float` (P2) |
 
-## الناقص (17)
+## الناقص (11)
 
 | id | أولوية | الحركة |
 |---|---|---|
-| `pop-in` | P1 | عنصر بيطلع فجأة بحجمه الكامل |
-| `push-out` | P1 | عنصر بينزاح برا الشاشة بدفشة |
-| `highlight-knock` | P1 | طقطقة تمييز على عنصر موجود أصلًا |
-| `page-turn` | P1 | قلبة صفحة بين فكرتين |
-| `swipe-premium` | P1 | سوايب ناعم بين لقطتين |
-| `camera-push` | P1 | الكاميرا بتقرب على العنصر بهدوء |
 | `slide-paper-in` | P2 | كلمة بتنزل وبتنزلق لمكانها متل ورقة |
 | `fold-away` | P2 | ورقة أو بطاقة بتنطوى وبتتخزن |
 | `staple-fix` | P2 | تثبيت عنصر بمكانه نهائيًا |
@@ -41,9 +35,9 @@
 | `camera-drift` | P2 | انزياح بطيء بيخلي المشهد عايش بلا حدث |
 | `hover-float` | P2 | عنصر بيطفو وبيتحرك حركة صغيرة مستمرة |
 
-## الزيادة (32)، مش بالكتالوج
+## الزيادة (32)، معتمدة من روان ومش بالكتالوج
 
-بدها قرار: تنضاف للكتالوج أو تنشال.
+**لميلو:** بدها تنضاف للكتالوج وينربط كل وحدة بصوت.
 
 | id | الحركة | المعنى |
 |---|---|---|
@@ -85,7 +79,7 @@
 - الكود ما فيه ولا رقم صوت. الربط من الكتالوج شغلك
 - كل وحدة بترجّع `cue`: ‏`start` و`impact` و`end` بالثواني. ذروة الصوت بتنزل على `impact`
 - `Motion.countTicks` فيها توقيت تيكات `count-up` و`bar-grow`
-- صوت العدّ وصوت تحوّل الكلمة ناطرين حكم روان، ومش بهالفولدر
+- صوت العدّ وصوت تحوّل الكلمة معتمدين، وموجودين بـ`../sounds-claude`
 
 ## الاستعمال
 
