@@ -92,6 +92,7 @@
     const W = host.clientWidth, H = host.clientHeight; if (!W || !H) throw new Error('The stage needs a size before mount');
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative'; host.style.overflow = 'hidden';
     [A, B].forEach(e => e && !own.has(e) && own.set(e, e.style.opacity));
+    [A, B].forEach(e => e && e.setAttribute('data-layout-allow-occlusion', '')); /* a scene being covered is the point */
     const keep = new Map([A, B].filter(Boolean).map(e => [e, e.style.cssText]));
     const ov = document.createElement('canvas'); ov.width = W; ov.height = H; ov.setAttribute('aria-hidden', 'true'); ov.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;visibility:hidden'; host.append(ov);
     const bk = document.createElement('div'); bk.style.cssText = 'position:absolute;inset:0;z-index:0;visibility:hidden'; host.prepend(bk);
@@ -119,5 +120,5 @@
     root.addEventListener('hf-seek', e => go(e.detail.time)); go(0); return go;
   };
   const meta = () => Object.values(defs).map(({ make, ...m }) => m);
-  root.Transition = { mount, drive, meta, defs, find: x => meta().filter(m => m.ar.includes(x) || m.mean.some(y => y.includes(x))), version: '0.1.0' };
+  root.Transition = { mount, drive, meta, defs, find: x => meta().filter(m => m.ar.includes(x) || m.mean.some(y => y.includes(x))), version: '0.1.1' };
 })(window);

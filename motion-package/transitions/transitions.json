@@ -13,7 +13,7 @@
   "t_impact": 0.275,
   "in_catalog": true,
   "preview": "previews/whip-pass.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -31,7 +31,7 @@
   "t_impact": 0.375,
   "in_catalog": false,
   "preview": "previews/zoom-through.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -49,7 +49,7 @@
   "t_impact": 0.35,
   "in_catalog": false,
   "preview": "previews/spin-whirl.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -66,7 +66,7 @@
   "t_impact": 0.45,
   "in_catalog": false,
   "preview": "previews/cube-turn.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -84,7 +84,7 @@
   "t_impact": 0.3,
   "in_catalog": false,
   "preview": "previews/glitch-cut.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -102,7 +102,7 @@
   "t_impact": 0.45,
   "in_catalog": false,
   "preview": "previews/tv-switch.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -120,7 +120,7 @@
   "t_impact": 0.55,
   "in_catalog": false,
   "preview": "previews/liquid-warp.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -138,7 +138,7 @@
   "t_impact": 0.14,
   "in_catalog": false,
   "preview": "previews/flash-cut.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -156,7 +156,7 @@
   "t_impact": 0.45,
   "in_catalog": false,
   "preview": "previews/blur-melt.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -174,7 +174,7 @@
   "t_impact": 0.5,
   "in_catalog": false,
   "preview": "previews/film-burn.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -192,7 +192,7 @@
   "t_impact": 0.425,
   "in_catalog": false,
   "preview": "previews/neon-wipe.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -210,7 +210,7 @@
   "t_impact": 0.475,
   "in_catalog": false,
   "preview": "previews/color-wipe.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -228,7 +228,7 @@
   "t_impact": 0.32,
   "in_catalog": false,
   "preview": "previews/iris.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -246,7 +246,7 @@
   "t_impact": 0.495,
   "in_catalog": false,
   "preview": "previews/ink-spread.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -264,7 +264,7 @@
   "t_impact": 0.5,
   "in_catalog": false,
   "preview": "previews/tiles.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -282,7 +282,7 @@
   "t_impact": 0.45,
   "in_catalog": false,
   "preview": "previews/blinds.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -300,7 +300,7 @@
   "t_impact": 0.4,
   "in_catalog": false,
   "preview": "previews/paper-tear.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -317,7 +317,7 @@
   "t_impact": 0.585,
   "in_catalog": true,
   "preview": "previews/curtain-reveal.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -335,7 +335,7 @@
   "t_impact": 0.42,
   "in_catalog": false,
   "preview": "previews/eye-blink.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -352,7 +352,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/glitch-hit.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -370,7 +370,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/shake-hit.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -387,7 +387,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/flash-hit.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -404,7 +404,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/zoom-punch.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -422,7 +422,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/rgb-split.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -439,7 +439,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/glow-pulse.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -457,7 +457,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/water-wobble.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -474,7 +474,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/focus-pull.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -492,7 +492,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/photo-snap.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  },
  {
@@ -510,7 +510,7 @@
   "t_impact": 0.0,
   "in_catalog": false,
   "preview": "previews/spotlight.mp4",
-  "approved": null,
+  "approved": true,
   "source": "كود أصلي"
  }
 ]
