@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8"><title>Character example</title><link rel="stylesheet" href="../../identity/fonts.css"><style>
+body{margin:0}#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:beiruti;--m-ink:#171720;--m-paper:#fcfbf8;--m-head:#f4f1e6;--m-accent:#b23a68;--m-soft:#efcbd8;background:radial-gradient(circle,#d3cdb9 2.6px,transparent 3px) 0 0/54px 54px #f4f1e6}
+.e{position:absolute}.t{left:60px;right:60px;top:250px;text-align:center;font-size:104px;font-weight:700;color:#171720}.t span{display:inline-block}
+</style></head><body><div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="10" data-width="1080" data-height="1920"><div class="e t"><span id="a"></span></div><div class="e t"><span id="b"></span></div><div class="e t"><span id="d"></span></div><div class="e" id="c" style="left:190px;top:520px;width:700px"></div></div>
+<script src="../../gallery/motion.js"></script><script src="../characters.js"></script><script>
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.scene=document.fonts.load('700 40px beiruti','كلمة').then(()=>{
+ Characters.mount('#c',{ground:940,actions:[{at:0,do:'walk',x:0.01,for:.01},{at:.02,do:'walk',x:-230,for:1.3},{at:1.4,do:'think'},{at:3.1,do:'walk',x:0,for:1.1},{at:4.3,do:'idea'},{at:6.2,do:'happy'},{at:7.8,do:'sign',text:'جرّبها'}]});
+ Motion.drive([Motion.mount('#a','drop-in',{text:'كيف ابدا؟',start:1.5}),Motion.mount('#b','pop-in',{text:'لقيتها',start:4.6})]);
+ const s=[['a',0,4.1],['b',4.5,7.6]],f=t=>s.forEach(([i,x,y])=>document.getElementById(i).parentNode.style.opacity=t>=x&&t<y?1:0);addEventListener('hf-seek',e=>f(e.detail.time));f(0);
+});
+</script></body></html>
