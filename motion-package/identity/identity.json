@@ -3,6 +3,7 @@
   {
    "id": "beiruti",
    "name": "بيروتي",
+   "label": "Beiruti",
    "group": "واضح",
    "mood": [
     "عصري",
@@ -20,6 +21,7 @@
   {
    "id": "cairo",
    "name": "القاهرة",
+   "label": "Cairo",
    "group": "واضح",
    "mood": [
     "رسمي",
@@ -37,6 +39,7 @@
   {
    "id": "tajawal",
    "name": "تجوال",
+   "label": "Tajawal",
    "group": "واضح",
    "mood": [
     "خفيف",
@@ -54,6 +57,7 @@
   {
    "id": "almarai",
    "name": "المراعي",
+   "label": "Almarai",
    "group": "واضح",
    "mood": [
     "مألوف",
@@ -71,6 +75,7 @@
   {
    "id": "ibm-plex-sans-arabic",
    "name": "IBM Plex",
+   "label": "IBM Plex Sans Arabic",
    "group": "واضح",
    "mood": [
     "تقني",
@@ -88,6 +93,7 @@
   {
    "id": "readex-pro",
    "name": "Readex",
+   "label": "Readex Pro",
    "group": "واضح",
    "mood": [
     "سهل القراية",
@@ -105,6 +111,7 @@
   {
    "id": "alexandria",
    "name": "الإسكندرية",
+   "label": "Alexandria",
    "group": "واضح",
    "mood": [
     "عريض",
@@ -122,6 +129,7 @@
   {
    "id": "rubik",
    "name": "روبيك",
+   "label": "Rubik",
    "group": "واضح",
    "mood": [
     "مدوّر",
@@ -139,6 +147,7 @@
   {
    "id": "zain",
    "name": "زين",
+   "label": "Zain",
    "group": "واضح",
    "mood": [
     "ناعم",
@@ -156,6 +165,7 @@
   {
    "id": "changa",
    "name": "تشانغا",
+   "label": "Changa",
    "group": "واضح",
    "mood": [
     "مربّع",
@@ -173,6 +183,7 @@
   {
    "id": "lalezar",
    "name": "لاليزار",
+   "label": "Lalezar",
    "group": "جريء",
    "mood": [
     "ملصق",
@@ -190,6 +201,7 @@
   {
    "id": "kufam",
    "name": "كوفام",
+   "label": "Kufam",
    "group": "جريء",
    "mood": [
     "هندسي",
@@ -207,6 +219,7 @@
   {
    "id": "rakkas",
    "name": "رقّاص",
+   "label": "Rakkas",
    "group": "جريء",
    "mood": [
     "أفيش",
@@ -224,6 +237,7 @@
   {
    "id": "badeen-display",
    "name": "بادين",
+   "label": "Badeen Display",
    "group": "جريء",
    "mood": [
     "ضخم",
@@ -241,6 +255,7 @@
   {
    "id": "oi",
    "name": "أوي",
+   "label": "Oi",
    "group": "جريء",
    "mood": [
     "سمين",
@@ -258,6 +273,7 @@
   {
    "id": "amiri",
    "name": "أميري",
+   "label": "Amiri",
    "group": "قصصي",
    "mood": [
     "كلاسيكي",
@@ -275,6 +291,7 @@
   {
    "id": "markazi-text",
    "name": "مركزي",
+   "label": "Markazi Text",
    "group": "قصصي",
    "mood": [
     "صحفي",
@@ -292,6 +309,7 @@
   {
    "id": "noto-naskh-arabic",
    "name": "نسخ",
+   "label": "Noto Naskh Arabic",
    "group": "قصصي",
    "mood": [
     "رسمي",
@@ -309,6 +327,7 @@
   {
    "id": "el-messiri",
    "name": "المسيري",
+   "label": "El Messiri",
    "group": "قصصي",
    "mood": [
     "أنيق",
@@ -326,6 +345,7 @@
   {
    "id": "aref-ruqaa",
    "name": "رقعة",
+   "label": "Aref Ruqaa",
    "group": "قصصي",
    "mood": [
     "خط إيد",
@@ -343,6 +363,7 @@
   {
    "id": "gulzar",
    "name": "نستعليق",
+   "label": "Gulzar",
    "group": "قصصي",
    "mood": [
     "شاعري",
@@ -360,6 +381,7 @@
   {
    "id": "lemonada",
    "name": "ليمونادة",
+   "label": "Lemonada",
    "group": "مرح",
    "mood": [
     "منعش",
@@ -377,6 +399,7 @@
   {
    "id": "marhey",
    "name": "مرحي",
+   "label": "Marhey",
    "group": "مرح",
    "mood": [
     "لعوب",
@@ -394,6 +417,7 @@
   {
    "id": "baloo-bhaijaan-2",
    "name": "بالو",
+   "label": "Baloo Bhaijaan 2",
    "group": "مرح",
    "mood": [
     "مدوّر",
@@ -411,6 +435,7 @@
   {
    "id": "playpen-sans-arabic",
    "name": "قلم وورقة",
+   "label": "Playpen Sans Arabic",
    "group": "مرح",
    "mood": [
     "خط إيد",
@@ -428,6 +453,7 @@
   {
    "id": "cairo-play",
    "name": "القاهرة ملوّن",
+   "label": "Cairo Play",
    "group": "مرح",
    "mood": [
     "ملوّن",
@@ -445,6 +471,7 @@
   {
    "id": "reem-kufi-fun",
    "name": "ريم مرح",
+   "label": "Reem Kufi Fun",
    "group": "مرح",
    "mood": [
     "قلوب",
@@ -462,6 +489,7 @@
   {
    "id": "reem-kufi",
    "name": "ريم كوفي",
+   "label": "Reem Kufi",
    "group": "خاص",
    "mood": [
     "فني",
@@ -479,6 +507,7 @@
   {
    "id": "handjet",
    "name": "بكسل",
+   "label": "Handjet",
    "group": "خاص",
    "mood": [
     "ريترو",
@@ -496,6 +525,7 @@
   {
    "id": "blaka",
    "name": "بلاكا",
+   "label": "Blaka",
    "group": "خاص",
    "mood": [
     "ميتال",
@@ -513,6 +543,7 @@
   {
    "id": "qahiri",
    "name": "قاهري",
+   "label": "Qahiri",
    "group": "خاص",
    "mood": [
     "كوفي قديم",
@@ -530,6 +561,7 @@
   {
    "id": "vibes",
    "name": "فايبز",
+   "label": "Vibes",
    "group": "خاص",
    "mood": [
     "رفيع",
