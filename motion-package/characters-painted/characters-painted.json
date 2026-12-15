@@ -1,0 +1,270 @@
+{
+ "character": "painted",
+ "people": [
+  {
+   "id": "hijab",
+   "name_ar": "المحجبة",
+   "background": "#a99ce8",
+   "rest_mood": "side-eye"
+  },
+  {
+   "id": "beard",
+   "name_ar": "الملتحي",
+   "background": "#f4c95d",
+   "rest_mood": "shocked"
+  },
+  {
+   "id": "teta",
+   "name_ar": "التيتا",
+   "background": "#eda3bd",
+   "rest_mood": "suspicious"
+  },
+  {
+   "id": "mustache",
+   "name_ar": "أبو شوارب",
+   "background": "#8fc4e6",
+   "rest_mood": "smug"
+  },
+  {
+   "id": "coffee",
+   "name_ar": "بنت القهوة",
+   "background": "#9fd3ba",
+   "rest_mood": "tired"
+  },
+  {
+   "id": "hoodie",
+   "name_ar": "أبو الهودي",
+   "background": "#262238",
+   "rest_mood": "nervous"
+  }
+ ],
+ "options": [
+  "who",
+  "start",
+  "end",
+  "action",
+  "actions",
+  "bg",
+  "talk"
+ ],
+ "actions": [
+  {
+   "id": "rest",
+   "name_ar": "طبعه",
+   "family": "حالات",
+   "meaning": [
+    "عادي",
+    "أساسي"
+   ],
+   "use": "أول ظهور للشخصية، كل واحد بطبعه",
+   "duration": 3,
+   "t_impact": 0.2
+  },
+  {
+   "id": "stand",
+   "name_ar": "هادي",
+   "family": "حالات",
+   "meaning": [
+    "عادي",
+    "انتظار"
+   ],
+   "use": "بين تعبيرين، أو عم يسمع",
+   "duration": 2.6,
+   "t_impact": 0.1
+  },
+  {
+   "id": "talk",
+   "name_ar": "بيحكي",
+   "family": "حالات",
+   "meaning": [
+    "شرح",
+    "حكي"
+   ],
+   "use": "عم يشرح أو يرد. مع صوت حقيقي مرّر talk",
+   "duration": 2.6,
+   "t_impact": 0.1
+  },
+  {
+   "id": "think",
+   "name_ar": "بيفكّر",
+   "family": "حالات",
+   "meaning": [
+    "تفكير",
+    "سؤال"
+   ],
+   "use": "سؤال أو قرار",
+   "duration": 2.6,
+   "t_impact": 0.35
+  },
+  {
+   "id": "happy",
+   "name_ar": "فرحان",
+   "family": "مشاعر",
+   "meaning": [
+    "فرح",
+    "نجاح"
+   ],
+   "use": "زبطت، أو نتيجة حلوة",
+   "duration": 1.8,
+   "t_impact": 0.2
+  },
+  {
+   "id": "laugh",
+   "name_ar": "بيضحك",
+   "family": "مشاعر",
+   "meaning": [
+    "ضحك",
+    "مزح"
+   ],
+   "use": "نكتة أو شي مضحك",
+   "duration": 1.8,
+   "t_impact": 0.2
+  },
+  {
+   "id": "sad",
+   "name_ar": "زعلان",
+   "family": "مشاعر",
+   "meaning": [
+    "زعل",
+    "خيبة"
+   ],
+   "use": "ما زبطت، أو خسارة",
+   "duration": 2.4,
+   "t_impact": 0.35
+  },
+  {
+   "id": "angry",
+   "name_ar": "معصّب",
+   "family": "مشاعر",
+   "meaning": [
+    "غضب",
+    "إزعاج"
+   ],
+   "use": "شي مزعج أو غلط عم يتكرر",
+   "duration": 1.8,
+   "t_impact": 0.25
+  },
+  {
+   "id": "shocked",
+   "name_ar": "مصدوم",
+   "family": "مشاعر",
+   "meaning": [
+    "صدمة",
+    "مفاجأة"
+   ],
+   "use": "خبر أو رقم ما كان متوقع",
+   "duration": 2,
+   "t_impact": 0.15
+  },
+  {
+   "id": "nervous",
+   "name_ar": "متوتر",
+   "family": "مشاعر",
+   "meaning": [
+    "توتر",
+    "ورطة"
+   ],
+   "use": "ورطة، أو غلطة عم تتخبّى",
+   "duration": 2.4,
+   "t_impact": 0.25
+  },
+  {
+   "id": "tired",
+   "name_ar": "تعبان",
+   "family": "مشاعر",
+   "meaning": [
+    "إرهاق",
+    "ملل",
+    "نعس"
+   ],
+   "use": "آخر الليل، أو شغل متكرر",
+   "duration": 3.4,
+   "t_impact": 0.5
+  },
+  {
+   "id": "side-eye",
+   "name_ar": "مش مقتنع",
+   "family": "مواقف",
+   "meaning": [
+    "شك",
+    "يا سلام"
+   ],
+   "use": "كلام كبير ما بيتصدّق",
+   "duration": 2.6,
+   "t_impact": 0.3
+  },
+  {
+   "id": "suspicious",
+   "name_ar": "مشكّك",
+   "family": "مواقف",
+   "meaning": [
+    "مراقبة",
+    "في شي غلط"
+   ],
+   "use": "شي مش مزبوط أو مصدر مشبوه",
+   "duration": 2.8,
+   "t_impact": 0.35
+  },
+  {
+   "id": "smug",
+   "name_ar": "واثق زيادة",
+   "family": "مواقف",
+   "meaning": [
+    "ثقة",
+    "قلتلك"
+   ],
+   "use": "قلتلك من الأول، أو تفاخر",
+   "duration": 2.6,
+   "t_impact": 0.3
+  },
+  {
+   "id": "yes",
+   "name_ar": "اي",
+   "family": "مواقف",
+   "meaning": [
+    "موافقة",
+    "صح"
+   ],
+   "use": "تأكيد أو جواب صح",
+   "duration": 1.6,
+   "t_impact": 0.2
+  },
+  {
+   "id": "no",
+   "name_ar": "لا",
+   "family": "مواقف",
+   "meaning": [
+    "لا",
+    "غلط",
+    "ممنوع"
+   ],
+   "use": "شي لازم ما ينعمل",
+   "duration": 1.6,
+   "t_impact": 0.2
+  },
+  {
+   "id": "wave",
+   "name_ar": "بيسلّم",
+   "family": "مواقف",
+   "meaning": [
+    "مرحبا",
+    "وداع"
+   ],
+   "use": "مرحبا أو وداع",
+   "duration": 2,
+   "t_impact": 0.35
+  },
+  {
+   "id": "point-up",
+   "name_ar": "بيأشّر لفوق",
+   "family": "مواقف",
+   "meaning": [
+    "فوق",
+    "العنوان"
+   ],
+   "use": "تأشير على الجملة الي فوق راسه",
+   "duration": 2,
+   "t_impact": 0.35
+  }
+ ]
+}
