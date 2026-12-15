@@ -201,7 +201,7 @@
   def('merge', { ar: 'اندماج', fam: 'علاقة', mean: ['جمع', 'اندماج', 'سوا'], phase: 'enter', target: 'text', dur: .95, impact: .4, demo: 'كلود', demo2: 'إنت', use: 'شيين بيصيروا شي واحد' },
     c => { const { a, b } = c.pair(.5), h = mk(c.box, ABS + `inset:-.1em -.4em -.16em;border-radius:1em;background:${SOFT};z-index:-1`), d = mk(c.box, ABS + `left:${f(c.gapX)}em;top:54%;width:.22em;height:.22em;margin:-.11em;border-radius:50%;background:${ACC}`); return p => { const u = k(p, 0, .4, E.in2), q = ring(p, .4, 2.6, 8) * (p >= .4); set(a, { x: 3.4 * (1 - u) + .12 * q, o: k(p, 0, .1) }); set(b, { x: -3.4 * (1 - u) - .12 * q, o: k(p, 0, .1) }); set(d, { s: k(p, .4, .62, E.back) }); set(h, { sx: k(p, .42, .8, E.back), sy: k(p, .42, .6), o: p < .42 ? 0 : 1 }); }; });
   def('link', { ar: 'خط ربط', fam: 'علاقة', mean: ['ربط', 'اتصال', 'إرسال'], phase: 'enter', target: 'text', dur: 1.2, impact: .15, demo: 'فكرتك', demo2: 'كلود', use: 'ربط أداتين أو سبب بنتيجة' },
-    c => { const { a, b, A, B } = c.pair(1.9);[a, b].forEach(e => { mk(e, ABS + `inset:-.04em -.28em -.12em;${CARD}z-index:-1`); }); const x0 = B.x + B.w + .34, len = A.x - .34 - x0, l = mk(c.box, ABS + `left:${f(x0)}em;top:56%;width:${f(len)}em;height:.07em;border-radius:.04em;background:${ACC};transform-origin:100% 50%`), d = mk(c.box, ABS + `left:${f(x0)}em;top:56%;width:.28em;height:.28em;margin:-.105em -.14em;border-radius:50%;background:${ACC}`); return p => { set(a, { s: k(p, 0, .3, E.back), o: k(p, 0, .05) }); const u = k(p, .3, .78, E.io3); set(l, { sx: u }); set(d, { x: len * (1 - u), s: p < .3 ? 0 : 1 - k(p, .78, .95) }); set(b, { s: k(p, .74, 1.1, E.back), o: p < .74 ? 0 : 1 }); }; });
+    c => { const { a, b, A, B } = c.pair(1.9);[a, b].forEach(e => { e.style.color = INK; mk(e, ABS + `inset:-.04em -.28em -.12em;${CARD}z-index:-1`); }); const x0 = B.x + B.w + .34, len = A.x - .34 - x0, l = mk(c.box, ABS + `left:${f(x0)}em;top:56%;width:${f(len)}em;height:.07em;border-radius:.04em;background:${ACC};transform-origin:100% 50%`), d = mk(c.box, ABS + `left:${f(x0)}em;top:56%;width:.28em;height:.28em;margin:-.105em -.14em;border-radius:50%;background:${ACC}`); return p => { set(a, { s: k(p, 0, .3, E.back), o: k(p, 0, .05) }); const u = k(p, .3, .78, E.io3); set(l, { sx: u }); set(d, { x: len * (1 - u), s: p < .3 ? 0 : 1 - k(p, .78, .95) }); set(b, { s: k(p, .74, 1.1, E.back), o: p < .74 ? 0 : 1 }); }; });
   def('balance', { ar: 'ميزان', fam: 'علاقة', mean: ['مقارنة', 'أفضلية', 'فرق'], phase: 'enter', target: 'text', dur: 1.7, impact: .45, demo: 'الجودة', demo2: 'السرعة', use: 'مين أتقل بالمقارنة. الأولى (يمين) بتربح' },
     c => { const { a, b, A, B } = c.pair(1.1), W = c.PW, bm = mk(c.box, ABS + `left:-.3em;width:${f(W + .6)}em;top:118%;height:.09em;border-radius:.05em;background:${INK}`), t = svg(c.box, `left:${f(W / 2 - .35)}em;top:128%;width:.7em;height:.55em`, '0 0 100 80', `<path d="M50 0 L100 80 L0 80Z" fill="${ACC}"/>`); return p => { const r = 9 * (1 - ring(p, .45, 1.1, 2.6)) * (p >= .45), rad = r * Math.PI / 180, yb = Math.sin(rad); set(bm, { r, sx: k(p, 0, .25) }); const ax = A.x + A.w / 2 - W / 2, bx = B.x + B.w / 2 - W / 2; set(b, { y: -2.2 * (1 - k(p, .05, .28, E.in2)) + bx * yb, r, o: k(p, .05, .1) }); set(a, { y: -3 * (1 - k(p, .22, .45, E.in2)) + ax * yb, r, o: k(p, .22, .28) }); set(t, { sy: k(p, 0, .2), o: k(p, 0, .05) }); }; });
 
@@ -230,7 +230,7 @@
   const times = (c, n, last) => c.o.times || Array.from({ length: n }, (_, i) => n > 1 ? i * last / (n - 1) : 0);
 
   def('press-land', { ar: 'وصول بكبسة', fam: 'تأكيد', mean: ['وصول مهم', 'قرار'], phase: 'enter', dur: .55, impact: .12, demo: 'القرار', use: 'عنصر مهم بيوصل بكبسة وحدة حاسمة' },
-    c => { const b = c.under(`inset:-.04em -.42em -.14em;${CARD}`); return p => { const u = k(p, 0, .12, E.in2), d = p < .12 ? 0 : p < .2 ? 1 : 1 - k(p, .2, .5, E.back); b.style.boxShadow = `0 ${f(p < .12 ? .3 * (1 - u) + .12 : .12 * (1 - d))}em 0 ${INK}`; set(c.box, { s: mix(1.28, 1, u) - .025 * d, y: -.22 * (1 - u) + .11 * d, o: k(p, 0, .05) }); }; });
+    c => { const b = c.under(`inset:-.04em -.42em -.14em;${CARD}`); c.w.style.color = INK; return p => { const u = k(p, 0, .12, E.in2), d = p < .12 ? 0 : p < .2 ? 1 : 1 - k(p, .2, .5, E.back); b.style.boxShadow = `0 ${f(p < .12 ? .3 * (1 - u) + .12 : .12 * (1 - d))}em 0 ${INK}`; set(c.box, { s: mix(1.28, 1, u) - .025 * d, y: -.22 * (1 - u) + .11 * d, o: k(p, 0, .05) }); }; });
   def('keyword-grow', { ar: 'الكلمة المفتاحية بتكبر', fam: 'تأكيد', mean: ['هاي هي الكلمة', 'تركيز', 'أهمية'], phase: 'state', target: 'text', dur: .6, impact: .1, demo: 'السر هو السياق', use: 'الكلمة المهمة بتكبر وبتتلون وباقي السطر بيهدا. key = رقم الكلمة أو نصها' },
     c => { const W = c.words(), key = c.keyOf(W), g = c.o.grow || 1.4, K = W[key], push = K.w * (g - 1) / 2; K.el.style.transformOrigin = '50% 62%'; return p => { const u = k(p, 0, .42, E.back), v = k(p, 0, .42); W.forEach((x, n) => n === key ? set(x.el, { s: mix(1, g, u) }) : set(x.el, { x: (x.x > K.x ? 1 : -1) * push * u, s: mix(1, .94, v), o: mix(1, .4, v) })); K.el.style.color = `color-mix(in srgb,${ACC} ${f(v * 100)}%,${INK})`; }; });
   def('dot-track', { ar: 'نقطة بتلحق الكلام', fam: 'تأكيد', mean: ['تتبع الصوت', 'إرشاد العين'], phase: 'enter', target: 'text', dur: 1.9, impact: 0, demo: 'شوف كيف بتمشي', use: 'نقطة بتوقف عند الكلمة المنقالة. times = توقيت كل كلمة' },
@@ -341,7 +341,7 @@
         /* after the end only looping details (the caret) keep reading the clock */
         draw(id === 'type-in' ? p : Math.min(p, dur));
         const gone = (d.phase === 'enter' && raw < 0) || (d.phase === 'exit' && raw >= dur);
-        c.box.style.visibility = gone ? 'hidden' : 'visible';
+        c.box.style.visibility = gone ? 'hidden' : '';
         return inst;
       }
     };
@@ -355,5 +355,5 @@
   }
   const meta = () => Object.values(defs).map(({ build, ...m }) => m);
   const find = q => meta().filter(m => m.mean.some(x => x.includes(q)) || m.ar.includes(q));
-  root.Motion = { mount, drive, meta, find, defs, countTicks: COUNT_TICKS, version: '0.3.0' };
+  root.Motion = { mount, drive, meta, find, defs, countTicks: COUNT_TICKS, version: '0.3.1' };
 })(window);

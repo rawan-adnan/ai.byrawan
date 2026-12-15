@@ -1,0 +1,516 @@
+[
+ {
+  "id": "whip-pass",
+  "name_ar": "مرور خاطف",
+  "type": "transition",
+  "family": "سرعة",
+  "meaning": [
+   "سرعة",
+   "قفزة"
+  ],
+  "use": "قفزة سريعة لمشهد جديد، متل لفة كاميرا",
+  "duration": 0.55,
+  "t_impact": 0.275,
+  "in_catalog": true,
+  "preview": "previews/whip-pass.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "zoom-through",
+  "name_ar": "فوتة جوا المشهد",
+  "type": "transition",
+  "family": "سرعة",
+  "meaning": [
+   "غوص",
+   "تعمّق",
+   "تفاصيل"
+  ],
+  "use": "من الفكرة العامة للتفصيل. at بتحدد وين بتفوت",
+  "duration": 0.75,
+  "t_impact": 0.375,
+  "in_catalog": false,
+  "preview": "previews/zoom-through.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "spin-whirl",
+  "name_ar": "لفة",
+  "type": "transition",
+  "family": "سرعة",
+  "meaning": [
+   "دوخة",
+   "تغيير",
+   "مرح"
+  ],
+  "use": "تغيير مفاجئ بالموضوع، بروح خفيفة",
+  "duration": 0.7,
+  "t_impact": 0.35,
+  "in_catalog": false,
+  "preview": "previews/spin-whirl.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "cube-turn",
+  "name_ar": "لفة مكعّب",
+  "type": "transition",
+  "family": "سرعة",
+  "meaning": [
+   "وجه تاني",
+   "مقارنة"
+  ],
+  "use": "نفس الموضوع من زاوية تانية",
+  "duration": 0.9,
+  "t_impact": 0.45,
+  "in_catalog": false,
+  "preview": "previews/cube-turn.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glitch-cut",
+  "name_ar": "غليتش",
+  "type": "transition",
+  "family": "خلل",
+  "meaning": [
+   "خلل",
+   "اختراق",
+   "صدمة"
+  ],
+  "use": "قطع على معلومة صادمة، خطأ، أو موضوع تقني",
+  "duration": 0.6,
+  "t_impact": 0.3,
+  "in_catalog": false,
+  "preview": "previews/glitch-cut.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "tv-switch",
+  "name_ar": "تلفزيون قديم",
+  "type": "transition",
+  "family": "خلل",
+  "meaning": [
+   "إطفاء",
+   "تبديل قناة",
+   "قديم"
+  ],
+  "use": "تسكير موضوع وفتح غيره، أو رجعة لزمن قديم",
+  "duration": 0.9,
+  "t_impact": 0.45,
+  "in_catalog": false,
+  "preview": "previews/tv-switch.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "liquid-warp",
+  "name_ar": "ذوبان سائل",
+  "type": "transition",
+  "family": "خلل",
+  "meaning": [
+   "تحوّل",
+   "حلم",
+   "سيولة"
+  ],
+  "use": "شي بيتحوّل لشي، أو فوتة على خيال",
+  "duration": 1.1,
+  "t_impact": 0.55,
+  "in_catalog": false,
+  "preview": "previews/liquid-warp.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "flash-cut",
+  "name_ar": "فلاش",
+  "type": "transition",
+  "family": "ضو",
+  "meaning": [
+   "مفاجأة",
+   "صورة",
+   "كشف"
+  ],
+  "use": "كشف سريع أو لحظة «وفجأة»",
+  "duration": 0.5,
+  "t_impact": 0.14,
+  "in_catalog": false,
+  "preview": "previews/flash-cut.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "blur-melt",
+  "name_ar": "ضبابية",
+  "type": "transition",
+  "family": "ضو",
+  "meaning": [
+   "هدوء",
+   "انتقال زمن",
+   "تفكير"
+  ],
+  "use": "انتقال هادي بين فكرتين قريبين",
+  "duration": 0.9,
+  "t_impact": 0.45,
+  "in_catalog": false,
+  "preview": "previews/blur-melt.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "film-burn",
+  "name_ar": "حرق فيلم",
+  "type": "transition",
+  "family": "ضو",
+  "meaning": [
+   "حنين",
+   "دفا",
+   "ذكريات"
+  ],
+  "use": "نقلة لذكرى أو فلاش باك",
+  "duration": 1,
+  "t_impact": 0.5,
+  "in_catalog": false,
+  "preview": "previews/film-burn.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "neon-wipe",
+  "name_ar": "خط نيون بيمسح",
+  "type": "transition",
+  "family": "ضو",
+  "meaning": [
+   "تقني",
+   "مسح",
+   "قبل وبعد"
+  ],
+  "use": "قبل وبعد، أو فحص ومسح",
+  "duration": 0.85,
+  "t_impact": 0.425,
+  "in_catalog": false,
+  "preview": "previews/neon-wipe.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "color-wipe",
+  "name_ar": "ألوان بتمسح",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "طاقة",
+   "إعلان",
+   "تالي"
+  ],
+  "use": "نقلة بألوان الهوية بين فقرتين",
+  "duration": 0.95,
+  "t_impact": 0.475,
+  "in_catalog": false,
+  "preview": "previews/color-wipe.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "iris",
+  "name_ar": "دايرة بتفتح",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "تركيز",
+   "كشف",
+   "كرتون"
+  ],
+  "use": "كشف من نقطة معينة. at بتحدد من وين",
+  "duration": 0.8,
+  "t_impact": 0.32,
+  "in_catalog": false,
+  "preview": "previews/iris.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "ink-spread",
+  "name_ar": "حبر بينتشر",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "انتشار",
+   "كتابة",
+   "قصة"
+  ],
+  "use": "فكرة بتنتشر، أو بداية قصة",
+  "duration": 1.1,
+  "t_impact": 0.495,
+  "in_catalog": false,
+  "preview": "previews/ink-spread.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "tiles",
+  "name_ar": "مربعات بتقلب",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "كود",
+   "بناء",
+   "تحديث"
+  ],
+  "use": "تحديث، بيانات، أو موضوع برمجي",
+  "duration": 1,
+  "t_impact": 0.5,
+  "in_catalog": false,
+  "preview": "previews/tiles.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "blinds",
+  "name_ar": "شرايح",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "ترتيب",
+   "نظام",
+   "منتج"
+  ],
+  "use": "نقلة مرتبة ونضيفة، عرض منتج",
+  "duration": 0.9,
+  "t_impact": 0.45,
+  "in_catalog": false,
+  "preview": "previews/blinds.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "paper-tear",
+  "name_ar": "ورقة بتنشق",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "كسر",
+   "كشف",
+   "ورقي"
+  ],
+  "use": "كشف الحقيقة، أو كسر فكرة غلط",
+  "duration": 1,
+  "t_impact": 0.4,
+  "in_catalog": false,
+  "preview": "previews/paper-tear.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "curtain-reveal",
+  "name_ar": "ستارة",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "كشف سريع",
+   "مسرح"
+  ],
+  "use": "ستارة بتسكّر وبتنفتح عالمشهد الجديد",
+  "duration": 1.3,
+  "t_impact": 0.585,
+  "in_catalog": true,
+  "preview": "previews/curtain-reveal.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "eye-blink",
+  "name_ar": "رمشة عين",
+  "type": "transition",
+  "family": "أشكال",
+  "meaning": [
+   "صحوة",
+   "حلم",
+   "مرور وقت"
+  ],
+  "use": "صحوة، مرور وقت، أو «فتّح عينك»",
+  "duration": 1,
+  "t_impact": 0.42,
+  "in_catalog": false,
+  "preview": "previews/eye-blink.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glitch-hit",
+  "name_ar": "ضربة غليتش",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "خلل",
+   "خطأ"
+  ],
+  "use": "كلمة «غلط» أو «اختراق»",
+  "duration": 0.45,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/glitch-hit.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "shake-hit",
+  "name_ar": "هزة",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "صدمة",
+   "قوة",
+   "خبطة"
+  ],
+  "use": "مع خبطة أو رقم صادم",
+  "duration": 0.5,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/shake-hit.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "flash-hit",
+  "name_ar": "ومضة",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "مفاجأة",
+   "تأكيد"
+  ],
+  "use": "تأكيد لحظة، كل كم جملة مرة",
+  "duration": 0.4,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/flash-hit.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "zoom-punch",
+  "name_ar": "نطّة زوم",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "تركيز",
+   "انتباه"
+  ],
+  "use": "شد انتباه على كلمة. at بتحدد وين",
+  "duration": 0.5,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/zoom-punch.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "rgb-split",
+  "name_ar": "انفصال ألوان",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "توتر",
+   "دوخة",
+   "Y2K"
+  ],
+  "use": "لحظة توتر أو طاقة",
+  "duration": 0.6,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/rgb-split.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "glow-pulse",
+  "name_ar": "نبضة توهج",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "إلهام",
+   "نجاح"
+  ],
+  "use": "نتيجة حلوة أو لحظة إلهام",
+  "duration": 0.9,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/glow-pulse.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "water-wobble",
+  "name_ar": "تموّج",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "حلم",
+   "حرارة",
+   "شك"
+  ],
+  "use": "تخيّل معي، أو شي مش ثابت",
+  "duration": 1.2,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/water-wobble.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "focus-pull",
+  "name_ar": "ضياع التركيز",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "تشتت",
+   "رجعة انتباه"
+  ],
+  "use": "ضاع وبعدين انتبه",
+  "duration": 0.9,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/focus-pull.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "photo-snap",
+  "name_ar": "لقطة صورة",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "توثيق",
+   "ذكرى",
+   "دليل"
+  ],
+  "use": "تثبيت لحظة متل صورة. القصة بترجع بعدها",
+  "duration": 1.1,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/photo-snap.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "spotlight",
+  "name_ar": "بقعة ضو",
+  "type": "effect",
+  "family": "مؤثر",
+  "meaning": [
+   "تركيز",
+   "مسرح",
+   "انتبه"
+  ],
+  "use": "كل شي بيعتّم إلا المهم. at بتحدد وين",
+  "duration": 1.6,
+  "t_impact": 0.0,
+  "in_catalog": false,
+  "preview": "previews/spotlight.mp4",
+  "approved": null,
+  "source": "كود أصلي"
+ }
+]
