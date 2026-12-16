@@ -336,7 +336,7 @@
         let any = false;
         sec.querySelectorAll('.grp').forEach(g => {
           let n = 0;
-          g.querySelectorAll('[data-q]').forEach(x => { const ok = words.every(w => x.dataset.q.includes(w)); x.hidden = !ok; if (ok) n++; });
+          g.querySelectorAll('[data-q]').forEach(x => { const q = x.dataset.q, toks = q.split(' '); const ok = words.every(w => /^\d+$/.test(w) ? toks.includes(w) : q.includes(w)); x.hidden = !ok; if (ok) n++; });
           g.hidden = !n; if (n) any = true;
         });
         $('.none', sec).hidden = any;
