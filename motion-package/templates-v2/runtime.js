@@ -193,7 +193,7 @@
       t0 = performance.now(); cur = 0; seek(0);
       const tick = now => {
         if (playing) {
-          let t = (now - t0) / 1000;
+          let t = Math.max(0, (now - t0) / 1000);
           if (t >= dur) { if (LOOP) { t0 = now; t = 0; } else { t = dur - .001; playing = false; tell('ended'); } }
           cur = t; seek(cur); hear(cur); ui && ui(cur, playing);
         }
