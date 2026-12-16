@@ -111,6 +111,33 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
   def('dust', { ar: 'غبار بالضو', fam: 'أشكال', mood: ['عمق', 'سحر', 'هادي'], text: 'light', bg: '#201c33', line: '#cfc6f5', accent: '#a99ce8', soft: '#3a3260', use: 'افتتاحية هادية فيها عمق', loop: 8 },
     c => { const R = rng(c.seed + 4), P = Array.from({ length: 90 }, () => ({ x: R(), y: R(), z: R(), p: R() })); return (g, u) => { fill(g, c.W, c.H, c.bg); glowDot(g, c.W * .8, c.H * .12, c.W * 1.25, c.soft, 1); for (const q of P) { const y = fr(q.y - u * (q.z > .6 ? 1 : 1)) * 1.1 - .05, x = q.x + .035 * sin(TAU * (u + q.p)), e = clamp(min(y + .05, 1.05 - y) * 12), r = 2 + q.z * q.z * 15, o = (.2 + .5 * (.5 + .5 * sin(TAU * (2 * u + q.p)))) * e; q.z > .72 ? glowDot(g, x * c.W, y * c.H, r * 2.2, c.line, o * .6) : dot(g, x * c.W, y * c.H, r * .6, a(c.line, o * .7)); } }; });
 
+  /* ===== مشاهد ===== */
+  def('road-ahead', { ar: 'طريق لقدّام', fam: 'مشاهد', mood: ['تقدّم', 'رحلة', 'خطوات'], text: 'dark', bg: '#e7e2fa', line: '#3d3852', accent: '#fcfbf8', soft: '#cfc6f5', use: 'خطوات، تقدّم، «لوين رايحين». الطريق جاية لعندك والكلام فوق بالسما', loop: 4 },
+    c => { const hz = c.H * .5, D = c.H - hz, cx = c.W / 2, HW = 400, S = .9, M = 6, k = y => (y - hz) / D, Y = z => hz + D / z;
+      const quad = (y1, y2, x1, x2, col) => { g0.fillStyle = col; g0.beginPath(); g0.moveTo(cx - x1, y1); g0.lineTo(cx + x1, y1); g0.lineTo(cx + x2, y2); g0.lineTo(cx - x2, y2); g0.closePath(); g0.fill(); };
+      let g0; return (g, u) => { g0 = g;
+        const G = g.createLinearGradient(0, 0, 0, hz); G.addColorStop(0, c.bg); G.addColorStop(1, blend(c.bg, '#ffffff', .55)); g.fillStyle = G; g.fillRect(0, 0, c.W, hz);
+        g.fillStyle = c.soft; g.fillRect(0, hz, c.W, D);
+        quad(hz, c.H, 1.5, HW, c.line);
+        g.strokeStyle = a(c.accent, .85); g.lineWidth = 3; for (const s of [-1, 1]) line(g, cx + s * 3, hz, cx + s * (HW - 26), c.H);
+        const f = fr(u * M);
+        for (let i = 40; i >= 0; i--) { const z = .45 + S * (i - f); if (z <= .05) continue; const y1 = Y(z + S * .5), y2 = Y(z); if (y1 > c.H) continue; quad(y1, min(y2, c.H + 400), 15 * k(y1), 15 * k(min(y2, c.H + 400)), c.accent); }
+        const fp = fr(u * M / 2);
+        for (let i = 24; i >= 0; i--) { const z = .45 + 2 * S * (i - fp); if (z <= .2) continue; const y = Y(z), q = k(y); if (y > c.H + 600) continue; for (const s of [-1, 1]) { const x = cx + s * HW * 1.45 * q, h = 330 * q, w = 12 * q; g.fillStyle = c.line; g.fillRect(x - w / 2, y - h, w, h); dot(g, x, y - h, w * 1.3, c.line); } }
+        const H2 = g.createLinearGradient(0, hz - 2, 0, hz + D * .22); H2.addColorStop(0, a(blend(c.bg, '#ffffff', .55), 1)); H2.addColorStop(1, a(blend(c.bg, '#ffffff', .55), 0)); g.fillStyle = H2; g.fillRect(0, hz - 2, c.W, D * .22 + 2);
+      }; });
+  def('road-side', { ar: 'طريق من جنب', fam: 'مشاهد', mood: ['رحلة', 'سرعة', 'مشوار'], text: 'dark', bg: '#e7e2fa', line: '#3d3852', accent: '#fcfbf8', soft: '#cfc6f5', use: 'رحلة، قبل وبعد، سرعة. الطريق تحت فاضية لسيارة أو شخصية، والكلام فوق', loop: 6 },
+    c => { const r1 = c.H * .76, r2 = c.H * .88, hb = r1 - 4, P = 540;
+      return (g, u) => {
+        fill(g, c.W, r1, blend(c.bg, '#ffffff', .25)); const G = g.createLinearGradient(0, 0, 0, r1); G.addColorStop(0, c.bg); G.addColorStop(1, blend(c.bg, '#ffffff', .5)); g.fillStyle = G; g.fillRect(0, 0, c.W, r1);
+        const o = u * P; g.fillStyle = blend(c.bg, c.soft, .75); g.beginPath(); g.moveTo(0, r1); for (let x = 0; x <= c.W + 8; x += 8) { const p = TAU * (x + o) / P; g.lineTo(x, hb - 110 - 70 * sin(p) - 34 * sin(2 * p + 1.3)); } g.lineTo(c.W, r1); g.closePath(); g.fill();
+        const fp = fr(u * 4) * 540; for (let x = -fp; x < c.W + 540; x += 540) { g.fillStyle = c.line; g.fillRect(x - 6, r1 - 300, 12, 300); g.fillRect(x - 6, r1 - 300, 70, 10); dot(g, x + 64, r1 - 286, 14, c.line); }
+        g.fillStyle = c.line; g.fillRect(0, r1, c.W, r2 - r1);
+        g.fillStyle = a(c.accent, .85); g.fillRect(0, r1 + 8, c.W, 4); g.fillRect(0, r2 - 12, c.W, 4);
+        const fd = fr(u * 12) * 180, ym = (r1 + r2) / 2; g.fillStyle = c.accent; for (let x = -fd; x < c.W + 180; x += 180) g.fillRect(x, ym - 6, 92, 12);
+        g.fillStyle = c.soft; g.fillRect(0, r2, c.W, c.H - r2);
+      }; });
+
   /* a new bg colour brings its own line and soft tones, so nothing disappears on it */
   const lum = h => { const v = rgb(h).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : pow((x + .055) / 1.055, 2.4)); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
   function adapt(c, d, o) {

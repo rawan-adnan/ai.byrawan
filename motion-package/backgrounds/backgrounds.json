@@ -648,5 +648,55 @@
   "preview": "previews/dust.mp4",
   "approved": true,
   "source": "كود أصلي"
+ },
+ {
+  "id": "road-ahead",
+  "name_ar": "طريق لقدّام",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "تقدّم",
+   "رحلة",
+   "خطوات"
+  ],
+  "use": "خطوات، تقدّم، «لوين رايحين». الطريق جاية لعندك والكلام فوق بالسما",
+  "text": "dark",
+  "min_contrast": 11.1,
+  "loop": 4,
+  "colors": {
+   "bg": "#e7e2fa",
+   "line": "#3d3852",
+   "accent": "#fcfbf8",
+   "soft": "#cfc6f5"
+  },
+  "preview": "previews/road-ahead.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "road-side",
+  "name_ar": "طريق من جنب",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "رحلة",
+   "سرعة",
+   "مشوار"
+  ],
+  "use": "رحلة، قبل وبعد، سرعة. الطريق تحت فاضية لسيارة أو شخصية، والكلام فوق",
+  "text": "dark",
+  "min_contrast": 11.1,
+  "loop": 6,
+  "colors": {
+   "bg": "#e7e2fa",
+   "line": "#3d3852",
+   "accent": "#fcfbf8",
+   "soft": "#cfc6f5"
+  },
+  "preview": "previews/road-side.mp4",
+  "approved": false,
+  "source": "كود أصلي"
  }
 ]
