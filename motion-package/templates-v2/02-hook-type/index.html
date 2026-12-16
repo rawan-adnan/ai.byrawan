@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قالب 2 — هوك الكلمة الضخمة</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
+<style>
+.beat{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;padding:0 50px;box-sizing:border-box}
+.beat .line{white-space:nowrap}
+.arrow{width:170px;margin-top:10px}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920"></div>
+<script src="data.js"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../../transitions/transitions.js"></script><script src="../../elements/elements.js"></script>
+<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script>
+TV2.boot((me, T) => {
+  const stage = document.getElementById('stage'), p = me.palette, units = [], tr = [];
+  const tone = { bg: [p.bg, p.ink], night: [p.dark ? p.bg : p.ink, p.dark ? p.ink : p.bg], soft: [p.soft, p.ink], accent: [p.accent, p.on] };
+  T.beats.forEach((b, i) => {
+    const sc = document.createElement('div'); sc.className = 'scene beat'; sc.id = 'b' + i; stage.append(sc);
+    const [bg, ink] = tone[b.tone] || tone.bg; sc.style.background = bg; sc.style.color = ink;
+    /* motions read --m-ink, so a dark beat gets light letters */
+    sc.style.setProperty('--m-ink', ink); sc.style.setProperty('--m-paper', bg);
+    b.lines.forEach(l => {
+      const ln = document.createElement('div'); ln.className = 'line'; ln.style.fontSize = l.size + 'px'; sc.append(ln);
+      const w = document.createElement('span'); ln.append(w);
+      units.push(TV2.cue(Motion.mount(w, l.motion, { text: l.text, text2: l.text2, start: l.at }), l.text));
+      if (l.strike != null) {
+        /* the same words, crossed out, take over in the same spot */
+        ln.style.display = 'grid'; w.style.gridArea = '1/1';
+        const x = document.createElement('span'); x.style.gridArea = '1/1'; ln.append(x);
+        units.push(TV2.cue(Motion.mount(x, 'strike', { text: l.text, start: l.strike }), 'شطب'));
+        TV2.between(w, 0, l.strike); TV2.between(x, l.strike, 99);
+      }
+      if (l.arrow) { const a = document.createElement('div'); a.className = 'arrow'; sc.append(a); TV2.cue(Elements.mount(a, 'arrow-down', { start: l.at + .2 })); }
+    });
+    if (b.effect) tr.push(TV2.cue(Transition.mount(stage, b.effect.id, { on: sc, start: b.effect.at, ...me.transition }), 'مؤثر'));
+    if (i) tr.push(TV2.cue(Transition.mount(stage, T.cut[(i - 1) % T.cut.length], { from: '#b' + (i - 1), to: sc, start: b.from - .25, ...me.transition }), 'قطع'));
+  });
+  Motion.drive(units); Transition.drive(tr);
+});
+</script></body></html>

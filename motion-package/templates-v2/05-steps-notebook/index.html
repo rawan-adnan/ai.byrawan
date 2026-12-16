@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قالب 5 — خطوات عالدفتر</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
+<style>
+#ttl{top:170px;right:150px;left:60px;font-size:84px;font-weight:700;text-align:right}
+.step{right:150px;width:820px}
+.note{right:250px;left:60px;font-size:46px;text-align:right;opacity:1;color:var(--m-accent)}
+#guide{left:40px;top:1360px;width:330px}
+#save-ic{right:180px;top:1470px;width:150px}
+#save{right:150px;left:420px;top:1660px;font-size:62px;font-weight:700;text-align:right}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
+  <div class="layer" id="bg"></div>
+  <div class="abs" id="ttl"><span></span></div>
+</div>
+<script src="data.js"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../../backgrounds/backgrounds.js"></script><script src="../../elements/elements.js"></script>
+<script src="../../characters/characters.js"></script>
+<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script>
+TV2.boot((me, T) => {
+  const $ = s => document.querySelector(s), stage = $('#stage'), units = [];
+  const add = (cls, top) => { const d = document.createElement('div'); d.className = 'abs ' + cls; if (top != null) d.style.top = top + 'px'; stage.append(d); return d; };
+  Background.drive([Background.mount('#bg', T.background, me.background)]);
+
+  /* the title is written, then underlined in place */
+  units.push(...TV2.chain($('#ttl span'), T.title.text, [{ motion: 'type-in', start: T.title.at, label: 'العنوان' }, { motion: 'underline', start: T.title.underline, label: 'تحت العنوان' }]));
+
+  /* each step: its number and title, then a short example under it */
+  T.steps.forEach((s, i) => {
+    const top = 400 + i * 330;
+    TV2.cue(Elements.mount(add('step', top), 'mark-steps', { start: s.at, text: s.text, text2: s.n }), 'خطوة ' + s.n);
+    const n = add('note', top + 225), sp = document.createElement('span'); n.append(sp);
+    const plan = [{ motion: 'rise-in', start: s.at + .55, label: 'مثال الخطوة' }];
+    if (T.mark && T.mark.step === i) plan.push({ motion: 'marker', start: T.mark.at, label: 'تمييز' });
+    units.push(...TV2.chain(sp, s.note, plan));
+  });
+
+  if (T.guide) {
+    const acts = [{ at: 0, do: 'stand' }, ...T.steps.map(s => ({ at: s.at, do: 'point-up' })), { at: T.save.at, do: 'happy' }];
+    const g = add(''); g.id = 'guide';
+    TV2.cue(Characters.mount(g, { ground: false, hair: 'bun', actions: acts }), 'الشخص المرسوم');
+  }
+  const ic = add(''); ic.id = 'save-ic'; TV2.cue(Elements.mount(ic, 'icon-save', { start: T.save.at }));
+  const sv = add(''); sv.id = 'save'; const w = document.createElement('span'); sv.append(w);
+  units.push(TV2.cue(Motion.mount(w, 'pop-in', { text: T.save.text, start: T.save.at + .3 }), 'دعوة الحفظ'));
+  Motion.drive(units);
+});
+</script></body></html>

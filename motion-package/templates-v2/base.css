@@ -1,0 +1,16 @@
+/* Shared by every template in templates-v2. Sizes are for the 1080×1920 stage. */
+html,body{margin:0;height:100%;background:#0f0e15}
+body.tv2-frozen{overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;direction:rtl}
+.layer,.scene{position:absolute;inset:0}
+.scene{overflow:hidden}
+.abs{position:absolute}
+.center{left:60px;right:60px;text-align:center}
+.line{display:block;text-align:center;line-height:1.15}
+.line > span{display:inline-block}
+.pill{display:inline-block;padding:.28em .8em;border-radius:999px;background:var(--m-accent);color:var(--m-on,#fff);font-weight:700}
+.kicker{font-size:44px}
+.title{font-size:calc(96px * var(--m-size,1));font-weight:800;color:var(--m-ink)}
+.cap{font-family:var(--m-caption-font,'tajawal'),sans-serif;font-weight:var(--m-caption-weight,700);font-size:calc(64px * var(--m-caption-size,1))}
+.note{font-size:34px;opacity:.75}
+.example-tag{position:absolute;left:28px;top:28px;z-index:60;font:600 26px/1 system-ui,sans-serif;padding:10px 16px;border-radius:12px;background:#0008;color:#fff;direction:rtl}

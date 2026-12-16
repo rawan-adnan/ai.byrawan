@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قالب 3 — تجربة أداة</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
+<style>
+#kick{top:120px}#head{top:210px;font-size:72px;font-weight:700}#tool{top:320px;font-size:38px;opacity:.7}
+#phone{left:270px;top:420px;width:540px;z-index:2}
+#screen{position:relative;width:438px;height:948px;background:var(--m-paper);overflow:hidden}
+#screen .bar{position:absolute;left:0;right:0;top:0;height:70px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;border-bottom:2px solid color-mix(in srgb,var(--m-ink) 12%,transparent)}
+#screen .step{position:absolute;left:19px;width:400px}
+#screen .full{left:0;top:0;width:100%;height:100%}
+#rate{left:280px;top:1540px;width:520px}
+#verdict{top:1700px;font-size:66px;font-weight:700}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
+  <div class="layer" id="bg"></div>
+  <div class="abs center" id="kick"><span></span></div>
+  <div class="abs center line" id="head"><span></span></div>
+  <div class="abs center line" id="tool"><span></span></div>
+  <div class="abs" id="phone"></div>
+  <div class="abs" id="rate"></div>
+  <div class="abs center line" id="verdict"><span></span></div>
+</div>
+<script src="data.js"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../../backgrounds/backgrounds.js"></script><script src="../../elements/elements.js"></script>
+<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script>
+TV2.boot((me, T) => {
+  const $ = s => document.querySelector(s), units = [];
+  Background.drive([Background.mount('#bg', T.background, me.background)]);
+  $('#kick span').className = 'pill kicker';
+  units.push(TV2.cue(Motion.mount('#kick span', 'pop-in', { text: T.kicker, start: .15 })));
+  units.push(TV2.cue(Motion.mount('#head span', 'rise-in', { text: T.title, start: .4 })));
+  $('#tool span').textContent = T.tool;
+
+  /* the phone: a real screen recording, or a screen built from the interface elements */
+  let media;
+  if (T.screen) { media = document.createElement('video'); media.src = T.screen; media.muted = true; media.playsInline = true; TV2.onTime(t => { if (Math.abs(media.currentTime - t) > .12) media.currentTime = t; }); }
+  else {
+    media = document.createElement('div'); media.id = 'screen';
+    media.innerHTML = `<div class="bar"></div>`; media.firstChild.textContent = T.tool;
+    $('#stage').append(media); /* on the stage before mounting, so every step measures itself with the template's font and colours */
+    T.steps.forEach(s => {
+      const b = document.createElement('div'); b.className = 'step' + (s.full ? ' full' : ''); if (!s.full) b.style.top = s.top + 'px'; media.append(b);
+      TV2.cue(Elements.mount(b, s.id, { start: s.at, end: s.end, text: s.text, text2: s.text2, value: s.value, to: s.to }), 'جوا الشاشة');
+    });
+  }
+  TV2.cue(Elements.mount('#phone', 'ui-phone', { start: .8, media }));
+
+  TV2.cue(Elements.mount('#rate', 'ui-rating', { start: T.rating.at, value: T.rating.value }), 'تقييمك');
+  units.push(TV2.cue(Motion.mount('#verdict span', 'press-land', { text: T.verdict.text, start: T.verdict.at }), 'الرأي'));
+  if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: التقييم لازم يكون رأيك الحقيقي</div>');
+  Motion.drive(units);
+});
+</script></body></html>

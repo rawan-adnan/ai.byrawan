@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القوالب الستة — باكج الموشن</title>
+<link rel="stylesheet" href="../identity/fonts.css">
+<style>
+body{margin:0;background:#f4f1ea;color:#171720;font-family:beiruti,system-ui,sans-serif}
+header{max-width:1200px;margin:0 auto;padding:36px 20px 8px}
+h1{font-size:40px;margin:0 0 6px}header p{font-size:19px;margin:0;opacity:.75;line-height:1.6}
+main{max-width:1200px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:#fcfbf8;border:1px solid #17172014;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.top{display:flex;gap:14px}
+.shot{flex:none;width:162px;height:288px;border-radius:14px;overflow:hidden;background:#0f0e15}
+.shot iframe{width:162px;height:288px;border:0;display:block}
+h2{font-size:24px;margin:0}.n{color:#776bb5}
+.tag{display:inline-block;font-size:14px;padding:3px 10px;border-radius:99px;background:#e7e2fa;margin-top:4px}.tag.new{background:#d8efe3}
+.why{font-size:17px;line-height:1.55;margin:6px 0 0}
+dl{margin:0;font-size:15px;line-height:1.5}dt{font-weight:700;margin-top:6px}dd{margin:0;opacity:.8}
+a.open{align-self:flex-start;color:#fff;background:#171720;padding:8px 16px;border-radius:12px;text-decoration:none;font-size:16px}
+</style></head><body>
+<header>
+  <h1>القوالب الستة</h1>
+  <p>كل قالب هو شكل ريل بيتكرر بالمحتوى، مش ستايل. الستايل (خط وألوان وخلفية) بيتبدّل من مكتبة الهوية جوا أي قالب. كل نسخة هون شغالة من مكتبات الباكج نفسها، والمحتوى كله بملف <code>data.js</code> جنبها.</p>
+</header>
+<main id="list"></main>
+<script>
+const T = [
+  ['01-face-captions', 'وجه + كابشن حركي', 'معتمد (Kinetic Captions)', 0,
+   'قالب السلاسل الأساسي: وجهك تحت بإطار الهوية، الفكرة فوقك بحركة، والكابشن كلمة كلمة من كلامك.',
+   'أي ريل بتحكي فيه وانت قدام الكاميرا: شرح مصطلح، رأي، نصيحة.',
+   'Motion (word-by-word، keyword-grow، conclusion-press)، Elements (أيقونات وui-prompt)، Background (dot-wave)، Transition (blur-melt)، Identity'],
+  ['02-hook-type', 'هوك الكلمة الضخمة', 'معتمد (Kinetic Typography)', 0,
+   'أول تلات ثواني هنن يلي بيوقفوا التمرير، والكلمة الضخمة بتشد أكتر من أي صورة.',
+   'افتتاحية أي ريل، أو ريل قصير كله جملة وحدة بتضرب.',
+   'Motion (slam، morph-word، stamp-in، strike)، Transition (whip-pass، flash-cut، zoom-through، shake-hit)، Elements (arrow-down)، Identity بخطوط جريئة'],
+  ['03-tool-demo', 'تجربة أداة', 'معتمد (UI/Widget Motion)', 0,
+   'أكتر محتوى بينحفظ بحساب AI هو «جرّبتلك»، وهاد القالب بيوري التجربة نفسها مش بس بيحكي عنها.',
+   'تجربة أداة جديدة: البرومبت، الانتظار، النتيجة، وتقييمك الحقيقي.',
+   'Elements (ui-phone، ui-prompt، ui-progress، ui-card، touch-tap، ui-rating)، Motion، Background (glass-panels)، Identity'],
+  ['04-before-after', 'قبل وبعد', 'جديد', 1,
+   'المقارنة بتعلّم بثانية شو بتاخد صفحة شرح، وبتخلي الفرق ينشاف بالعين.',
+   'برومبت عادي ضد برومبت واضح، أداتين ضد بعض، شغل يدوي ضد AI.',
+   'Elements (ui-chat، chart-compare، icon-check وicon-cross)، Transition (neon-wipe، shake-hit)، Motion (stamp-in، conclusion-press)، Background'],
+  ['05-steps-notebook', 'خطوات عالدفتر', 'جديد (من فكرة الدفتر بالكتالوج)', 1,
+   'محتوى الخطوات هو أكتر شي بينحفظ، وشكل الدفتر بيعطيه إحساس «ملاحظات المهندسة» الخاص فيكي.',
+   '٣ خطوات لـ…، طريقة استعمال، checklist.',
+   'Background (notebook-lines)، Elements (mark-steps، icon-save)، Motion (type-in، underline، marker)، Characters (الشخص المرسوم)، Identity بخط قلم وورقة'],
+  ['06-character-skit', 'مشهد بشخصية', 'جديد', 1,
+   'الموقف المضحك يلي الكل عاشه بينبعت للأصحاب، والشخصيات يلي عملناها بتصير وجه ثابت للحساب.',
+   'ميم تعليمي: «لما تسأل الـAI وبيرد…»، وبالآخر الحل.',
+   'مكتبات الشخصيات (القطة، البنّوتة، البلوبة، بنت الكعكة، سوّاقة القهوة)، Elements (ui-chat)، Motion (slam، drop-in)، Transition (shake-hit)، Background']
+];
+document.getElementById('list').innerHTML = T.map(([dir, name, tag, isNew, why, use, libs], i) => `
+  <article class="card"><div class="top">
+    <div class="shot"><iframe loading="lazy" src="${dir}/index.html?mini" title="${name}"></iframe></div>
+    <div><h2><span class="n">${i + 1}.</span> ${name}</h2><span class="tag${isNew ? ' new' : ''}">${tag}</span><p class="why">${why}</p></div></div>
+    <dl><dt>لشو بينستعمل</dt><dd>${use}</dd><dt>من أي مكتبات</dt><dd>${libs}</dd></dl>
+    <a class="open" href="${dir}/index.html">افتح القالب</a></article>`).join('');
+</script>
+</body></html>
