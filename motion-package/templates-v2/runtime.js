@@ -38,7 +38,7 @@
       const sp = document.createElement('span'); sp.style.gridArea = '1/1'; host.append(sp);
       const m = root.Motion.mount(sp, s.motion, { text, ...s });
       between(sp, i ? s.start : -1e9, steps[i + 1] ? steps[i + 1].start : 1e9);
-      return cue(m, s.label, { role: s.role || 'word', ...(s.sound ? { sound: s.sound } : {}) });
+      const { motion, start, text: _t, ...how } = s; return cue(m, s.label, how);
     });
   }
 
@@ -76,41 +76,65 @@
   }
 
   /* ── sound, by Rawan's rule ──────────────────────────────────────────────
-     Every ordinary word gets one and the same soft sound. Only a word that matters
-     (its meaning or its place in the scene) gets its own sound, and that sound follows
-     how the word moves: typed in → typing, falls from above → drop, comes up → slide up,
-     grows / pops → zoom, stamped → stamp. Scene cuts get one soft whoosh. Decoration,
-     backgrounds, icons, characters: no sound. The table lives in build-sound-map.py.
-     Each cue has a role: 'word' (default), 'key', 'cut' or 'quiet'.                     */
-  const R = () => root.SOUND_RULES || { lib: {}, key: {} };
-  function soundFor(c) {
-    const r = R(), role = c.role || 'word';
-    if (role === 'quiet') return null;
-    const id = c.sound || (role === 'cut' ? r.cut : role === 'key' ? (r.key[c.motion] ?? r.keyDefault) : r.word);
-    const s = id == null ? null : r.lib[id]; return s ? { ...s, id, role } : null;
-  }
-  /* the sound is as strong as the motion: a small soft move gets a quiet sound, a big hit a loud one.
-     Each cue says its strength ('soft', 'mid', 'strong'); the level comes from the sound's measured loudness. */
-  const TARGET = { soft: -42, mid: -34, strong: -26 };
-  function gainFor(s, c) {
-    const t = TARGET[c.strength || (s.role === 'cut' ? 'soft' : 'mid')];
-    return Math.min(1, Math.max(.02, Math.pow(10, (t - s.rms) / 20)));
+     Every word and every element that appears has a sound that says how it appears, as strong
+     as its motion, and as long as it: typing lasts (and repeats) until the last letter, a bar
+     counting to 100 counts until it is full, a button pressed gets a button press, a chat that
+     is typing gets typing. Each element is split into its real moments (the box comes up, the
+     text is typed, the send button is pressed), read from its own timeline in the library code.
+     A cue may name its own events: { sounds: [{ t, sound, strength, len }] }, t in seconds from
+     its start, len for a sound that must last (it repeats its active part to cover it).          */
+  const R = () => root.SOUND_RULES || { lib: {} };
+  /* what each motion or element does, moment by moment: [t from start, sound, strength, len] */
+  const MOMENTS = {
+    'rise-in': [[.12, 31, 'soft']], 'drop-in': [[.3, 21, 'mid']], 'pop-in': [[.03, 27, 'mid']],
+    'slam': [[.22, 1, 'strong']], 'stamp-in': [[.2, 37, 'mid']], 'press-land': [[.12, 1, 'mid']],
+    'letters-rise': [[.1, 25, 'mid']], 'letters-fall': [[.3, 24, 'mid']], 'morph-word': [[.56, 123, 'mid']],
+    'keyword-grow': [[.2, 27, 'mid']], 'zoom-in-from-dot': [[.3, 27, 'mid']], 'shrink-away': [[.1, 28, 'soft']],
+    'push-in-right': [[.3, 22, 'mid']], 'push-in-left': [[.3, 23, 'mid']], 'conclusion-press': [[.2, 7, 'strong']],
+    'strike': [[.08, 67, 'soft']], 'underline': [[.05, 67, 'soft']], 'marker': [[.05, 68, 'soft']],
+    'type-in': [[0, 9, 'soft', 'all']],
+    /* outro-lock: the name comes up, the follow button pops in, it is pressed twice, the tick draws */
+    'outro-lock': [[.12, 31, 'soft'], [.4, 89, 'soft'], [.62, 1, 'mid'], [.8, 1, 'soft']],
+    /* elements (seconds from their own code) */
+    'ui-prompt': [[.05, 72, 'soft'], [.35, 9, 'soft', 1.55], [2.15, 1, 'mid']],   // box comes up, text typed, send pressed
+    'ui-progress': [[.3, 122, 'soft', 1.3, 'fit']],                                  // the bar counts to 100 until full
+    'ui-card': [[.3, 90, 'soft']],                                                   // a card opens
+    'ui-chat': [[.1, 89, 'soft'], [.6, 9, 'soft', .9], [1.55, 89, 'soft']],          // question bubble, the AI typing, answer bubble
+    'ui-phone': [[.25, 69, 'soft']],                                                 // the phone is set down
+    'touch-tap': [[.35, 1, 'mid']],                                                  // a finger presses
+    'mark-steps': [[.2, 89, 'soft'], [.45, 72, 'soft']],                             // the number badge pops, its title slides in
+    'icon-save': [[.2, 89, 'soft']], 'icon-image': [[.2, 89, 'soft']], 'arrow-down': [[.2, 4, 'soft']],
+    'page-turn': [[.05, 52, 'mid']]
+  };
+  const TARGET = { soft: -40, mid: -32, strong: -25 };
+  const gainOf = (s, st) => Math.min(1, Math.max(.02, Math.pow(10, (TARGET[st] - s.rms) / 20)));
+  function eventsOf(c) {
+    if (c.role === 'quiet') return [];
+    let ev = c.sounds || (MOMENTS[c.motion] || []).map(([t, sound, strength, len, fit]) => ({ t, sound, strength, len, fit }));
+    if (c.sound != null && !c.sounds) ev = ev.length ? ev.map((e, i) => i ? e : { ...e, sound: c.sound }) : [{ t: c.impact - c.start, sound: c.sound }];
+    /* a scene cut with no sound named: a soft whoosh on the cut */
+    if (!ev.length && c.role === 'cut') ev = [{ t: c.impact - c.start, sound: 105, strength: 'soft' }];
+    if (c.strength && !c.sounds) ev = ev.map(e => ({ ...e, strength: c.strength }));
+    return ev.map(e => ({ ...e, len: e.len === 'all' ? (c.end - c.start) : e.len }));
   }
   const BASE = new URL('../../', location.href).href;
   let plan = [], bufs = {}, ctx = null, muted = false, last = null, voices = [];
   function buildPlan() {
     const out = [];
-    cues.slice().sort((a, b) => a.impact - b.impact).forEach(c => {
-      const s = soundFor(c); if (!s) return;
-      /* the sound never comes before the picture; its peak sits on the frame the motion lands */
-      let at, len;
-      if (s.hold || c.hold) { at = c.start; len = Math.max(.25, (c.end - c.start) + .1); }
-      else if (s.full) { at = Math.max(c.start, c.impact - (s.peak - s.onset)); len = s.full; }
-      else { at = Math.max(c.start, c.impact - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
-      out.push({ at, len, id: s.id, role: s.role, vol: gainFor(s, c), hold: !!(s.hold || c.hold), off: (c.hold && !s.hold) ? Math.max(0, s.peak - .02) : s.onset, label: c.label, motion: c.motion });
-    });
-    /* budget: a word sound right on top of another sound is dropped; at most ~3 a second */
-    plan = out.filter((o, i) => !(o.role === 'word' && out.some((p, j) => j !== i && Math.abs(p.at - o.at) < (p.role === 'word' ? .22 : .3) && (p.role !== 'word' || j < i))));
+    cues.forEach(c => eventsOf(c).forEach(e => {
+      const s = R().lib[e.sound]; if (!s) return;
+      const st = e.strength || 'mid', hit = c.start + e.t;
+      let at, len, off = s.onset, rate = 1, loop = false;
+      if (e.len) {
+        /* it lasts as long as the motion: stretched a little to fit, or its active part repeats */
+        const act = Math.max(.05, s.end - s.onset);
+        if (e.fit) { rate = Math.min(1.25, Math.max(.75, act / e.len)); len = act / rate; at = hit + e.len - len; }
+        else { at = hit; len = e.len; loop = len > act; }
+      } else if (s.full) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = s.full; }
+      else { at = Math.max(c.start, hit - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
+      out.push({ at, len, off, rate, loop, end: s.end, id: e.sound, vol: gainOf(s, st), st, label: c.label, motion: c.motion, why: e.why || c.why || '' });
+    }));
+    plan = out.sort((a, b) => a.at - b.at).filter((o, i, A) => !A.some((p, j) => j < i && p.id === o.id && Math.abs(p.at - o.at) < .05));
     plan.forEach(o => { if (!(o.id in bufs)) bufs[o.id] = null; });
   }
   async function load() {
@@ -121,16 +145,15 @@
     }));
   }
   function play(o) {
-    const b = bufs[o.id], s = R().lib[o.id]; if (!ctx || !b) return;
+    const b = bufs[o.id]; if (!ctx || !b) return;
     const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime;
     src.buffer = b;
-    /* a long motion with a short sound (typing a long line): the sound repeats to cover it */
-    if (o.hold && o.len > b.duration - o.off) { src.loop = true; src.loopStart = o.off; src.loopEnd = b.duration; }
     /* the rules: each repeat a little different, ±3% pitch and ±1.5 dB */
-    src.playbackRate.value = 1 + (Math.random() - .5) * .06;
-    const v = o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20);
-    g.gain.setValueAtTime(v, now); g.gain.setValueAtTime(v, now + Math.max(.01, o.len - .08)); g.gain.linearRampToValueAtTime(0, now + o.len);
-    src.connect(g).connect(ctx.destination); src.start(now, o.off, o.len + .02);
+    src.playbackRate.value = o.rate * (1 + (Math.random() - .5) * .06);
+    if (o.loop) { src.loop = true; src.loopStart = o.off; src.loopEnd = Math.min(b.duration, o.end); }
+    const v = o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20), fade = Math.min(.08, o.len / 3);
+    g.gain.setValueAtTime(v, now); g.gain.setValueAtTime(v, now + Math.max(.01, o.len - fade)); g.gain.linearRampToValueAtTime(0, now + o.len);
+    src.connect(g).connect(ctx.destination); src.start(now, o.off, o.loop ? o.len + .02 : (o.len + .02) * src.playbackRate.value);
     voices.push(src); src.onended = () => { voices = voices.filter(x => x !== src); };
   }
   function hush() { voices.forEach(v => { try { v.stop(); } catch (e) {} }); voices = []; }
@@ -142,13 +165,10 @@
 
   /* a cue sheet: when each motion lands, and which library sound plays with it */
   function sheet() {
-    const rows = cues.slice().sort((a, b) => a.impact - b.impact).map(c => {
-      const s = soundFor(c), heard = plan.some(o => o.motion === c.motion && o.label === c.label);
-      const why = { word: 'كلمة عادية، بلا صوت', key: 'كلمة مهمة: صوت حركتها', cut: 'تنقل مشهد', quiet: 'زينة، بلا صوت' }[c.role || 'word'];
-      const st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية' }[c.strength || (c.role === 'cut' ? 'soft' : 'mid')];
-      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.label || c.motion}</b><br><small>${c.motion}${s && heard ? ' · حركة ' + st : ''}</small></td><td>${s && heard ? '#' + s.id + ' ' + s.name + '<br><small>' + (c.why || why) + '<br>' + s.rms + ' dB · قمة ' + s.pdb + ' dB · ضربة ' + s.attack + ' ms · ' + s.dur + ' ث</small>' : '<small>بلا صوت<br>' + why + '</small>'}</td></tr>`;
-    }).join('');
-    return `<b>ورقة الأصوات</b><br><small>الصوت بس إذا بيعبّر عن يلي عم يصير بهاللحظة: كتابة ← تايبنج، زر ← كبسة زر، نزول ← نزول، تنقل ← ووش ناعم. غير هيك بلا صوت. الجدول: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
+    const L = R().lib, st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية' };
+    const rows = plan.map(o => { const s = L[o.id]; return `<tr><td>${o.at.toFixed(2)}<br><small>${o.len.toFixed(2)} ث</small></td><td><b>${o.label || o.motion}</b><br><small>${o.motion} · ${st[o.st]}${o.loop ? ' · بيتكرر' : ''}${o.rate !== 1 ? ' · ممطوط' : ''}</small></td><td>#${o.id} ${s.name}<br><small>${o.why ? o.why + '<br>' : ''}${s.rms} dB · قمة ${s.pdb} dB · ضربة ${s.attack} ms · ${s.dur} ث</small></td></tr>`; }).join('');
+    const quiet = cues.filter(c => !eventsOf(c).length).map(c => c.label || c.motion).join('، ');
+    return `<b>ورقة الأصوات</b><br><small>كل كلمة وكل عنصر بيظهر إلو صوت بيعبّر عن طريقة ظهوره، بقوة حركته وطولها. الجدول بـruntime.js (MOMENTS) والقياسات من build-sound-map.py.</small><table><tr><th>ثانية</th><th>شو عم يصير</th><th>الصوت</th></tr>${rows}</table>${quiet ? '<small>بلا صوت: ' + quiet + '</small>' : ''}`;
   }
 
   function boot(build) {

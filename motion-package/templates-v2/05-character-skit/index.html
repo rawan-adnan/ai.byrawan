@@ -18,17 +18,17 @@
   <div class="abs center line" id="punch"><span></span></div>
   <div class="abs center line" id="tip"><span></span></div>
 </div>
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script><script src="../../transitions/transitions.js"></script>
 <script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=5"></script><script src="../runtime.js?v=6"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), units = [];
   Background.drive([Background.mount('#bg', T.background, me.background)]);
   units.push(TV2.cue(Motion.mount('#setup span', 'drop-in', { text: T.setup.text, start: T.setup.at }), 'الموقف', { role: 'key', sound: 21, strength: 'mid', why: 'جملة نازلة من فوق' }));
-  TV2.cue(Elements.mount('#chat', 'ui-chat', { start: T.chat.at, text: T.chat.text, text2: T.chat.text2 }), 'السؤال والجواب', { role: 'key', sound: 89, strength: 'soft', why: 'فقاعة شات بتطلع' });
+  TV2.cue(Elements.mount('#chat', 'ui-chat', { start: T.chat.at, text: T.chat.text, text2: T.chat.text2 }), 'الشات: سؤال، الـAI عم يكتب، جواب');
 
   /* the character: one animated drawing per pose, swapped at its second */
   T.poses.forEach((p, i) => {

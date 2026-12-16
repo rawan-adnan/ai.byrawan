@@ -16,9 +16,9 @@
   <div class="abs center line" id="m"><span></span></div>
   <div id="ex"><span></span></div>
 </div>
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=5"></script><script src="../runtime.js?v=6"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), u = [];
@@ -28,7 +28,8 @@ TV2.boot((me, T) => {
   u.push(TV2.cue(Motion.mount('#m span', 'rise-in', { text: T.meaning.text, start: T.meaning.at }), 'المعنى'));
   /* the example sits in one soft card, which comes up with it */
   TV2.onTime(t => { const p = Math.max(0, Math.min(1, (t - T.example.at) / .5)), e = 1 - Math.pow(1 - p, 3); $('#ex').style.opacity = e; $('#ex').style.transform = `translateY(${(1 - e) * 40}px)`; });
-  u.push(TV2.cue(Motion.mount('#ex span', 'type-in', { text: T.example.text, start: T.example.at + .3 }), 'المثال', { role: 'key', sound: 9, strength: 'soft', why: 'كلام عم ينكتب: تايبنج' }));
+  u.push(TV2.cue(Motion.mount('#ex span', 'type-in', { text: T.example.text, start: T.example.at + .3 }), 'المثال', { why: 'كلام عم ينكتب: تايبنج لآخر حرف' }));
+  TV2.cues.push({ motion: 'card', start: T.example.at, impact: T.example.at + .15, end: T.example.at + .5, label: 'كرت المثال بيطلع', sound: 72, strength: 'soft', why: 'كرت ورق بيطلع' });
   Motion.drive(u);
 });
 </script></body></html>

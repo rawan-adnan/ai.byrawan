@@ -23,9 +23,9 @@
   <div id="frame"><div class="side" id="before"></div><div class="side" id="after"></div><div id="bar"><i></i></div></div>
   <div class="abs center line" id="line"><span></span></div>
 </div>
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=5"></script><script src="../runtime.js?v=6"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s);
@@ -63,6 +63,8 @@ TV2.boot((me, T) => {
     $('#tb').style.opacity = 1 - clamp((u - .5) * 4); $('#ta').style.opacity = clamp((u - .3) * 4);
   });
   TV2.cues.push({ motion: 'swipe-premium', start: T.wipe, impact: T.wipe + .6, end: T.wipe + 1.2, label: 'المسحة لـ«بعد»', role: 'key', sound: 76, strength: 'mid', why: 'ستارة بتنسحب وبتكشف «بعد»' });
+  TV2.cues.push({ motion: 'wipe-back', start: T.split, impact: T.split + .4, end: T.split + .8, label: 'الخط بيرجع للنص', sound: 76, strength: 'soft', why: 'ستارة بترجع لنص الشاشة' });
+  TV2.cues.push({ motion: 'wipe-again', start: T.split + 1.6, impact: T.split + 1.95, end: T.split + 2.3, label: '«بعد» بتكمل', sound: 76, strength: 'soft', why: 'ستارة بتنسحب لآخرها' });
   Motion.drive([TV2.cue(Motion.mount('#line span', 'rise-in', { text: T.line.text, start: T.line.at }), 'الجملة', { role: 'key', sound: 31, strength: 'soft', why: 'سطر طالع من تحت' })]);
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: حط صورتين حقيقيين بـmedia</div>');
 });
