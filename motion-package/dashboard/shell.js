@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const TABS = [
-    { id: 'templates', name: 'القوالب', src: 'dashboard/templates.html?v=7' },
+    { id: 'templates', name: 'القوالب', src: 'dashboard/templates.html?v=8' },
     { id: 'motions', name: 'الحركات', src: 'gallery/index.html' },
     { id: 'sounds', name: 'الأصوات', src: 'dashboard/sounds.html' },
     { id: 'backgrounds', name: 'الخلفيات', src: 'backgrounds/index.html' },
