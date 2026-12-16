@@ -1,0 +1,97 @@
+{
+ "character": "girl",
+ "name_ar": "البنّوتة",
+ "viewBox": [
+  0,
+  0,
+  400,
+  560
+ ],
+ "bottom": "feet on ground y=528",
+ "actions": [
+  {
+   "id": "01-idle",
+   "name_ar": "رايقة",
+   "duration": 3,
+   "loop": true,
+   "use": "أول ظهور، أو مزاج عادي حلو"
+  },
+  {
+   "id": "02-wave",
+   "name_ar": "بتسلّم",
+   "duration": 1.4,
+   "loop": true,
+   "use": "مرحبا أو باي"
+  },
+  {
+   "id": "03-happy",
+   "name_ar": "مبسوطة",
+   "duration": 1,
+   "loop": true,
+   "use": "زبطت، أو خبر حلو"
+  },
+  {
+   "id": "04-excited",
+   "name_ar": "متحمّسة",
+   "duration": 1,
+   "loop": true,
+   "use": "إطلاق جديد أو شي ناطرته"
+  },
+  {
+   "id": "05-love",
+   "name_ar": "مغرمة",
+   "duration": 2,
+   "loop": true,
+   "use": "شي بتحبه كتير"
+  },
+  {
+   "id": "06-shy",
+   "name_ar": "مستحية",
+   "duration": 2.4,
+   "loop": true,
+   "use": "مديح أو موقف محرج"
+  },
+  {
+   "id": "07-think",
+   "name_ar": "عم تفكّر",
+   "duration": 2.4,
+   "loop": true,
+   "use": "سؤال أو قرار"
+  },
+  {
+   "id": "08-stretch",
+   "name_ar": "عم تتمطّى",
+   "duration": 3,
+   "loop": true,
+   "use": "بداية يوم أو استراحة"
+  },
+  {
+   "id": "09-yawn",
+   "name_ar": "عم تتثاوب",
+   "duration": 3,
+   "loop": true,
+   "use": "ملل أو آخر الليل"
+  },
+  {
+   "id": "10-backache",
+   "name_ar": "وجعها ضهرها",
+   "duration": 2.4,
+   "loop": true,
+   "use": "تعب من القعدة أو شغل طويل"
+  },
+  {
+   "id": "11-sleepy",
+   "name_ar": "نعسانة",
+   "duration": 3,
+   "loop": true,
+   "use": "آخر الليل أو شغل ممل"
+  },
+  {
+   "id": "12-cry",
+   "name_ar": "عم تبكي",
+   "duration": 2,
+   "loop": true,
+   "use": "خبر بيزعّل، أو ما زبطت"
+  }
+ ]
+}
