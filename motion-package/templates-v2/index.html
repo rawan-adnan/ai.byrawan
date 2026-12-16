@@ -33,9 +33,9 @@ const T = [
    'تجربة أداة جديدة: البرومبت، الانتظار، النتيجة، وتقييمك الحقيقي.',
    'Elements (ui-phone، ui-prompt، ui-progress، ui-card، touch-tap، ui-rating)، Motion، Background (glass-panels)، Identity'],
   ['03-before-after', 'قبل وبعد', 'جديد', 1,
-   'المقارنة بتعلّم بثانية شو بتاخد صفحة شرح، وبتخلي الفرق ينشاف بالعين.',
+   'نفس الطلب بطريقتين على خلفية وحدة: رمادي لـ«قبل» ولون الهوية لـ«بعد»، فالفرق بيبين بلا تعجيق.',
    'برومبت عادي ضد برومبت واضح، أداتين ضد بعض، شغل يدوي ضد AI.',
-   'Elements (ui-chat، chart-compare، icon-check وicon-cross)، Transition (neon-wipe، shake-hit)، Motion (stamp-in، conclusion-press)، Background'],
+   'Elements (ui-chat، icon-check وicon-cross)، Transition (blur-melt)، Motion (rise-in)، Identity'],
   ['04-steps-notebook', 'خطوات عالدفتر', 'جديد (من فكرة الدفتر بالكتالوج)', 1,
    'محتوى الخطوات هو أكتر شي بينحفظ، وشكل الدفتر بيعطيه إحساس «ملاحظات المهندسة» الخاص فيكي.',
    '٣ خطوات لـ…، طريقة استعمال، checklist.',
@@ -45,9 +45,9 @@ const T = [
    'ميم تعليمي: «لما تسأل الـAI وبيرد…»، وبالآخر الحل.',
    'مكتبات الشخصيات (القطة، البنّوتة، البلوبة، بنت الكعكة، سوّاقة القهوة)، Elements (ui-chat)، Motion (slam، drop-in)، Transition (shake-hit)، Background'],
   ['06-glass-cards', 'كروت زجاج', 'جديد (بدل القالب الزجاجي)', 1,
-   'زجاج حقيقي بيغبّش الألوان يلي وراه، والكروت بتطلع وحدة ورا وحدة، فالقائمة القصيرة بتبين أنيقة وبتنقرا بسرعة.',
-   'قائمة قصيرة: 3 أدوات، نصائح، أخبار الأسبوع، وبالآخر دعوة حفظ.',
-   'Background (aurora)، Elements (أيقونات)، Motion (focus-in، rise-in، pop-in)، Transition (glow-pulse)، Identity، وزجاج بالـCSS']
+   'بوكسين زجاج بس فوق دواير ملونة، والزجاج بيغبّش حدودها فبيبين إنه زجاج. فكرة وحدة بأبسط شكل.',
+   'أداة اليوم، نصيحة اليوم، أو أي فكرة وحدة.',
+   'Elements (أيقونة)، Motion (rise-in، pop-in)، Identity، وزجاج بالـCSS']
 ];
 document.getElementById('list').innerHTML = T.map(([dir, name, tag, isNew, why, use, libs], i) => `
   <article class="card"><div class="top">

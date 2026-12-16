@@ -3,15 +3,16 @@
 <title>قالب 3 — قبل وبعد</title>
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
-.badge{top:130px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:26px}
-.badge .pill{font-size:60px;padding:.15em .9em}.badge .ic{width:130px}
+/* one calm ground for both sides; «قبل» is grey, «بعد» takes the identity colour */
+.scene{background:var(--m-bg)}
+#s0{--m-accent:#8b8a94;--m-soft:#dcdbe0}
+.lbl{top:230px;font-size:46px;font-weight:600;color:var(--m-accent)}
 .ttl{top:300px}
-.chat{left:90px;top:500px;width:900px}
-.verdict{top:1260px;font-size:84px;font-weight:800;color:var(--m-accent)}
-.cmp{left:160px;top:1190px;width:760px}
-.src{top:1590px;font-size:30px;opacity:.65}
-.outro{top:1700px;font-size:84px;font-weight:800}
-#s0{--m-accent:#9c3a2e}
+.chat{left:110px;top:520px;width:860px}
+.mark{left:460px;top:1210px;width:160px}
+.vd{top:1410px;font-size:64px;font-weight:700}
+.outro{top:1620px;font-size:80px;font-weight:800;color:var(--m-accent)}
+.cmp{left:190px;top:1200px;width:700px}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
   <div class="scene" id="s0"></div>
@@ -19,39 +20,29 @@
 </div>
 <script src="data.js"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../../backgrounds/backgrounds.js"></script><script src="../../transitions/transitions.js"></script>
-<script src="../../elements/elements.js"></script>
+<script src="../../transitions/transitions.js"></script><script src="../../elements/elements.js"></script>
 <script src="../sound-map.js"></script><script src="../runtime.js"></script>
 <script>
 TV2.boot((me, T) => {
-  const $ = s => document.querySelector(s), units = [], tr = [];
-  const add = (sc, cls, html) => { sc.insertAdjacentHTML('beforeend', `<div class="abs ${cls}">${html || ''}</div>`); return sc.lastElementChild; };
-  const side = (sc, d, icon, t0) => {
-    const b = add(sc, 'badge'), p = document.createElement('span'); p.className = 'pill'; b.append(p);
-    const ic = document.createElement('div'); ic.className = 'ic'; b.append(ic);
-    units.push(TV2.cue(Motion.mount(p, 'pop-in', { text: d.label, start: t0 })));
-    TV2.cue(Elements.mount(ic, icon, { start: t0 + .25 }));
-    units.push(TV2.cue(Motion.mount(add(sc, 'center line title ttl', '<span></span>').firstChild, 'rise-in', { text: d.title, start: t0 + .4 })));
-    TV2.cue(Elements.mount(add(sc, 'chat'), 'ui-chat', { start: t0 + .8, text: d.prompt, text2: d.answer }), 'السؤال والجواب');
+  const $ = s => document.querySelector(s), units = [];
+  document.getElementById('stage').style.setProperty('--m-bg', me.palette.bg);
+  const add = (sc, cls) => { const d = document.createElement('div'); d.className = 'abs ' + cls; sc.append(d); return d; };
+  const line = (sc, cls) => { const d = add(sc, 'center line ' + cls), s = document.createElement('span'); d.append(s); return s; };
+  /* each side: its label, its title, the question and answer, then one mark and a two-word verdict */
+  const side = (sc, d, t0, icon) => {
+    line(sc, 'lbl').textContent = d.label;
+    units.push(TV2.cue(Motion.mount(line(sc, 'title ttl'), 'rise-in', { text: d.title, start: t0 + .1 }), d.label));
+    TV2.cue(Elements.mount(add(sc, 'chat'), 'ui-chat', { start: t0 + .5, text: d.prompt, text2: d.answer }), 'السؤال والجواب');
+    if (d.compare) TV2.cue(Elements.mount(add(sc, 'cmp'), 'chart-compare', { start: t0 + 2.8, items: d.compare.items, values: d.compare.values, unit: d.compare.unit }), 'الرقمين');
+    else {
+      TV2.cue(Elements.mount(add(sc, 'mark'), icon, { start: t0 + 2.6 }), 'الحكم');
+      units.push(Motion.mount(line(sc, 'vd'), 'rise-in', { text: d.verdict, start: t0 + 2.9 }));
+    }
   };
-  /* before: a plain paper ground; after: the template's own colours */
-  const bgs = [Background.mount('#s0', 'paper-soft', { bg: '#eceae4', accent: '#9a958a' }), Background.mount('#s1', 'dot-wave', me.background)];
-  Background.drive(bgs);
-  const s0 = $('#s0'), s1 = $('#s1');
-  s0.style.background = '#eceae4';
-  side(s0, T.before, 'icon-cross', .1);
-  units.push(TV2.cue(Motion.mount(add(s0, 'center line verdict', '<span></span>').firstChild, 'stamp-in', { text: T.before.verdict, start: T.before.verdictAt }), 'الحكم'));
-  tr.push(TV2.cue(Transition.mount('#stage', 'shake-hit', { on: s0, start: T.before.verdictAt + .12, ...me.transition })));
-
-  side(s1, T.after, 'icon-check', T.after.at);
-  const c = T.compare;
-  TV2.cue(Elements.mount(add(s1, 'cmp'), 'chart-compare', { start: c.at, items: c.items, values: c.values, unit: c.unit }), 'الرقمين');
-  const src = add(s1, 'center line src'); src.textContent = c.source;
-  TV2.between(src, c.at + .6, 99);
-  units.push(TV2.cue(Motion.mount(add(s1, 'center line outro', '<span></span>').firstChild, 'conclusion-press', { text: T.outro.text, start: T.outro.at, items: [] }), 'الخلاصة'));
-
-  tr.push(TV2.cue(Transition.mount('#stage', T.cut.id, { from: s0, to: s1, start: T.cut.at, ...me.transition }), 'قبل ← بعد'));
-  if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: الرقم لازم يكون حقيقي ومن مصدر</div>');
-  Motion.drive(units); Transition.drive(tr);
+  side($('#s0'), T.before, 0, 'icon-cross');
+  side($('#s1'), { ...T.after, compare: T.compare }, T.cut + .3, 'icon-check');
+  units.push(TV2.cue(Motion.mount(line($('#s1'), 'outro'), 'rise-in', { text: T.outro.text, start: T.outro.at }), 'الخلاصة'));
+  Transition.drive([TV2.cue(Transition.mount('#stage', 'blur-melt', { from: '#s0', to: '#s1', start: T.cut, ...me.transition }), 'قبل ← بعد')]);
+  Motion.drive(units);
 });
 </script></body></html>
