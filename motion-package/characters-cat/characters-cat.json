@@ -1,0 +1,85 @@
+{
+ "character": "cat",
+ "name_ar": "القطة",
+ "viewBox": [
+  0,
+  0,
+  400,
+  540
+ ],
+ "bottom": "ground",
+ "ground_y": 505,
+ "stage": "#e5ad45",
+ "actions": [
+  {
+   "id": "01-rest",
+   "name_ar": "مش فارقة معها",
+   "duration": 3.2,
+   "loop": true,
+   "use": "أول ظهور، أو مزاجها العادي"
+  },
+  {
+   "id": "02-side-eye",
+   "name_ar": "بتطلّع بطرف عينها",
+   "duration": 3.2,
+   "loop": true,
+   "use": "كلام ما بيتصدّق، أو «عن جد؟»"
+  },
+  {
+   "id": "03-slow-blink",
+   "name_ar": "رمشة بطيئة",
+   "duration": 3,
+   "loop": true,
+   "use": "شي بتحبه بس ما رح تعترف"
+  },
+  {
+   "id": "04-annoyed",
+   "name_ar": "منزعجة",
+   "duration": 1.6,
+   "loop": true,
+   "use": "شي مزعج، أو حدا قاطعها"
+  },
+  {
+   "id": "05-ignore",
+   "name_ar": "عم تطنّش",
+   "duration": 3.2,
+   "loop": true,
+   "use": "طلب ما بدها تنفّذه، أو «مش سامعة»"
+  },
+  {
+   "id": "06-sigh",
+   "name_ar": "بتتنهّد",
+   "duration": 2.6,
+   "loop": true,
+   "use": "ملل، أو «مرة كمان؟»"
+  },
+  {
+   "id": "07-zoomies",
+   "name_ar": "جنّت فجأة",
+   "duration": 1,
+   "loop": true,
+   "use": "خبر بيجنّن، أو طاقة فجأة"
+  },
+  {
+   "id": "08-judge",
+   "name_ar": "عم تحكم عليك",
+   "duration": 3.2,
+   "loop": true,
+   "use": "غلطة واضحة، أو قرار غلط"
+  },
+  {
+   "id": "09-stretch",
+   "name_ar": "بتتمطّى وبتتثاوب",
+   "duration": 2.6,
+   "loop": true,
+   "use": "صباح، أو آخر شغل طويل"
+  },
+  {
+   "id": "10-purr",
+   "name_ar": "بتخرخر",
+   "duration": 1.6,
+   "loop": true,
+   "use": "مرتاحة أخيرا، أو شي حلو بالسر"
+  }
+ ]
+}
