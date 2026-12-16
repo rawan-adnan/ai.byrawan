@@ -5,7 +5,7 @@ window.TEMPLATE = {
   id: 'ai-word',
   name: 'كلمة AI',
   duration: 7,
-  identity: { palette: 'rawan', font: 'beiruti', caption: 'tajawal' },
+  identity: { palette: 'mint', font: 'beiruti', caption: 'tajawal' },
   label: 'كلمة اليوم',
   word: { text: 'برومبت', en: 'Prompt', at: 0.3 },
   meaning: { text: 'الطلب يلي بتكتبه للذكاء الاصطناعي', at: 1.8 },

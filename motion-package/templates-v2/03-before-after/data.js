@@ -8,7 +8,7 @@ window.TEMPLATE = {
   id: 'before-after',
   name: 'قبل وبعد',
   duration: 8,
-  identity: { palette: 'rawan', font: 'lalezar', caption: 'tajawal' },
+  identity: { palette: 'ocean', font: 'lalezar', caption: 'tajawal' },
   before: { label: 'قبل', media: '', poster: 'قهوة الصبح' },
   after: { label: 'بعد', media: '', poster: 'قهوة الصبح', character: 'characters-driver/static/02-sip.svg' },
   wipe: 1.6,

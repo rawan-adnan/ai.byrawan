@@ -3,35 +3,56 @@
 <title>قالب 7 — خبر AI بـ30 ثانية</title>
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
-#k{top:330px}
-#k span{font-size:52px}
-.hl{font-size:118px;font-weight:800}
-#h0{top:470px}#h1{top:620px}
-#src{top:800px;font-size:40px;opacity:.6}
-#rule{position:absolute;left:340px;right:340px;top:980px;height:6px;border-radius:3px;background:var(--m-accent);transform-origin:50% 50%}
-#why{top:1080px;font-size:60px;font-weight:700;color:var(--m-accent)}
-#ans{top:1190px;font-size:66px;font-weight:600}
+/* a front page: masthead between double rules, a red «new» strip, the headline, its source, why it matters */
+.rule{position:absolute;left:80px;right:80px;height:0;border-top:4px solid var(--m-ink)}
+.rule.d{border-top:10px double var(--m-ink);height:0}
+#r1{top:170px}#r2{top:420px}
+#paper{top:200px;font-size:150px;font-weight:700}
+#date{top:370px;font-size:34px;opacity:.7}
+#flash{position:absolute;left:0;right:0;top:500px;height:130px;background:var(--m-accent);transform-origin:100% 50%}
+#flash .t{position:absolute;left:0;right:0;top:12px;text-align:center;font-size:96px;font-weight:700;color:#fff}
+.hl{font-size:132px;font-weight:700}
+#h0{top:700px}#h1{top:860px}
+#src{top:1060px;font-size:40px;opacity:.65}
+#r3{top:1150px;left:300px;right:300px}
+#why{top:1210px;font-size:60px;font-weight:700;color:var(--m-accent)}
+#ans{top:1300px;font-size:64px}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
-  <div class="abs center line" id="k"><span class="pill"></span></div>
+  <div class="layer" id="bg"></div>
+  <div class="rule d" id="r1"></div>
+  <div class="abs center line" id="paper"><span></span></div>
+  <div class="abs center line" id="date"><span></span></div>
+  <div class="rule d" id="r2"></div>
+  <div id="flash"><div class="t"><span></span></div></div>
   <div class="abs center line hl" id="h0"><span></span></div>
   <div class="abs center line hl" id="h1"><span></span></div>
   <div class="abs center line" id="src"><span></span></div>
-  <div id="rule"></div>
+  <div class="rule" id="r3"></div>
   <div class="abs center line" id="why"><span></span></div>
   <div class="abs center line" id="ans"><span></span></div>
 </div>
-<script src="data.js?v=1"></script>
+<script src="data.js?v=5"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script src="../../backgrounds/backgrounds.js"></script>
+<script src="../sound-map.js?v=2"></script><script src="../runtime.js?v=2"></script>
 <script>
 TV2.boot((me, T) => {
-  const $ = s => document.querySelector(s), u = [];
-  u.push(TV2.cue(Motion.mount('#k span', 'pop-in', { text: T.kicker.text, start: T.kicker.at }), 'خبر'));
+  const $ = s => document.querySelector(s), u = [], clamp = x => Math.max(0, Math.min(1, x)), out3 = x => 1 - Math.pow(1 - x, 3);
+  Background.drive([Background.mount('#bg', 'paper-soft', me.background)]);
+  /* the page turns in: masthead and rules first */
+  TV2.cues.push({ motion: 'page-turn', start: 0, impact: .05, end: .9, label: 'الجريدة' });
+  const grow = (el, at) => TV2.onTime(t => { el.style.transform = `scaleX(${out3(clamp((t - at) / .5))})`; });
+  ['#r1', '#r2'].forEach((r, i) => grow($(r), .05 + i * .1));
+  u.push(Motion.mount('#paper span', 'rise-in', { text: T.paper, start: .15 }));
+  u.push(Motion.mount('#date span', 'rise-in', { text: T.date, start: .4 }));
+  /* the red strip slides in from the right, then «نزل جديد» is stamped on it */
+  TV2.onTime(t => { $('#flash').style.transform = `scaleX(${out3(clamp((t - T.flash.at) / .35))})`; });
+  TV2.cues.push({ motion: 'swipe-premium', start: T.flash.at, impact: T.flash.at + .1, end: T.flash.at + .35, label: 'الشريط' });
+  u.push(TV2.cue(Motion.mount('#flash .t span', 'stamp-in', { text: T.flash.text, start: T.flash.at + .3 }), 'نزل جديد'));
   T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, 'rise-in', { text: l, start: T.headline.at + i * .3 }), 'العنوان')));
   u.push(Motion.mount('#src span', 'rise-in', { text: T.source.text, start: T.source.at }));
-  /* one short line drawn between the news and why it matters */
-  TV2.onTime(t => { const p = Math.max(0, Math.min(1, (t - T.why.at + .4) / .4)); $('#rule').style.transform = `scaleX(${1 - Math.pow(1 - p, 3)})`; });
+  grow($('#r3'), T.why.at - .3);
   u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك'));
   u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب'));
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: الخبر ومصدره لازم يكونوا حقيقيين</div>');

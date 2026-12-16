@@ -5,7 +5,7 @@ window.TEMPLATE = {
   id: 'top-5',
   name: 'توب 5',
   duration: 10,
-  identity: { palette: 'rawan', font: 'lalezar', caption: 'tajawal' },
+  identity: { palette: 'sport', font: 'lalezar', caption: 'tajawal' },
   title: { text: 'أفضل 5 أدوات AI', at: 0.2, until: 1.4 },
   items: ['الأداة الخامسة', 'الأداة الرابعة', 'الأداة التالتة', 'الأداة التانية', 'الأداة الأولى'],
   start: 1.5,

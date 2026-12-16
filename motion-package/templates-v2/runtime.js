@@ -10,6 +10,8 @@
   'use strict';
   const q = new URLSearchParams(location.search);
   const RENDER = q.has('render'), MINI = q.has('mini'), FREEZE = q.has('t') ? +q.get('t') : null;
+  /* sound plays in the page itself, and in a mini preview only when it asks for it (?mini&sound) */
+  const SOUND = !RENDER && FREEZE == null && (!MINI || q.has('sound'));
   const cues = [], hooks = [];
   const seek = t => root.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: t } }));
   root.addEventListener('hf-seek', e => hooks.forEach(f => f(e.detail.time)));
@@ -60,25 +62,60 @@
 #tv2-cues table{width:100%;border-collapse:collapse}#tv2-cues td,#tv2-cues th{padding:4px 6px;border-bottom:1px solid #0001;text-align:right;vertical-align:top}#tv2-cues small{color:#666}`;
     document.head.append(css);
     const bar = document.createElement('div'); bar.id = 'tv2-bar';
-    bar.innerHTML = `<button id="tv2-play">⏸ وقف</button><button id="tv2-again">↺ من الأول</button><input id="tv2-range" type="range" min="0" max="${dur}" step="0.01" value="0"><span id="tv2-time"></span><button id="tv2-sheet">الأصوات المقترحة</button><a href="../" style="color:#a99ce8;white-space:nowrap">كل القوالب</a>`;
+    bar.innerHTML = `<button id="tv2-play">⏸ وقف</button><button id="tv2-again">↺ من الأول</button><input id="tv2-range" type="range" min="0" max="${dur}" step="0.01" value="0"><span id="tv2-time"></span><button id="tv2-sound">🔊 الصوت</button><button id="tv2-sheet">ورقة الأصوات</button><a href="../" style="color:#a99ce8;white-space:nowrap">كل القوالب</a>`;
     document.body.append(bar);
     const box = document.createElement('div'); box.id = 'tv2-cues'; document.body.append(box);
     const $ = id => document.getElementById(id), r = $('tv2-range');
     $('tv2-play').onclick = () => state.toggle();
     $('tv2-again').onclick = () => state.go(0, true);
+    $('tv2-sound').onclick = () => { muted = !muted; $('tv2-sound').textContent = muted ? '🔇 الصوت' : '🔊 الصوت'; };
     r.oninput = () => state.go(+r.value, false);
     $('tv2-sheet').onclick = () => { box.style.display = box.style.display === 'block' ? 'none' : 'block'; if (box.style.display === 'block') box.innerHTML = sheet(); };
     return (t, playing) => { r.value = t; $('tv2-time').textContent = t.toFixed(1) + ' / ' + dur + ' ث'; $('tv2-play').textContent = playing ? '⏸ وقف' : '▶ شغّل'; };
   }
 
-  /* a cue sheet: when each motion lands, and which library sound sounds.json links to it */
+  /* the library sound for a motion: what sounds.json links to it, or the fallback for its kind */
+  function soundOf(motion) {
+    const own = (root.SOUND_MAP || {})[motion];
+    if (own && own.length) return own[0];
+    const f = (root.SOUND_FALLBACK || []).find(([p]) => motion.startsWith(p));
+    return f ? f[1] : null;
+  }
+  /* the sound plan: every cue plays its sound on the frame it lands, at its grade's level
+     (main sound full, secondary 6 dB lower), never twice within a few frames */
+  const LEVEL = g => /^أساسي/.test(g) ? .9 : /^تانوي/.test(g) ? .45 : /صغير|الأوطى/.test(g) ? .32 : .6;
+  const BASE = new URL('../../', location.href).href;
+  let plan = [], pool = {}, muted = false, last = null;
+  function buildPlan() {
+    const out = [];
+    cues.slice().sort((a, b) => a.impact - b.impact).forEach(c => {
+      const s = soundOf(c.motion); if (!s) return;
+      if (out.some(o => o.src === s.src && Math.abs(o.at - c.impact) < .09)) return;
+      out.push({ at: Math.max(c.start, c.impact - .02), src: s.src, vol: LEVEL(String(s.grade)) });
+    });
+    out.forEach(o => { if (!pool[o.src]) { const a = new Audio(BASE + o.src); a.preload = 'auto'; pool[o.src] = a; } });
+    plan = out;
+  }
+  function play(o) {
+    const a = pool[o.src].cloneNode();
+    /* the rules: each repeat a little different, ±3% pitch and ±1.5 dB */
+    a.preservesPitch = false; a.playbackRate = 1 + (Math.random() - .5) * .06;
+    a.volume = Math.min(1, o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20));
+    a.play().catch(() => {});
+  }
+  function hear(t) {
+    if (!SOUND || muted) { last = t; return; }
+    if (last != null && t > last && t - last < .5) plan.forEach(o => { if (o.at > last && o.at <= t) play(o); });
+    last = t;
+  }
+
+  /* a cue sheet: when each motion lands, and which library sound plays with it */
   function sheet() {
-    const map = root.SOUND_MAP || {};
     const rows = cues.slice().sort((a, b) => a.impact - b.impact).map(c => {
-      const s = (map[c.motion] || [])[0];
-      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.motion}</b>${c.label ? '<br><small>' + c.label + '</small>' : ''}</td><td>${s ? s.name + '<br><small>' + s.grade + '</small>' : '<small>بلا صوت بالمكتبة لهلق</small>'}</td></tr>`;
+      const s = soundOf(c.motion);
+      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.motion}</b>${c.label ? '<br><small>' + c.label + '</small>' : ''}</td><td>${s ? s.name + '<br><small>' + s.grade + '</small>' : '<small>بلا صوت</small>'}</td></tr>`;
     }).join('');
-    return `<b>ورقة الأصوات</b><br><small>اقتراح من ربط الحركات بالأصوات بـsounds.json. الاختيار النهائي والمستوى لميلو.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
+    return `<b>ورقة الأصوات</b><br><small>الصوت يلي عم يشتغل مع كل حركة، من مكتبة الأصوات (sounds.json). لتغييره: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
   }
 
   function boot(build) {
@@ -94,13 +131,22 @@
     let t0 = 0, cur = 0, playing = true, ui = null;
     const state = {
       toggle() { playing = !playing; t0 = performance.now() - cur * 1000; },
-      go(t, play) { cur = t; t0 = performance.now() - t * 1000; if (play) playing = true; seek(cur); ui && ui(cur, playing); }
+      go(t, play) { cur = t; t0 = performance.now() - t * 1000; if (play) playing = true; last = null; seek(cur); ui && ui(cur, playing); }
     };
     ready.then(() => {
       if (!MINI) ui = controls(dur, state);
+      buildPlan();
+      /* browsers start sound only after a click: the first click on the page starts the reel again with sound */
+      if (SOUND && !MINI) {
+        const hint = document.createElement('div');
+        hint.textContent = '🔈 كبسي بأي مكان لتسمعي الصوت';
+        hint.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#14131cdd;color:#fff;padding:10px 18px;border-radius:12px;font:500 16px system-ui,sans-serif;pointer-events:none';
+        document.body.append(hint);
+        addEventListener('pointerdown', () => { hint.remove(); Object.values(pool).forEach(a => a.load()); state.go(0, true); }, { once: true });
+      }
       t0 = performance.now();
       const tick = now => {
-        if (playing) { cur = ((now - t0) / 1000) % dur; seek(cur); ui && ui(cur, playing); }
+        if (playing) { cur = ((now - t0) / 1000) % dur; seek(cur); hear(cur); ui && ui(cur, playing); }
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
