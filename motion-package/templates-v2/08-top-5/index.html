@@ -13,13 +13,13 @@
   <div class="abs center line" id="t"><span></span></div>
   <div class="abs center line" id="small"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), u = [], N = T.items.length;
-  u.push(TV2.cue(Motion.mount('#t span', 'slam', { text: T.title.text, start: T.title.at }), 'العنوان', { role: 'key', sound: 1, strength: 'strong', why: 'عنوان بيخبط: كبسة' }));
+  u.push(TV2.cue(Motion.mount('#t span', 'slam', { text: T.title.text, start: T.title.at }), 'العنوان', { weight: 'big', why: 'عنوان كبير بيخبط' }));
   TV2.between('#t', 0, T.title.until);
   /* the title stays small at the top while the countdown runs */
   $('#small span').textContent = T.title.text; TV2.between('#small', T.title.until, 99);
@@ -28,8 +28,8 @@ TV2.boot((me, T) => {
     const it = document.createElement('div'); it.className = 'it'; $('#stage').append(it);
     const n = document.createElement('div'); n.className = 'n'; it.append(n); const ns = document.createElement('span'); n.append(ns);
     const w = document.createElement('div'); w.className = 'w'; it.append(w); const ws = document.createElement('span'); w.append(ws);
-    u.push(TV2.cue(Motion.mount(ns, last ? 'slam' : 'pop-in', { text: String(N - i), start: at }), 'رقم ' + (N - i), last ? { role: 'key', sound: 7, strength: 'strong', why: 'الأول بخبطة: كبستين' } : { role: 'key', sound: 34, strength: 'soft', why: 'رقم صغير بيطلع: كليك بلاستيك' }));
-    u.push(TV2.cue(Motion.mount(ws, 'rise-in', { text: name, start: at + .25 }), name, 'word'));
+    u.push(TV2.cue(Motion.mount(ns, last ? 'slam' : 'pop-in', { text: String(N - i), start: at }), 'رقم ' + (N - i), last ? { weight: 'big', why: 'الأول بخبطة تقيلة' } : { weight: 'mid', sound: 34, why: 'رقم بيطلع: كليك بلاستيك' }));
+    u.push(TV2.cue(Motion.mount(ws, 'rise-in', { text: name, start: at + .25 }), name, { weight: 'mid' }));
     TV2.between(it, at, last ? 99 : at + T.each);
   });
   Motion.drive(u);

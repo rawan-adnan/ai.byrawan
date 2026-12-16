@@ -8,10 +8,10 @@
 .arrow{width:170px;margin-top:10px}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920"></div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../transitions/transitions.js"></script><script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const stage = document.getElementById('stage'), p = me.palette, units = [], tr = [];
@@ -25,7 +25,7 @@ TV2.boot((me, T) => {
     b.lines.forEach(l => {
       const ln = document.createElement('div'); ln.className = 'line'; ln.style.fontSize = l.size + 'px'; sc.append(ln);
       const w = document.createElement('span'); ln.append(w);
-      units.push(TV2.cue(Motion.mount(w, l.motion, { text: l.text, text2: l.text2, start: l.at }), l.text, { strength: l.strength || (l.size >= 190 ? 'strong' : l.size >= 120 ? 'mid' : 'soft'), ...(l.sound ? { sound: l.sound } : {}) }));
+      units.push(TV2.cue(Motion.mount(w, l.motion, { text: l.text, text2: l.text2, start: l.at }), l.text, { weight: l.motion === 'stamp-in' ? 'box' : l.size >= 190 ? 'big' : l.size >= 120 ? 'mid' : 'small', ...(l.sound ? { sound: l.sound } : {}) }));
       if (l.strike != null) {
         /* the same words, crossed out, take over in the same spot */
         ln.style.display = 'grid'; w.style.gridArea = '1/1';

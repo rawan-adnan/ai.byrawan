@@ -22,10 +22,10 @@
   <div class="glass" id="b2"><div class="ic"></div><div class="t"><span></span></div><div class="s"><span></span></div></div>
   <div class="abs center line" id="end"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), units = [];
@@ -46,11 +46,11 @@ TV2.boot((me, T) => {
     el.style.opacity = u; el.style.transform = `translateY(${(1 - u) * 70}px)`;
   });
   rise($('#b1'), T.title.at); rise($('#b2'), T.card.at);
-  units.push(TV2.cue(Motion.mount('#b1 .t span', 'rise-in', { text: T.title.text, start: T.title.at + .2 }), 'بوكس الزجاج الأول', { role: 'key', sound: 35, strength: 'soft', why: 'بوكس زجاج بيبين: طرقة زجاج' }));
+  units.push(TV2.cue(Motion.mount('#b1 .t span', 'rise-in', { text: T.title.text, start: T.title.at + .2 }), 'بوكس الزجاج الأول', { weight: 'box', sound: 35, why: 'كلمة جوا بوكس زجاج: طرقة زجاج، أعلى شي' }));
   TV2.cue(Elements.mount('#b2 .ic', T.card.icon, { start: T.card.at + .3 }), 'الأيقونة');
-  units.push(TV2.cue(Motion.mount('#b2 .t span', 'rise-in', { text: T.card.title, start: T.card.at + .4 }), 'بوكس الزجاج التاني', { role: 'key', sound: 35, strength: 'mid', why: 'بوكس زجاج بيبين: طرقة زجاج' }));
+  units.push(TV2.cue(Motion.mount('#b2 .t span', 'rise-in', { text: T.card.title, start: T.card.at + .4 }), 'بوكس الزجاج التاني', { weight: 'box', sound: 35, why: 'كلمة جوا بوكس زجاج: طرقة زجاج، أعلى شي' }));
   units.push(Motion.mount('#b2 .s span', 'rise-in', { text: T.card.sub, start: T.card.at + .7 }));
-  units.push(TV2.cue(Motion.mount('#end span', 'pop-in', { text: T.end.text, start: T.end.at }), 'الختام', { strength: 'soft' }));
+  units.push(TV2.cue(Motion.mount('#end span', 'pop-in', { text: T.end.text, start: T.end.at }), 'الختام', { weight: 'small' }));
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: حط اسم الأداة الحقيقية</div>');
   Motion.drive(units);
 });

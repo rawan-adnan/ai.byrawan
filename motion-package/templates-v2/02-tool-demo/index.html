@@ -21,17 +21,17 @@
   <div class="abs" id="rate"></div>
   <div class="abs center line" id="verdict"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script><script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), units = [];
   Background.drive([Background.mount('#bg', T.background, me.background)]);
   $('#kick span').className = 'pill kicker';
-  units.push(TV2.cue(Motion.mount('#kick span', 'pop-in', { text: T.kicker, start: .15 }), 'جرّبتلك', { sound: 89, strength: 'soft', why: 'كبسولة بتطلع فجأة: بوب' }));
-  units.push(TV2.cue(Motion.mount('#head span', 'rise-in', { text: T.title, start: .4 }), 'العنوان', { role: 'key', sound: 31, strength: 'soft', why: 'سطر طالع من تحت' }));
+  units.push(TV2.cue(Motion.mount('#kick span', 'pop-in', { text: T.kicker, start: .15 }), 'جرّبتلك', { weight: 'mid', sound: 89, why: 'كبسولة صغيرة بتطلع فجأة: بوب' }));
+  units.push(TV2.cue(Motion.mount('#head span', 'rise-in', { text: T.title, start: .4 }), 'العنوان', { weight: 'mid', why: 'عنوان طالع من تحت' }));
   $('#tool span').textContent = T.tool;
 
   /* the phone: a real screen recording, or a screen built from the interface elements */
@@ -49,7 +49,7 @@ TV2.boot((me, T) => {
   TV2.cue(Elements.mount('#phone', 'ui-phone', { start: .8, media }), 'الموبايل بينحط');
 
   TV2.cue(Elements.mount('#rate', 'ui-rating', { start: T.rating.at, value: T.rating.value }), 'النجوم', { sounds: Array.from({ length: Math.ceil(T.rating.value) }, (_, i) => ({ t: .05 + i * .13 + .14, sound: 4, strength: 'soft', why: 'نجمة بتتعبّى: تكة' })) });
-  units.push(TV2.cue(Motion.mount('#verdict span', 'press-land', { text: T.verdict.text, start: T.verdict.at }), 'الرأي', { role: 'key', sound: 20, strength: 'mid', why: 'الحكم: كبسة نجاح' }));
+  units.push(TV2.cue(Motion.mount('#verdict span', 'press-land', { text: T.verdict.text, start: T.verdict.at }), 'الرأي', { weight: 'big', sound: 20, why: 'الحكم: كبسة نجاح، تقيلة' }));
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: التقييم لازم يكون رأيك الحقيقي</div>');
   Motion.drive(units);
 });

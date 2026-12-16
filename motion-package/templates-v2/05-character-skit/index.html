@@ -18,16 +18,16 @@
   <div class="abs center line" id="punch"><span></span></div>
   <div class="abs center line" id="tip"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script><script src="../../transitions/transitions.js"></script>
 <script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), units = [];
   Background.drive([Background.mount('#bg', T.background, me.background)]);
-  units.push(TV2.cue(Motion.mount('#setup span', 'drop-in', { text: T.setup.text, start: T.setup.at }), 'الموقف', { role: 'key', sound: 21, strength: 'mid', why: 'جملة نازلة من فوق' }));
+  units.push(TV2.cue(Motion.mount('#setup span', 'drop-in', { text: T.setup.text, start: T.setup.at }), 'الموقف', { weight: 'mid', why: 'جملة نازلة من فوق' }));
   TV2.cue(Elements.mount('#chat', 'ui-chat', { start: T.chat.at, text: T.chat.text, text2: T.chat.text2 }), 'الشات: سؤال، الـAI عم يكتب، جواب');
 
   /* the character: one animated drawing per pose, swapped at its second */
@@ -39,11 +39,11 @@ TV2.boot((me, T) => {
   /* a pose change is a small jump, so it reads as a reaction */
   TV2.onTime(t => { const last = T.poses.filter(p => p.at <= t).pop(), u = Math.min(1, (t - last.at) / .3); $('#who-in').style.transform = last.at > 0 && u < 1 ? `translateY(${-28 * Math.sin(Math.PI * u)}px)` : ''; });
 
-  units.push(TV2.cue(Motion.mount('#punch span', 'slam', { text: T.punch.text, start: T.punch.at }), 'الضربة', { role: 'key', sound: 33, strength: 'strong', why: 'كلمة بتخبط بقوة: طرقة خشب' }));
+  units.push(TV2.cue(Motion.mount('#punch span', 'slam', { text: T.punch.text, start: T.punch.at }), 'الضربة', { weight: 'big', why: 'كلمة كبيرة بتخبط بقوة: نزول تقيل' }));
   TV2.between('#punch', 0, T.punch.until);
   const fx = TV2.cue(Transition.mount('#stage', 'shake-hit', { on: '#stage > #who', start: T.punch.at + .18, ...me.transition }), 'هزة', 'quiet');
   Transition.drive([fx]);
-  units.push(TV2.cue(Motion.mount('#tip span', 'rise-in', { text: T.tip.text, start: T.tip.at }), 'الحل', { role: 'key', sound: 20, strength: 'mid', why: 'الحل: كبسة نجاح' }));
+  units.push(TV2.cue(Motion.mount('#tip span', 'rise-in', { text: T.tip.text, start: T.tip.at }), 'الحل', { weight: 'mid', sound: 20, why: 'الحل: كبسة نجاح' }));
   Motion.drive(units);
 });
 </script></body></html>

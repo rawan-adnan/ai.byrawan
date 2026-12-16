@@ -33,10 +33,10 @@
   <div class="abs center line" id="why"><span></span></div>
   <div class="abs center line" id="ans"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), u = [], clamp = x => Math.max(0, Math.min(1, x)), out3 = x => 1 - Math.pow(1 - x, 3);
@@ -46,18 +46,18 @@ TV2.boot((me, T) => {
   const grow = (el, at) => TV2.onTime(t => { el.style.transform = `scaleX(${out3(clamp((t - at) / .5))})`; });
   ['#r1', '#r2'].forEach((r, i) => grow($(r), .05 + i * .1));
   TV2.cues.push({ motion: 'rules', start: .05, impact: .1, end: .65, label: 'خطوط الجريدة بتنرسم', sound: 67, strength: 'soft', why: 'خط بينرسم: قلم' });
-  u.push(TV2.cue(Motion.mount('#paper span', 'rise-in', { text: T.paper, start: .15 }), 'اسم الجريدة', { sound: 72, strength: 'mid', why: 'اسم الجريدة: ورقة بتنزلق' }));
-  u.push(TV2.cue(Motion.mount('#date span', 'rise-in', { text: T.date, start: .4 }), 'التاريخ', { strength: 'soft' }));
+  u.push(TV2.cue(Motion.mount('#paper span', 'rise-in', { text: T.paper, start: .15 }), 'اسم الجريدة', { weight: 'mid', sound: 72, why: 'اسم الجريدة: ورقة بتنزلق' }));
+  u.push(TV2.cue(Motion.mount('#date span', 'rise-in', { text: T.date, start: .4 }), 'التاريخ', { weight: 'small' }));
   /* the red strip slides in from the right, then «نزل جديد» is stamped on it */
   TV2.onTime(t => { $('#flash').style.transform = `scaleX(${out3(clamp((t - T.flash.at) / .35))})`; });
   TV2.cues.push({ motion: 'swipe-premium', start: T.flash.at, impact: T.flash.at + .1, end: T.flash.at + .35, label: 'الشريط', role: 'key', sound: 65, strength: 'soft', why: 'شريط أحمر بينفرد: شريط لاصق' });
-  u.push(TV2.cue(Motion.mount('#flash .t span', 'stamp-in', { text: T.flash.text, start: T.flash.at + .3 }), 'نزل جديد', { role: 'key', sound: 37, strength: 'strong', why: 'ختم «نزل جديد»' }));
-  T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, 'rise-in', { text: l, start: T.headline.at + i * .3 }), 'العنوان', i ? 'word' : { role: 'key', sound: 72, strength: 'soft', why: 'عنوان الخبر: ورقة بتنزلق' })));
-  u.push(TV2.cue(Motion.mount('#src span', 'rise-in', { text: T.source.text, start: T.source.at }), 'المصدر', 'word'));
+  u.push(TV2.cue(Motion.mount('#flash .t span', 'stamp-in', { text: T.flash.text, start: T.flash.at + .3 }), 'نزل جديد', { weight: 'box', why: 'ختم «نزل جديد» بمربع: أعلى شي' }));
+  T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, 'rise-in', { text: l, start: T.headline.at + i * .3 }), 'العنوان', i ? { weight: 'mid' } : { weight: 'big', why: 'عنوان الخبر الكبير: نزول تقيل' })));
+  u.push(TV2.cue(Motion.mount('#src span', 'rise-in', { text: T.source.text, start: T.source.at }), 'المصدر', { weight: 'small' }));
   grow($('#r3'), T.why.at - .3);
   TV2.cues.push({ motion: 'rule', start: T.why.at - .3, impact: T.why.at - .25, end: T.why.at + .2, label: 'خط فاصل', sound: 67, strength: 'soft', why: 'خط بينرسم: قلم' });
-  u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك'));
-  u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب', { role: 'key', sound: 84, strength: 'soft', why: 'الجواب: ورقة بتنزلق عالمكتب' }));
+  u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك', { weight: 'mid' }));
+  u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب', { weight: 'mid', sound: 84, why: 'الجواب: ورقة بتنزلق' }));
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: الخبر ومصدره لازم يكونوا حقيقيين</div>');
   Motion.drive(u);
 });

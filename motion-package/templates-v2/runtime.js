@@ -106,7 +106,12 @@
     'icon-save': [[.2, 89, 'soft']], 'icon-image': [[.2, 89, 'soft']], 'arrow-down': [[.2, 4, 'soft']],
     'page-turn': [[.05, 52, 'mid']]
   };
-  const TARGET = { soft: -40, mid: -32, strong: -25 };
+  /* how heavy a word is decides its sound, not only its level:
+     small → a light short tick, mid → the sound of its own motion, big → a heavy landing (#101),
+     box (a stamped / boxed important word) → a rubber stamp (#37), the loudest of all.
+     big and box play their whole body, not a short touch. */
+  const WEIGHT = { small: [4, 'soft'], mid: [null, 'mid'], big: [101, 'strong'], box: [37, 'max'] };
+  const TARGET = { soft: -44, mid: -33, strong: -24, max: -18 };
   const gainOf = (s, st) => Math.min(1, Math.max(.02, Math.pow(10, (TARGET[st] - s.rms) / 20)));
   function eventsOf(c) {
     if (c.role === 'quiet') return [];
@@ -115,6 +120,10 @@
     /* a scene cut with no sound named: a soft whoosh on the cut */
     if (!ev.length && c.role === 'cut') ev = [{ t: c.impact - c.start, sound: 105, strength: 'soft' }];
     if (c.strength && !c.sounds) ev = ev.map(e => ({ ...e, strength: c.strength }));
+    if (c.weight && !c.sounds && ev.length) {
+      const [snd, st] = WEIGHT[c.weight];
+      ev = ev.map((e, i) => i ? e : { ...e, sound: c.sound ?? snd ?? e.sound, strength: c.strength || st, body: c.weight === 'big' || c.weight === 'box' });
+    }
     return ev.map(e => ({ ...e, len: e.len === 'all' ? (c.end - c.start) : e.len }));
   }
   const BASE = new URL('../../', location.href).href;
@@ -130,7 +139,8 @@
         const act = Math.max(.05, s.end - s.onset);
         if (e.fit) { rate = Math.min(1.25, Math.max(.75, act / e.len)); len = act / rate; at = hit + e.len - len; }
         else { at = hit; len = e.len; loop = len > act; }
-      } else if (s.full) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = s.full; }
+      } else if (e.body) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = Math.min(.6, Math.max(.2, s.end - s.onset)); }
+      else if (s.full) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = s.full; }
       else { at = Math.max(c.start, hit - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
       out.push({ at, len, off, rate, loop, end: s.end, id: e.sound, vol: gainOf(s, st), st, label: c.label, motion: c.motion, why: e.why || c.why || '' });
     }));
@@ -165,7 +175,7 @@
 
   /* a cue sheet: when each motion lands, and which library sound plays with it */
   function sheet() {
-    const L = R().lib, st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية' };
+    const L = R().lib, st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية', max: 'أقوى شي' };
     const rows = plan.map(o => { const s = L[o.id]; return `<tr><td>${o.at.toFixed(2)}<br><small>${o.len.toFixed(2)} ث</small></td><td><b>${o.label || o.motion}</b><br><small>${o.motion} · ${st[o.st]}${o.loop ? ' · بيتكرر' : ''}${o.rate !== 1 ? ' · ممطوط' : ''}</small></td><td>#${o.id} ${s.name}<br><small>${o.why ? o.why + '<br>' : ''}${s.rms} dB · قمة ${s.pdb} dB · ضربة ${s.attack} ms · ${s.dur} ث</small></td></tr>`; }).join('');
     const quiet = cues.filter(c => !eventsOf(c).length).map(c => c.label || c.motion).join('، ');
     return `<b>ورقة الأصوات</b><br><small>كل كلمة وكل عنصر بيظهر إلو صوت بيعبّر عن طريقة ظهوره، بقوة حركته وطولها. الجدول بـruntime.js (MOMENTS) والقياسات من build-sound-map.py.</small><table><tr><th>ثانية</th><th>شو عم يصير</th><th>الصوت</th></tr>${rows}</table>${quiet ? '<small>بلا صوت: ' + quiet + '</small>' : ''}`;

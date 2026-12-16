@@ -14,11 +14,11 @@
   <div class="layer" id="bg"></div>
   <div class="abs" id="ttl"><span></span></div>
 </div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script><script src="../../elements/elements.js"></script>
 <script src="../../characters/characters.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=7"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), stage = $('#stage'), units = [];
@@ -33,7 +33,7 @@ TV2.boot((me, T) => {
     const top = 400 + i * 330;
     TV2.cue(Elements.mount(add('step', top), 'mark-steps', { start: s.at, text: s.text, text2: s.n }), 'خطوة ' + s.n);
     const n = add('note', top + 225), sp = document.createElement('span'); n.append(sp);
-    const plan = [{ motion: 'rise-in', start: s.at + .55, label: 'مثال الخطوة', strength: 'soft' }];
+    const plan = [{ motion: 'rise-in', start: s.at + .55, label: 'مثال الخطوة', weight: 'small' }];
     if (T.mark && T.mark.step === i) plan.push({ motion: 'marker', start: T.mark.at, label: 'تمييز', role: 'key', sound: 68, strength: 'soft', why: 'قلم تحديد' });
     units.push(...TV2.chain(sp, s.note, plan));
   });
@@ -45,7 +45,7 @@ TV2.boot((me, T) => {
   }
   const ic = add(''); ic.id = 'save-ic'; TV2.cue(Elements.mount(ic, 'icon-save', { start: T.save.at }), 'أيقونة الحفظ');
   const sv = add(''); sv.id = 'save'; const w = document.createElement('span'); sv.append(w);
-  units.push(TV2.cue(Motion.mount(w, 'pop-in', { text: T.save.text, start: T.save.at + .3 }), 'دعوة الحفظ', { role: 'key', sound: 44, strength: 'mid', why: 'احفظيها: دفتر بيتسكّر' }));
+  units.push(TV2.cue(Motion.mount(w, 'pop-in', { text: T.save.text, start: T.save.at + .3 }), 'دعوة الحفظ', { weight: 'mid', sound: 44, why: 'احفظيها: دفتر بيتسكّر' }));
   Motion.drive(units);
 });
 </script></body></html>
