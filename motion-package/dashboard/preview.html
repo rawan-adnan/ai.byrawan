@@ -24,7 +24,25 @@
 .pc span i{width:18px;height:18px;border-radius:50%}
 .th .st{background:#fff}
 .th canvas{border-radius:inherit}
-@media(max-width:899px){#pv{grid-template-rows:auto 1fr}#t{min-height:64px}#g.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#big .w{display:inline-block}
+#big.run .w{opacity:0}
+.go{display:flex;gap:10px}
+.go button{flex:1;min-height:46px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.go svg{width:16px;height:16px;fill:currentColor}
+.mv{display:flex;gap:4px;flex-wrap:wrap;padding:0 20px 6px}
+.mv button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);color:var(--mut)}
+.mv [aria-pressed=true]{background:var(--sel);color:var(--acc);border-color:var(--acc)}
+#g.sets{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.set{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;text-align:start;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.set[aria-pressed=true]{border-color:var(--acc);background:var(--sel)}
+.set b{font-weight:600;font-size:19px}
+.set[aria-pressed=true] b{color:var(--acc)}
+.set .r{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px}
+.set .r button{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--ln);display:grid;place-items:center}
+.set .r button svg{width:12px;height:12px;fill:var(--ink)}
+.set .r span{flex:1}
+@media(max-width:899px){.go button{min-height:44px}#g.sets{grid-template-columns:1fr}}
+@media(max-width:899px){#pv{grid-template-rows:auto auto 1fr}#t{min-height:64px}#g.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -32,20 +50,25 @@
   <section id="pv" aria-label="المعاينة">
     <h1>المعاينة</h1>
     <div class="st" id="big" aria-hidden="true"></div>
-    <textarea id="t" maxlength="80" rows="2" placeholder="اكتب كلامك هون" aria-label="كلامك"></textarea>
+    <textarea id="t" maxlength="80" rows="2" placeholder="اكتب كلامك، والكلمة المهمة بين نجمتين *هيك*" aria-label="كلامك"></textarea>
+    <div class="go"><button type="button" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>شغّل مع الصوت</button></div>
   </section>
   <section class="pk" aria-label="الاختيارات">
     <div class="hd"><div class="f" id="f" role="group" aria-label="شو بدك تختار">
       <button type="button" data-k="fonts" aria-pressed="true">الخط</button>
       <button type="button" data-k="colors" aria-pressed="false">اللون</button>
-      <button type="button" data-k="themes" aria-pressed="false">الثيم</button>
+      <button type="button" data-k="themes" aria-pressed="false">الخلفية</button>
+      <button type="button" data-k="sets" aria-pressed="false">الأصوات</button>
     </div></div>
+    <div class="mv" id="mv" role="group" aria-label="طريقة ظهور الكلام" hidden></div>
     <div id="g"></div>
   </section>
 </div>
 <script src="../gallery/motion.js"></script>
 <script src="../backgrounds/backgrounds.js"></script>
 <script src="../identity/identity.js"></script>
-<script src="preview.js?v=2"></script>
+<script src="data.js"></script>
+<script src="sound-sets.js"></script>
+<script src="preview.js?v=3"></script>
 </body>
 </html>
