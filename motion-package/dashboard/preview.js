@@ -154,7 +154,7 @@
     } else {
       $('mv').innerHTML = MV.map(([k, n]) => `<button type="button" data-mv="${k}" aria-pressed="${k === S.move}">${n}</button>`).join('');
       g.innerHTML = SETS.map(s => `<div class="set" role="button" tabindex="0" data-id="${s.id}" aria-pressed="${s.id === S.set}"><b>${esc(s.name)}</b><p>${esc(s.about)}</p>` +
-        Object.entries(ROLES).map(([r, name]) => { const m = s.sounds[r]; return `<div class="r"><button type="button" data-set="${s.id}" data-role="${r}" aria-label="اسمع ${esc(name)}">${PLAY}</button><span><em>${esc(name)}</em>: ${esc(m.name)}<small>${esc(m.why)}. ${m.rms} dB، قمة ${m.peak} dB، ضربة ${m.attack} ms، ${m.active} ث، لمعان ${m.bright} Hz</small></span></div>`; }).join('') + '</div>').join('');
+        Object.entries(ROLES).map(([r, name]) => { const m = s.sounds[r]; return `<div class="r"><button type="button" data-set="${s.id}" data-role="${r}" aria-label="اسمع ${esc(name)}">${PLAY}</button><span><em>${esc(name)}</em>: ${esc(m.name)}<small>${esc(m.why)}. علوّ <bdi dir="ltr">${m.rms} dB</bdi>، قمة <bdi dir="ltr">${m.peak} dB</bdi>، ضربة <bdi dir="ltr">${m.attack} ms</bdi>، طول <bdi dir="ltr">${m.active} s</bdi>، لمعان <bdi dir="ltr">${m.bright} Hz</bdi></small></span></div>`; }).join('') + '</div>').join('');
     }
   }
   const mark = () => g.querySelectorAll('[data-id]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S[KEY[tab]]));
