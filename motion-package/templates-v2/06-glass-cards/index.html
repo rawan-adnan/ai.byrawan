@@ -17,7 +17,7 @@
 .card .ic{position:absolute;right:46px;top:58px;width:164px;height:164px;border-radius:44px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.45)}
 .card .ic > div{position:absolute;left:22px;top:22px;width:120px}
 .card .t{position:absolute;right:250px;left:40px;top:58px;font-size:72px;font-weight:700;text-align:right}
-.card .s{position:absolute;right:250px;left:40px;top:160px;font-size:38px;opacity:.82;text-align:right}
+.card .s{position:absolute;right:250px;left:40px;top:160px;font-size:36px;opacity:.82;text-align:right}
 #cta{left:190px;right:190px;top:1640px;height:150px;border-radius:999px}
 #cta .ic{position:absolute;right:40px;top:28px;width:94px}
 #cta .t{position:absolute;right:150px;left:30px;top:44px;font-size:52px;font-weight:700;text-align:center}
@@ -71,7 +71,7 @@ TV2.boot((me, T) => {
 
   const cta = glass('', T.cta.at); cta.id = 'cta';
   TV2.cue(Elements.mount(div('ic', cta), T.cta.icon, { start: T.cta.at + .3 }));
-  units.push(TV2.cue(Motion.mount(div('t', cta).appendChild(document.createElement('span')), 'press-land', { text: T.cta.text, start: T.cta.at + .2 }), 'الدعوة'));
+  units.push(TV2.cue(Motion.mount(div('t', cta).appendChild(document.createElement('span')), 'pop-in', { text: T.cta.text, start: T.cta.at + .2 }), 'الدعوة'));
 
   Transition.drive([TV2.cue(Transition.mount('#stage', 'glow-pulse', { on: scene, start: T.glow, at: [.5, .5], ...me.transition }), 'لمعة')]);
   if (T.example) document.getElementById('stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: حط أسماء الأدوات الحقيقية</div>');

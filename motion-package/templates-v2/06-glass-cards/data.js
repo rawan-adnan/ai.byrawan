@@ -13,9 +13,9 @@ window.TEMPLATE = {
   orbs: ['#8f7cf0', '#ff6fa8', '#3fc3ff'],
   title: { text: '3 أدوات AI مجانية', sub: 'جرّبها هالأسبوع', at: 0.2 },
   cards: [
-    { icon: 'icon-image', title: 'للصور', sub: 'اسم الأداة: بتعمل صورة من جملة', at: 1.7 },
-    { icon: 'icon-mic', title: 'للصوت', sub: 'اسم الأداة: بتقرا النص بصوت طبيعي', at: 3.4 },
-    { icon: 'icon-file', title: 'للعروض', sub: 'اسم الأداة: عرض كامل بدقيقة', at: 5.1 }
+    { icon: 'icon-image', title: 'اسم الأداة', sub: 'صورة كاملة من جملة', at: 1.7 },
+    { icon: 'icon-mic', title: 'اسم الأداة', sub: 'بتقرا النص بصوت طبيعي', at: 3.4 },
+    { icon: 'icon-file', title: 'اسم الأداة', sub: 'عرض كامل بدقيقة', at: 5.1 }
   ],
   glow: 6.9,
   cta: { text: 'احفظ الريل لترجعله', icon: 'icon-save', at: 7.4 },
