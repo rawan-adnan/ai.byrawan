@@ -32,7 +32,10 @@
 .mv{display:flex;gap:4px;flex-wrap:wrap;padding:0 20px 6px}
 .mv button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);color:var(--mut)}
 .mv [aria-pressed=true]{background:var(--sel);color:var(--acc);border-color:var(--acc)}
-#g.sets{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#g.sets{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.set p{margin:0 0 4px;color:var(--mut);font-size:14px;line-height:1.4}
+.set .r{align-items:flex-start}.set .r em{font-style:normal;color:var(--ink)}
+.set .r small{display:block;font-size:12.5px;line-height:1.4;color:var(--mut);margin-top:2px}
 .set{border:1px solid var(--ln);border-radius:16px;padding:12px 14px;text-align:start;display:flex;flex-direction:column;gap:6px;cursor:pointer}
 .set[aria-pressed=true]{border-color:var(--acc);background:var(--sel)}
 .set b{font-weight:600;font-size:19px}
@@ -67,8 +70,7 @@
 <script src="../gallery/motion.js"></script>
 <script src="../backgrounds/backgrounds.js"></script>
 <script src="../identity/identity.js"></script>
-<script src="data.js"></script>
-<script src="sound-sets.js"></script>
-<script src="preview.js?v=4"></script>
+<script src="sound-sets.js?v=2"></script>
+<script src="preview.js?v=5"></script>
 </body>
 </html>

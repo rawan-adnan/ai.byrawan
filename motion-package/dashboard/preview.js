@@ -4,7 +4,6 @@
   'use strict';
   const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const FO = Identity.fonts, PA = Identity.palettes, SETS = window.SOUND_SETS, ROLES = window.SOUND_ROLES;
-  const SND = new Map(window.DASH.sounds.map(s => [s.n, s]));
   const TH = Background.meta().filter(m => m.kind === 'under');
   const MV = [['typing', 'كتابة'], ['pop', 'ظهور'], ['drop', 'نزول من فوق']];
   const KEY = { fonts: 'font', colors: 'palette', themes: 'theme', sets: 'set' };
@@ -26,22 +25,24 @@
   const plain = () => raw().replace(/\*/g, '');
   const save = () => { try { localStorage.setItem('dash-preview', JSON.stringify({ ...S, text: $('t').value })); } catch (e) {} };
 
-  /* sounds: short and quiet. Each one stops after its cut, with a quick fade */
-  const src = n => { const s = SND.get(n); return s ? (s.file.startsWith('sound-audition') ? '../sounds/' : '../') + s.file : ''; };
+  /* sounds: each kit's measurements say where the sound really starts, how loud to play it and when to cut it */
   const cache = new Map(), live = new Set();
-  function sound(n, len) {
-    const u = src(n); if (!u) return;
+  function sound(m, len) {
+    if (!m) return;
+    const u = '../' + m.src;
     if (!cache.has(u)) { const a = new Audio(u); a.preload = 'auto'; cache.set(u, a); }
-    const a = cache.get(u).cloneNode(); a.volume = .35; live.add(a);
+    const a = cache.get(u).cloneNode(), vol = m.gain; a.volume = vol; live.add(a);
+    try { a.currentTime = m.onset; } catch (e) {}
     a.play().catch(() => {});
-    if (len) {
-      const t0 = performance.now(), end = len * 1000, fade = Math.min(120, end * .4);
-      const step = () => { if (a.paused) return live.delete(a); const t = performance.now() - t0; if (t >= end) { a.pause(); live.delete(a); return; } if (t > end - fade) a.volume = .35 * Math.max(0, (end - t) / fade); requestAnimationFrame(step); };
+    const cut = len || m.cut;
+    if (cut) {
+      const t0 = performance.now(), end = cut * 1000, fade = Math.min(80, end * .4);
+      const step = () => { if (a.paused) return live.delete(a); const t = performance.now() - t0; if (t >= end) { a.pause(); live.delete(a); return; } if (t > end - fade) a.volume = vol * Math.max(0, (end - t) / fade); requestAnimationFrame(step); };
       requestAnimationFrame(step);
     } else a.onended = () => live.delete(a);
   }
   const hush = () => { live.forEach(a => a.pause()); live.clear(); };
-  const preload = set => Object.values(set.sounds).forEach(n => { const u = src(n); if (u && !cache.has(u)) { const a = new Audio(u); a.preload = 'auto'; cache.set(u, a); } });
+  const preload = set => Object.values(set.sounds).forEach(m => { const u = '../' + m.src; if (!cache.has(u)) { const a = new Audio(u); a.preload = 'auto'; cache.set(u, a); } });
 
   /* the stage */
   let bg = null, tok = 0, words = [], keyInk = '';
@@ -114,18 +115,19 @@
         w.style.opacity = 1;
         if (S.move === 'typing') {
           w.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: len * 1000, easing: 'steps(' + Math.max(2, w.textContent.length) + ', end)', fill: 'backwards' });
-          sound(set.sounds.typing, len);
+          const ty = set.sounds.typing;
+          if (ty.tick) { const n = w.textContent.length; for (let i = 0; i < n; i++) timers.push(setTimeout(() => sound(ty), i * len * 1000 / n)); } else sound(ty, len);
         } else if (S.move === 'drop') {
           w.animate([{ transform: 'translateY(-60%)', opacity: 0 }, { transform: 'translateY(4%)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.7,.3,1)' });
-          if (!key) sound(set.sounds.drop, ROLES.drop.cut);
+          if (!key) sound(set.sounds.drop);
         } else {
           w.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.04)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.7,.3,1)' });
-          if (!key) sound(set.sounds.pop, ROLES.pop.cut);
+          if (!key) sound(set.sounds.pop);
         }
       }, at));
       if (key) timers.push(setTimeout(() => {
         w.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)', offset: .4 }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
-        sound(set.sounds.key, ROLES.key.cut);
+        sound(set.sounds.key);
       }, at + (S.move === 'typing' ? len * 1000 + 80 : 120)));
       at += S.move === 'typing' ? len * 1000 + 140 : key ? 620 : 380;
     });
@@ -151,14 +153,14 @@
       }));
     } else {
       $('mv').innerHTML = MV.map(([k, n]) => `<button type="button" data-mv="${k}" aria-pressed="${k === S.move}">${n}</button>`).join('');
-      g.innerHTML = SETS.map(s => `<div class="set" role="button" tabindex="0" data-id="${s.id}" aria-pressed="${s.id === S.set}"><b>${esc(s.name)}</b>` +
-        Object.entries(ROLES).map(([r, x]) => `<div class="r"><button type="button" data-n="${s.sounds[r]}" data-cut="${x.cut || 1.2}" aria-label="اسمع صوت ${esc(x.name)}">${PLAY}</button><span>${esc(x.name)}</span></div>`).join('') + '</div>').join('');
+      g.innerHTML = SETS.map(s => `<div class="set" role="button" tabindex="0" data-id="${s.id}" aria-pressed="${s.id === S.set}"><b>${esc(s.name)}</b><p>${esc(s.about)}</p>` +
+        Object.entries(ROLES).map(([r, name]) => { const m = s.sounds[r]; return `<div class="r"><button type="button" data-set="${s.id}" data-role="${r}" aria-label="اسمع ${esc(name)}">${PLAY}</button><span><em>${esc(name)}</em>: ${esc(m.name)}<small>${esc(m.why)}. ${m.rms} dB، قمة ${m.peak} dB، ضربة ${m.attack} ms، ${m.active} ث، لمعان ${m.bright} Hz</small></span></div>`; }).join('') + '</div>').join('');
     }
   }
   const mark = () => g.querySelectorAll('[data-id]').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === S[KEY[tab]]));
   g.addEventListener('click', e => {
-    const n = e.target.closest('[data-n]');
-    if (n) { hush(); sound(+n.dataset.n, +n.dataset.cut); return; }
+    const n = e.target.closest('[data-role]');
+    if (n) { hush(); const m = SETS.find(s => s.id === n.dataset.set).sounds[n.dataset.role]; if (m.tick) for (let i = 0; i < 6; i++) setTimeout(() => sound(m), i * 90); else sound(m, m.cut || 1.2); return; }
     const b = e.target.closest('[data-id]'); if (!b) return;
     S[KEY[tab]] = b.dataset.id; mark();
     if (tab === 'sets') { preload(SETS.find(s => s.id === S.set)); save(); play(); } else show();

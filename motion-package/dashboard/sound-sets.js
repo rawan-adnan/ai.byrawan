@@ -1,17 +1,339 @@
-/* مجموعات الأصوات لتاب المعاينة.
- * كل مجموعة فيها صوت لكل طريقة ظهور، وصوت للكلمة المهمة. الكلام العادي كلو بياخد نفس الصوت،
- * والكلمة المهمة بس بتاخد صوتها. الأرقام من sounds.json.
- * cut: قديش بينسمع من الصوت بالثواني، لحتى يضل قصير وهادي. */
+/* Built by dashboard/build-sound-sets.py — do not edit by hand. The rule is written at the top of that file. */
+window.SOUND_ROLES = {"typing": "كتابة", "pop": "ظهور", "drop": "نزول من فوق", "key": "الكلمة المهمة"};
 window.SOUND_SETS = [
-  { id: 'ui', name: 'واجهة', sounds: { typing: 9, pop: 2, drop: 72, key: 1 } },
-  { id: 'paper', name: 'ورق ومكتب', sounds: { typing: 49, pop: 40, drop: 71, key: 62 } },
-  { id: 'air', name: 'هوا', sounds: { typing: 9, pop: 105, drop: 118, key: 111 } },
-  { id: 'material', name: 'مواد', sounds: { typing: 49, pop: 34, drop: 72, key: 33 } },
-  { id: 'product', name: 'منتج', sounds: { typing: 9, pop: 89, drop: 101, key: 114 } }
+ {
+  "id": "ui",
+  "name": "واجهة",
+  "about": "كلهن من نفس الأصوات المولّدة لهوية الريلز (المجموعتين 1 و2): نضاف، ناعمين، ونفس اللمعة",
+  "sounds": {
+   "typing": {
+    "n": 9,
+    "name": "كتابة أنا روان",
+    "src": "sounds/sound-audition/09-typing-ana-rawan.mp3",
+    "onset": 0.15,
+    "active": 0.88,
+    "attack": 115,
+    "rms": -37.0,
+    "peak": -13.6,
+    "bright": 4309,
+    "gain": 0.708,
+    "cut": 0,
+    "tick": false,
+    "why": "الكتابة نفسها يلي اعتمدتيها"
+   },
+   "pop": {
+    "n": 2,
+    "name": "كليك تانوي",
+    "src": "sounds/sound-audition/02-click-secondary.mp3",
+    "onset": 0.15,
+    "active": 0.01,
+    "attack": 0,
+    "rms": -21.5,
+    "peak": -6.9,
+    "bright": 5337,
+    "gain": 0.299,
+    "cut": 0.01,
+    "tick": false,
+    "why": "كليك صغير من نفس العيلة، أخف شي"
+   },
+   "drop": {
+    "n": 15,
+    "name": "سحب صاعد وسناب",
+    "src": "sounds/sound-audition-2/15-rising-ratchet-snap.mp3",
+    "onset": 0.0,
+    "active": 0.3,
+    "attack": 265,
+    "rms": -23.1,
+    "peak": -3.2,
+    "bright": 4959,
+    "gain": 0.359,
+    "cut": 0.3,
+    "tick": false,
+    "why": "نفس الكليك بس قبله سحبة صغيرة لفوق، بيناسب كلمة جاية"
+   },
+   "key": {
+    "n": 1,
+    "name": "كبسة زر أساسية",
+    "src": "sounds/sound-audition/01-press.mp3",
+    "onset": 0.15,
+    "active": 0.07,
+    "attack": 0,
+    "rms": -17.7,
+    "peak": -0.5,
+    "bright": 1232,
+    "gain": 0.432,
+    "cut": 0.07,
+    "tick": false,
+    "why": "كبسة الزر الأساسية: نفس العيلة بس أتقل وأوطى"
+   }
+  }
+ },
+ {
+  "id": "paper",
+  "name": "ورق",
+  "about": "كلهن ورق وقلم على مكتب: نفس الخامة ونفس اللمعة تقريبًا",
+  "sounds": {
+   "typing": {
+    "n": 67,
+    "name": "كتابة قلم رصاص",
+    "src": "sounds/sound-audition-5/67-pencil-writing.mp3",
+    "onset": 0.015,
+    "active": 5.16,
+    "attack": 0,
+    "rms": -26.3,
+    "peak": -0.2,
+    "bright": 5139,
+    "gain": 0.207,
+    "cut": 0,
+    "tick": false,
+    "why": "قلم رصاص عم يكتب على ورق"
+   },
+   "pop": {
+    "n": 72,
+    "name": "انزلاق ورقة قصير",
+    "src": "sounds/sound-audition-6/72-paper-slide-short.mp3",
+    "onset": 0.005,
+    "active": 1.01,
+    "attack": 100,
+    "rms": -20.7,
+    "peak": -0.6,
+    "bright": 4926,
+    "gain": 0.272,
+    "cut": 0.25,
+    "tick": false,
+    "why": "ورقة صغيرة بتنزلق، قصيرة"
+   },
+   "drop": {
+    "n": 56,
+    "name": "انزلاق ظرف عالمكتب",
+    "src": "sounds/sound-audition-5/56-envelope-slide.mp3",
+    "onset": 0.255,
+    "active": 1.61,
+    "attack": 100,
+    "rms": -23.7,
+    "peak": -3.1,
+    "bright": 5448,
+    "gain": 0.385,
+    "cut": 0.35,
+    "tick": false,
+    "why": "ظرف بينزلق على المكتب، نفس الورق بس أطول شوي"
+   },
+   "key": {
+    "n": 62,
+    "name": "كبّاسة",
+    "src": "sounds/sound-audition-5/62-stapler.mp3",
+    "onset": 0.05,
+    "active": 0.76,
+    "attack": 15,
+    "rms": -20.0,
+    "peak": -0.3,
+    "bright": 2366,
+    "gain": 0.562,
+    "cut": 0.55,
+    "tick": false,
+    "why": "كبّاسة على ورق: أتقل، وبتثبّت الكلمة"
+   }
+  }
+ },
+ {
+  "id": "air",
+  "name": "هوا ناعم",
+  "about": "كلهن ووش هوا من نفس العيلة (المجموعة 8): ما فيهن خبط، بس نفَس",
+  "sounds": {
+   "typing": {
+    "n": 105,
+    "name": "ووش ناعم فرو قصير",
+    "src": "sounds/sound-audition-8/105-soft-fur-whoosh-short.mp3",
+    "onset": 0.055,
+    "active": 0.24,
+    "attack": 95,
+    "rms": -10.9,
+    "peak": -0.3,
+    "bright": 1578,
+    "gain": 0.02,
+    "cut": 0.06,
+    "tick": true,
+    "why": "نفس الووش الناعم، مقصوص صغير مع كل حرف"
+   },
+   "pop": {
+    "n": 105,
+    "name": "ووش ناعم فرو قصير",
+    "src": "sounds/sound-audition-8/105-soft-fur-whoosh-short.mp3",
+    "onset": 0.055,
+    "active": 0.24,
+    "attack": 95,
+    "rms": -10.9,
+    "peak": -0.3,
+    "bright": 1578,
+    "gain": 0.088,
+    "cut": 0.24,
+    "tick": false,
+    "why": "ووش ناعم قصير"
+   },
+   "drop": {
+    "n": 106,
+    "name": "ووش ناعم فرو طويل",
+    "src": "sounds/sound-audition-8/106-soft-fur-whoosh-long.mp3",
+    "onset": 0.025,
+    "active": 0.23,
+    "attack": 90,
+    "rms": -11.1,
+    "peak": -0.3,
+    "bright": 1526,
+    "gain": 0.09,
+    "cut": 0.23,
+    "tick": false,
+    "why": "نفس الووش بس أطول شوي، بيناسب النزول"
+   },
+   "key": {
+    "n": 109,
+    "name": "ووش هوائي مبطأ",
+    "src": "sounds/sound-audition-8/109-airy-slowed-whoosh.mp3",
+    "onset": 0.075,
+    "active": 0.53,
+    "attack": 225,
+    "rms": -7.8,
+    "peak": -0.3,
+    "bright": 388,
+    "gain": 0.138,
+    "cut": 0.53,
+    "tick": false,
+    "why": "نفس الهوا بس أعمق وأبطأ، بيعطي وزن للكلمة"
+   }
+  }
+ },
+ {
+  "id": "wood",
+  "name": "خشب ومكتب",
+  "about": "كلهن طرقات على أشيا صلبة: خشب وكرتون وكتاب وختم",
+  "sounds": {
+   "typing": {
+    "n": 33,
+    "name": "طرقة خشب",
+    "src": "sounds/sound-audition-4/33-wood-block.mp3",
+    "onset": 0.05,
+    "active": 1.02,
+    "attack": 615,
+    "rms": -26.6,
+    "peak": -0.5,
+    "bright": 3125,
+    "gain": 0.085,
+    "cut": 0.06,
+    "tick": true,
+    "why": "طرقة خشب صغيرة مع كل حرف"
+   },
+   "pop": {
+    "n": 38,
+    "name": "طرقة كرتون",
+    "src": "sounds/sound-audition-4/38-cardboard-tap.mp3",
+    "onset": 0.055,
+    "active": 1.2,
+    "attack": 5,
+    "rms": -16.7,
+    "peak": 0.3,
+    "bright": 2906,
+    "gain": 0.172,
+    "cut": 0.25,
+    "tick": false,
+    "why": "طرقة كرتون خفيفة"
+   },
+   "drop": {
+    "n": 69,
+    "name": "حط كتاب عالمكتب",
+    "src": "sounds/sound-audition-5/69-book-lay-down.mp3",
+    "onset": 0.03,
+    "active": 1.21,
+    "attack": 165,
+    "rms": -26.2,
+    "peak": -4.6,
+    "bright": 2320,
+    "gain": 0.513,
+    "cut": 0.35,
+    "tick": false,
+    "why": "كتاب بينحط عالمكتب: بينزل وبيثبت"
+   },
+   "key": {
+    "n": 37,
+    "name": "ختم مطاطي",
+    "src": "sounds/sound-audition-4/37-rubber-stamp.mp3",
+    "onset": 0.055,
+    "active": 1.27,
+    "attack": 60,
+    "rms": -18.4,
+    "peak": 0.1,
+    "bright": 2041,
+    "gain": 0.468,
+    "cut": 0.55,
+    "tick": false,
+    "why": "ختم مطاطي: أتقل طرقة بالعيلة"
+   }
+  }
+ },
+ {
+  "id": "product",
+  "name": "منتج",
+  "about": "كلهن من أصوات الإعلان الناعمة (المجموعة 7): بوب ونزول وضربة، نفس الطابع",
+  "sounds": {
+   "typing": {
+    "n": 89,
+    "name": "بوب منتج بيطلع",
+    "src": "sounds/sound-audition-7/89-ui-bubble-pop.mp3",
+    "onset": 0.0,
+    "active": 0.73,
+    "attack": 0,
+    "rms": -22.6,
+    "peak": -0.3,
+    "bright": 1486,
+    "gain": 0.054,
+    "cut": 0.06,
+    "tick": true,
+    "why": "بوب صغير مقصوص مع كل حرف"
+   },
+   "pop": {
+    "n": 89,
+    "name": "بوب منتج بيطلع",
+    "src": "sounds/sound-audition-7/89-ui-bubble-pop.mp3",
+    "onset": 0.0,
+    "active": 0.73,
+    "attack": 0,
+    "rms": -22.6,
+    "peak": -0.3,
+    "bright": 1486,
+    "gain": 0.339,
+    "cut": 0.25,
+    "tick": false,
+    "why": "بوب منتج بيطلع"
+   },
+   "drop": {
+    "n": 101,
+    "name": "نزول منتج ناعم",
+    "src": "sounds/sound-audition-7/101-soft-impact.mp3",
+    "onset": 0.01,
+    "active": 0.72,
+    "attack": 10,
+    "rms": -23.6,
+    "peak": -0.3,
+    "bright": 1373,
+    "gain": 0.38,
+    "cut": 0.35,
+    "tick": false,
+    "why": "منتج بينزل بنعومة"
+   },
+   "key": {
+    "n": 102,
+    "name": "ثامب عميق نزول",
+    "src": "sounds/sound-audition-7/102-deep-thump.mp3",
+    "onset": 0.01,
+    "active": 1.84,
+    "attack": 15,
+    "rms": -24.2,
+    "peak": -2.0,
+    "bright": 311,
+    "gain": 0.912,
+    "cut": 0.55,
+    "tick": false,
+    "why": "ضربة عميقة: نفس العيلة بس أتقل بكتير"
+   }
+  }
+ }
 ];
-window.SOUND_ROLES = {
-  typing: { name: 'كتابة', cut: 0 },
-  pop: { name: 'ظهور', cut: .45 },
-  drop: { name: 'نزول', cut: .5 },
-  key: { name: 'الكلمة المهمة', cut: .6 }
-};
