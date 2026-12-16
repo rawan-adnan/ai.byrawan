@@ -1,20 +1,7 @@
 {
  "library": "مكتبة أصوات rawanalyze — باكج الموشن",
- "count": 121,
- "gaps": [
-  {
-   "movement": "count-up",
-   "also": "bar-grow",
-   "sound": "صوت العدّ",
-   "status": "ناقص — كلود مكلّف يعمله ويعرضه على روان لحاله للحكم قبل دخول المكتبة"
-  },
-  {
-   "movement": "morph-word",
-   "sound": "صوت تحوّل الكلمة",
-   "status": "ناقص — كلود مكلّف يعمله ويعرضه على روان لحاله للحكم قبل دخول المكتبة",
-   "candidate_in_catalog": 15
-  }
- ],
+ "count": 123,
+ "gaps": [],
  "sounds": [
   {
    "id": 1,
@@ -35,7 +22,8 @@
    ],
    "movements": [
     "press-land",
-    "word-by-word"
+    "word-by-word",
+    "press"
    ],
    "source": "كود هوية الصوت",
    "licence": "—",
@@ -106,7 +94,8 @@
     "إرشاد عين"
    ],
    "movements": [
-    "dot-track"
+    "dot-track",
+    "frame-lock"
    ],
    "source": "كود هوية الصوت",
    "licence": "—",
@@ -128,7 +117,9 @@
     "انتقال انتباه"
    ],
    "movements": [
-    "focus-shift"
+    "focus-shift",
+    "focus-in",
+    "link"
    ],
    "source": "كود هوية الصوت",
    "licence": "—",
@@ -361,7 +352,8 @@
     "تعداد"
    ],
    "movements": [
-    "letters-rise"
+    "letters-rise",
+    "progress"
    ],
    "source": "مولّد",
    "licence": "—",
@@ -484,7 +476,8 @@
     "قبل/بعد"
    ],
    "movements": [
-    "flip-turn"
+    "flip-turn",
+    "flip-in"
    ],
    "source": "مولّد",
    "licence": "—",
@@ -531,7 +524,8 @@
     "تجميع"
    ],
    "movements": [
-    "scatter-gather"
+    "scatter-gather",
+    "merge"
    ],
    "source": "مولّد",
    "licence": "—",
@@ -551,7 +545,9 @@
     "office",
     "مكتبي"
    ],
-   "movements": [],
+   "movements": [
+    "fan"
+   ],
    "source": "https://freesound.org/people/XxBirdoxX/sounds/52291/",
    "licence": "CC0",
    "file": "sound-audition-5/51-newspaper-rustle.mp3"
@@ -824,7 +820,9 @@
     "office",
     "مكتبي"
    ],
-   "movements": [],
+   "movements": [
+    "cut"
+   ],
    "source": "https://freesound.org/people/aldenroth2/sounds/272035/",
    "licence": "CC0",
    "file": "sound-audition-5/64-scissors-paper.mp3"
@@ -888,7 +886,11 @@
     "مكتبي",
     "ورق"
    ],
-   "movements": [],
+   "movements": [
+    "underline",
+    "circle",
+    "strike"
+   ],
    "source": "https://freesound.org/people/newagesoup/sounds/335508/",
    "licence": "CC0",
    "file": "sound-audition-5/67-pencil-writing.mp3"
@@ -907,7 +909,9 @@
     "مكتبي",
     "ورق"
    ],
-   "movements": [],
+   "movements": [
+    "marker"
+   ],
    "source": "https://freesound.org/people/newagesoup/sounds/335950/",
    "licence": "CC0",
    "file": "sound-audition-5/68-marker-whiteboard.mp3"
@@ -927,7 +931,9 @@
     "مكتبي",
     "ورق"
    ],
-   "movements": [],
+   "movements": [
+    "hinge-fall"
+   ],
    "source": "https://freesound.org/people/Joao_Janz/sounds/552655/",
    "licence": "CC0",
    "file": "sound-audition-5/69-book-lay-down.mp3"
@@ -1191,7 +1197,8 @@
     "استبدال"
    ],
    "movements": [
-    "push-out"
+    "push-out",
+    "swap-roll"
    ],
    "source": "https://freesound.org/people/LilMati/sounds/364985/",
    "licence": "CC0",
@@ -1230,7 +1237,9 @@
     "drag",
     "سطح"
    ],
-   "movements": [],
+   "movements": [
+    "erase"
+   ],
    "source": "https://freesound.org/people/AntumDeluge/sounds/188052/",
    "licence": "CC0",
    "file": "sound-audition-6/85-brush-scrape.mp3"
@@ -1303,7 +1312,9 @@
     "variation",
     "مولّد"
    ],
-   "movements": [],
+   "movements": [
+    "balance"
+   ],
    "source": "مولّد",
    "licence": "—",
    "file": "sound-audition-2/13-call-and-response.mp3"
@@ -1323,7 +1334,8 @@
     "انتبه هون"
    ],
    "movements": [
-    "highlight-knock"
+    "highlight-knock",
+    "shake"
    ],
    "source": "مولّد",
    "licence": "—",
@@ -1398,7 +1410,9 @@
     "variation",
     "مولّد"
    ],
-   "movements": [],
+   "movements": [
+    "heartbeat"
+   ],
    "source": "مولّد",
    "licence": "—",
    "file": "sound-audition-2/18-soft-double-tap-calm.mp3"
@@ -1547,7 +1561,9 @@
     "cardboard-tap",
     "مواد مختلفة"
    ],
-   "movements": [],
+   "movements": [
+    "crack"
+   ],
    "source": "https://freesound.org/people/totalcult/sounds/388647/",
    "licence": "CC0",
    "file": "sound-audition-4/38-cardboard-tap.mp3"
@@ -1671,7 +1687,9 @@
     "dominoes",
     "مواد مختلفة"
    ],
-   "movements": [],
+   "movements": [
+    "domino"
+   ],
    "source": "https://freesound.org/people/gutiyvon/sounds/465579/",
    "licence": "CC0",
    "file": "sound-audition-4/45-dominoes.mp3"
@@ -1707,7 +1725,9 @@
     "camera-shutter",
     "مواد مختلفة"
    ],
-   "movements": [],
+   "movements": [
+    "lens"
+   ],
    "source": "https://freesound.org/people/yfjesse/sounds/579883/",
    "licence": "CC0",
    "file": "sound-audition-4/47-camera-shutter.mp3"
@@ -1725,7 +1745,9 @@
     "light-switch",
     "مواد مختلفة"
    ],
-   "movements": [],
+   "movements": [
+    "light-on"
+   ],
    "source": "https://freesound.org/people/tbrook/sounds/348222/",
    "licence": "CC0",
    "file": "sound-audition-4/48-light-switch.mp3"
@@ -1781,7 +1803,9 @@
     "إعلاني-منتج",
     "إعلاني"
    ],
-   "movements": [],
+   "movements": [
+    "explode"
+   ],
    "source": "https://freesound.org/people/AudioPapkin/sounds/711070/",
    "licence": "CC0",
    "file": "sound-audition-7/87-product-reveal-riser.mp3"
@@ -1921,7 +1945,8 @@
     "تركيز متزايد"
    ],
    "movements": [
-    "camera-push"
+    "camera-push",
+    "zoom-cam"
    ],
    "source": "https://freesound.org/people/Jesus2345/sounds/689005/",
    "licence": "CC0",
@@ -2077,7 +2102,10 @@
     "إعلاني-منتج",
     "إعلاني"
    ],
-   "movements": [],
+   "movements": [
+    "slam",
+    "weight"
+   ],
    "source": "https://freesound.org/people/el_boss/sounds/630030/",
    "licence": "CC0",
    "file": "sound-audition-7/102-deep-thump.mp3"
@@ -2178,7 +2206,9 @@
     "جو"
    ],
    "movements": [
-    "camera-drift"
+    "camera-drift",
+    "swing",
+    "evaporate"
    ],
    "source": "https://freesound.org/people/Mikes-MultiMedia/sounds/349698/",
    "licence": "CC0",
@@ -2198,7 +2228,9 @@
     "إعلاني-منتج",
     "إعلاني"
    ],
-   "movements": [],
+   "movements": [
+    "wave"
+   ],
    "source": "https://freesound.org/people/xkeril/sounds/701104/",
    "licence": "CC0",
    "file": "sound-audition-8/108-light-stereo-whoosh.mp3"
@@ -2240,7 +2272,8 @@
     "هوفر"
    ],
    "movements": [
-    "hover-float"
+    "hover-float",
+    "orbit"
    ],
    "source": "https://freesound.org/people/Qvantor/sounds/878248/",
    "licence": "CC0",
@@ -2464,6 +2497,51 @@
    "source": "https://freesound.org/people/florianreichelt/sounds/683101/",
    "licence": "CC0",
    "file": "sound-audition-8/121-jet-pass-whoosh.mp3"
+  },
+  {
+   "id": 122,
+   "name": "عدّ-كليك-بلاستيك",
+   "family": "count",
+   "group": "مجموعة 9: صوتين كلود المعتمدين",
+   "grade": "أساسي",
+   "use": "رقم بيعدّ وبيوقف عند الرقم الحقيقي",
+   "expresses": [
+    "عدّ",
+    "رقم",
+    "نمو",
+    "دليل"
+   ],
+   "movements": [
+    "count-up",
+    "bar-grow",
+    "bars"
+   ],
+   "source": "مولّد بالكود من دوال هوية الصوت، بلا عينات خارجية (كلود)",
+   "licence": "أصلي",
+   "file": "sounds-claude/count-up.wav",
+   "approved_by": "روان",
+   "approved_on": "2026-12-15"
+  },
+  {
+   "id": 123,
+   "name": "تحوّل-قطعة-بتركب",
+   "family": "morph",
+   "group": "مجموعة 9: صوتين كلود المعتمدين",
+   "grade": "أساسي",
+   "use": "كلمة بتصير كلمة تانية بنفس المكان",
+   "expresses": [
+    "تحوّل",
+    "استبدال",
+    "تركيب"
+   ],
+   "movements": [
+    "morph-word"
+   ],
+   "source": "مولّد بالكود من دوال هوية الصوت، بلا عينات خارجية (كلود)",
+   "licence": "أصلي",
+   "file": "sounds-claude/morph-word.wav",
+   "approved_by": "روان",
+   "approved_on": "2026-12-15"
   }
  ]
 }
