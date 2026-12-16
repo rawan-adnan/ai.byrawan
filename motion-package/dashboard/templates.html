@@ -20,9 +20,9 @@
     <div id="g" style="--w:190px;padding-top:20px"></div>
   </section>
 </div>
-<script src="templates.js?v=4"></script>
+<script src="templates.js?v=5"></script>
 <script>
-/* صفحة القوالب: كل بوكس بيفرجي قالبو شغّال، والكبسة بتكبّرو بالمعاينة. فيديو الرندر بياخد مكانو لحالو بس يكون الملف بالريبو */
+/* صفحة القوالب: كل بوكس بيفرجي قالبو واقف على لقطة منو، والكبسة بتشغّلو بالمعاينة عاليمين. فيديو الرندر بياخد مكانو بالمعاينة لحالو بس يكون الملف بالريبو */
 (function () {
   'use strict';
   const T = window.DASH_TEMPLATES, $ = id => document.getElementById(id);
@@ -31,14 +31,14 @@
   const label = t => { const s = document.createElement('span'); s.textContent = t.name; if (en(t.name)) s.className = 'en'; return s; };
   let cur = null;
   /* a box shows its template playing: the live page, or the rendered video once that file is in the repo */
-  function fill(st, t, n) {
+  function fill(st, t, n, still) {
     let f = null;
     if (t.page) {
-      f = document.createElement('iframe'); f.title = t.name; f.src = '../' + t.page + '?mini'; f.tabIndex = -1;
+      f = document.createElement('iframe'); f.title = t.name; f.src = '../' + t.page + '?mini' + (still ? '&t=' + (t.still ?? 2) : ''); f.tabIndex = -1;
       f.addEventListener('load', () => n.remove());
       st.append(f);
     }
-    if (t.video) {
+    if (t.video && !still) {
       const v = document.createElement('video');
       v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
       v.addEventListener('loadeddata', () => { n.remove(); if (f) f.remove(); });
@@ -61,7 +61,7 @@
     const c = document.createElement('button');
     c.type = 'button'; c.className = 'c'; c._t = t; c.setAttribute('aria-pressed', 'false');
     const st = document.createElement('span'); st.className = 'st';
-    fill(st, t, document.createElement('span'));
+    fill(st, t, document.createElement('span'), true);
     c.append(st, label(t));
     c.addEventListener('click', () => pick(t));
     $('g').append(c);
