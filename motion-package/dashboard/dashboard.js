@@ -141,10 +141,10 @@
       return { seek: t => i.seek(t), len: i.end + .2, rest: Math.max(0, i.end - .3) };
     };
   }
-  function imageMake(src, bg, alt) {
+  function imageMake(src, bg, alt, cls) {
     return st => {
       st.style.background = bg;
-      const im = new Image(); im.src = src; im.alt = alt; im.decoding = 'async'; im.loading = 'lazy';
+      const im = new Image(); im.src = src; im.alt = alt; im.decoding = 'async'; im.loading = 'lazy'; if (cls) im.className = cls;
       st.replaceChildren(im);
       return { rest: 0, len: 0 };
     };
@@ -195,7 +195,7 @@
 
   /* ---------- toast ---------- */
   let tt;
-  function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1400); }
+  function toast(t, code) { const el = $('#toast'); el.textContent = t + ' '; if (code) { const b = document.createElement('bdi'); b.dir = 'ltr'; b.textContent = code; el.append(b); } el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 1400); }
 
   /* ---------- groups ---------- */
   function group(title, items, cw) {
@@ -219,7 +219,8 @@
     [M.length, 'حركة', 'motions'],
     [D.sounds.length, 'صوت', 'sounds'],
     [BG.length, 'خلفية', 'backgrounds'],
-    [`${trans.length}<small> + </small>${effects.length}`, 'انتقال ومؤثر', 'transitions'],
+    [trans.length, 'انتقال', 'transitions'],
+    [effects.length, 'مؤثر', 'transitions'],
     [FO.length, 'خط', 'identity'],
     [PA.length, 'لوحة ألوان', 'identity'],
     [EL.length, 'عنصر', 'elements'],
@@ -268,7 +269,7 @@
       const d = document.createElement('article'); d.className = 'snd';
       const used = s.motions.filter(id => motionName.has(id));
       d.dataset.q = norm(`${s.n} ${s.name} ${s.use} ${s.tags.join(' ')} ${used.map(id => id + ' ' + motionName.get(id)).join(' ')} ${title}`);
-      d.innerHTML = `<div class="hd"><span class="n">${s.n}</span><h4>${esc(nice(s.name))}</h4>${playBtn(s)}</div>${s.use ? `<p>${esc(s.use)}</p>` : ''}${used.length ? `<div class="chips">${used.map(id => `<span>${esc(motionName.get(id))}</span>`).join('')}</div>` : (!s.use && s.tags.length ? `<p>${esc(s.tags.slice(0, 4).join('، '))}</p>` : '')}`;
+      d.innerHTML = `<div class="hd"><span class="n">${s.n}</span><h4>${esc(nice(s.name))}</h4>${playBtn(s)}</div>${s.use ? `<p>${esc(s.use)}</p>` : ''}${used.length ? `<div class="chips">${used.map(id => `<span>${esc(motionName.get(id))}</span>`).join('')}</div>` : ''}`;
       bindPlays(d);
       return d;
     });
@@ -307,8 +308,8 @@
   });
   $('#palettes-list').addEventListener('click', e => {
     const b = e.target.closest('[data-c]'); if (!b) return;
-    const c = b.dataset.c, done = () => toast('انتسخ ' + c);
-    const fallback = () => { const t = document.createElement('textarea'); t.value = c; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) { toast(c); } t.remove(); };
+    const c = b.dataset.c, done = () => toast('انتسخ', c);
+    const fallback = () => { const t = document.createElement('textarea'); t.value = c; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) { toast('', c); } t.remove(); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(c).then(done, fallback); else fallback();
   });
 
@@ -322,7 +323,7 @@
   let ci = 0;
   $('#characters-list').append(group('مرسومة بالقلم', CH.map(c => card({ make: characterMake(c.id, ci++), name: c.ar, q: c.id, ph: 230, info: `<p>${esc(c.use.replace(/\. (x|text) .*$|\. مع صوت.*$|\. phone:.*$/, '').replace(/\. text.*$/, ''))}</p>` })), 180));
   $('#characters-list').append(group('ظل', D.silhouette.map(a => card({ make: imageMake(`characters-silhouette/moving/black/${a.id}.svg`, '#f7f6f3', a.name_ar), img: true, name: a.name_ar, q: a.id, ph: 230 })), 180));
-  $('#characters-list').append(group('مرسومة', D.painted.map((p, i) => card({ make: imageMake(`characters-painted/still-clear/${D.paintedStills[i]}`, p.background, p.name_ar), img: true, name: p.name_ar, q: p.id, ph: 300 })), 200));
+  $('#characters-list').append(group('مرسومة', D.painted.map((p, i) => card({ make: imageMake(`characters-painted/still-clear/${D.paintedStills[i]}`, p.background, p.name_ar, 'bust'), img: true, name: p.name_ar, q: p.id, ph: 240 })), 170));
 
   /* ---------- search ---------- */
   document.querySelectorAll('.q').forEach(inp => {
