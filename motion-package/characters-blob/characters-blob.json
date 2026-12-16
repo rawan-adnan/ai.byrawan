@@ -1,0 +1,83 @@
+{
+ "character": "blob",
+ "name_ar": "البلوبة",
+ "viewBox": [
+  0,
+  0,
+  400,
+  540
+ ],
+ "bottom": "cut",
+ "actions": [
+  {
+   "id": "01-rest",
+   "name_ar": "رايق",
+   "duration": 3,
+   "loop": true,
+   "use": "أول ظهور، أو مزاج حلو"
+  },
+  {
+   "id": "02-love",
+   "name_ar": "مغرم",
+   "duration": 2,
+   "loop": true,
+   "use": "شي بيحبه، نفسيتي ❤"
+  },
+  {
+   "id": "03-wave",
+   "name_ar": "بيسلّم",
+   "duration": 1.2,
+   "loop": true,
+   "use": "مرحبا أو باي"
+  },
+  {
+   "id": "04-think",
+   "name_ar": "بيفكّر",
+   "duration": 2.4,
+   "loop": true,
+   "use": "سؤال أو قرار"
+  },
+  {
+   "id": "05-sad",
+   "name_ar": "زعلان",
+   "duration": 2.4,
+   "loop": true,
+   "use": "ما زبطت، أو خبر بيزعّل"
+  },
+  {
+   "id": "06-shocked",
+   "name_ar": "مصدوم",
+   "duration": 2,
+   "loop": true,
+   "use": "رقم أو خبر ما كان متوقع"
+  },
+  {
+   "id": "07-excited",
+   "name_ar": "متحمّس",
+   "duration": 1,
+   "loop": true,
+   "use": "إطلاق جديد أو نتيجة حلوة كتير"
+  },
+  {
+   "id": "08-shy",
+   "name_ar": "مستحي",
+   "duration": 2.4,
+   "loop": true,
+   "use": "مديح أو موقف محرج"
+  },
+  {
+   "id": "09-sleepy",
+   "name_ar": "نعسان",
+   "duration": 3,
+   "loop": true,
+   "use": "آخر الليل أو شغل ممل"
+  },
+  {
+   "id": "10-laugh",
+   "name_ar": "بيضحك",
+   "duration": 1,
+   "loop": true,
+   "use": "نكتة أو شي مضحك"
+  }
+ ]
+}
