@@ -13,4 +13,4 @@ body.tv2-frozen{overflow:hidden}
 .title{font-size:calc(96px * var(--m-size,1));font-weight:800;color:var(--m-ink)}
 .cap{font-family:var(--m-caption-font,'tajawal'),sans-serif;font-weight:var(--m-caption-weight,700);font-size:calc(64px * var(--m-caption-size,1))}
 .note{font-size:34px;opacity:.75}
-.example-tag{position:absolute;left:28px;top:28px;z-index:60;font:600 26px/1 system-ui,sans-serif;padding:10px 16px;border-radius:12px;background:#0008;color:#fff;direction:rtl}
+.example-tag{position:absolute;left:28px;bottom:28px;z-index:60;font:600 26px/1 system-ui,sans-serif;padding:10px 16px;border-radius:12px;background:#0008;color:#fff;direction:rtl}

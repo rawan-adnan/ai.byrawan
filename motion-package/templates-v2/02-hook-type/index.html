@@ -21,6 +21,7 @@ TV2.boot((me, T) => {
     const [bg, ink] = tone[b.tone] || tone.bg; sc.style.background = bg; sc.style.color = ink;
     /* motions read --m-ink, so a dark beat gets light letters */
     sc.style.setProperty('--m-ink', ink); sc.style.setProperty('--m-paper', bg);
+    if (b.tone === 'accent') sc.style.setProperty('--m-accent', ink); /* marks drawn in the accent would vanish on an accent beat */
     b.lines.forEach(l => {
       const ln = document.createElement('div'); ln.className = 'line'; ln.style.fontSize = l.size + 'px'; sc.append(ln);
       const w = document.createElement('span'); ln.append(w);

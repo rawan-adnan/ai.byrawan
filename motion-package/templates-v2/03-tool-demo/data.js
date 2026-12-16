@@ -11,14 +11,14 @@ window.TEMPLATE = {
   identity: { palette: 'sky', font: 'alexandria', caption: 'readex-pro' },
   background: 'glass-panels',
   kicker: 'جرّبتلك',
-  title: 'أداة بتعمل عرض تقديمي من جملة',
+  title: 'أداة بتعمل عرض من جملة',
   tool: 'اسم الأداة',
   screen: '',
   steps: [
     { id: 'ui-prompt', at: 1.6, top: 110, text: 'اعملي عرض عن القهوة بـ٥ شرايح' },
     { id: 'ui-progress', at: 4.0, end: 6.0, top: 430, text: 'عم يحضّر الشرايح', value: 100 },
     { id: 'ui-card', at: 6.0, top: 430, text: 'عرض «القهوة»', text2: '٥ شرايح جاهزين بعناوين وصور' },
-    { id: 'touch-tap', at: 7.1, top: 0, full: true, to: [0.5, 0.56] }
+    { id: 'touch-tap', at: 7.1, top: 300, to: [0.5, 0.56] }
   ],
   rating: { value: 4, at: 8.4 },
   verdict: { text: 'تستاهل؟ إي، للعروض السريعة', at: 9.3 },

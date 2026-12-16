@@ -4,10 +4,10 @@
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
 #top{position:absolute;left:0;right:0;top:0;height:1040px}
-.k{top:210px}.t{top:330px}.v{position:absolute;top:560px;left:50%;transform:translateX(-50%)}
+.k{top:210px}.t{top:330px}.t.press{top:600px}.v{position:absolute;top:560px;left:50%;transform:translateX(-50%)}
 #face{left:150px;top:1060px;width:780px;height:780px;border-radius:56px;border:12px solid var(--m-accent);background:var(--m-soft);overflow:hidden;box-sizing:border-box}
 #face video{width:100%;height:100%;object-fit:cover;display:block}
-#stand{position:absolute;left:50%;top:70px;width:430px;transform:translateX(-50%)}
+#stand{position:absolute;left:50%;top:60px;width:500px;transform:translateX(-50%)}
 #stand-note{position:absolute;right:28px;top:24px;font-size:30px;font-weight:600;opacity:.6}
 #tag{position:absolute;top:1030px;right:190px;font-size:36px;z-index:5}
 .capline{position:absolute;left:70px;right:70px;top:1660px;text-align:center;z-index:6}
@@ -35,7 +35,7 @@ TV2.boot((me, T) => {
   T.scenes.forEach((s, i) => {
     const sc = el('div', 'scene', $('#top')); sc.id = 's' + i;
     const k = el('div', 'abs center k', sc); el('span', 'pill kicker', k, s.kicker);
-    const t = el('div', 'abs center t title', sc), w = el('span', '', t);
+    const t = el('div', 'abs center t title' + (s.press != null ? ' press' : ''), sc), w = el('span', '', t);
     w.style.display = 'inline-block';
     if (s.press != null) units.push(TV2.cue(Motion.mount(w, 'conclusion-press', { text: s.title, start: s.press, items: s.items }), 'الخلاصة'));
     else { w.textContent = s.title; units.push(TV2.cue(Motion.mount(w, 'keyword-grow', { text: s.title, key: s.key, start: s.keyAt }), 'الكلمة الحاملة')); }
