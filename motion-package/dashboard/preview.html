@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المعاينة</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../identity/fonts.css">
+<link rel="stylesheet" href="page.css">
+<style>
+#big{font-weight:normal}
+#big .tx{position:absolute;z-index:10;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;line-height:1.25;white-space:pre-line;text-wrap:balance}
+#big .tx.up{top:30%}
+#t{width:100%;min-height:76px;resize:vertical;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:10px 14px;font:inherit;line-height:1.4}
+#t::placeholder{color:var(--mut)}
+.hd{padding-bottom:6px}
+#g{--w:150px;--h:104px}
+#g.fonts{--w:200px}
+.fc{text-align:start;border-radius:14px;padding:8px 12px 10px;color:var(--mut)}
+.fc .s{display:block;height:56px;line-height:56px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.fc i{display:block;font-style:normal;font-size:15px}
+.fc:hover{background:#f8f7f5}.fc[aria-pressed=true]{background:var(--sel);color:var(--acc)}
+.pc span{display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:inset 0 0 0 1px #0000000f}
+.pc span i{width:18px;height:18px;border-radius:50%}
+.th .st{background:#fff}
+.th canvas{border-radius:inherit}
+@media(max-width:899px){#pv{grid-template-rows:auto 1fr}#t{min-height:64px}#g.fonts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section id="pv" aria-label="المعاينة">
+    <h1>المعاينة</h1>
+    <div class="st" id="big" aria-hidden="true"></div>
+    <textarea id="t" maxlength="80" rows="2" placeholder="اكتب كلامك هون" aria-label="كلامك"></textarea>
+  </section>
+  <section class="pk" aria-label="الاختيارات">
+    <div class="hd"><div class="f" id="f" role="group" aria-label="شو بدك تختار">
+      <button type="button" data-k="fonts" aria-pressed="true">الخط</button>
+      <button type="button" data-k="colors" aria-pressed="false">اللون</button>
+      <button type="button" data-k="themes" aria-pressed="false">الثيم</button>
+    </div></div>
+    <div id="g"></div>
+  </section>
+</div>
+<script src="../gallery/motion.js"></script>
+<script src="../backgrounds/backgrounds.js"></script>
+<script src="../identity/identity.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>
