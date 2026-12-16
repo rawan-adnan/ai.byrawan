@@ -1,0 +1,83 @@
+{
+ "character": "bun",
+ "name_ar": "بنت الكعكة",
+ "viewBox": [
+  0,
+  0,
+  400,
+  540
+ ],
+ "bottom": "cut",
+ "actions": [
+  {
+   "id": "01-smug",
+   "name_ar": "واثقة",
+   "duration": 3,
+   "loop": true,
+   "use": "أول ظهور، أو «أنا عارفة شو عم أعمل»"
+  },
+  {
+   "id": "02-hair-flip",
+   "name_ar": "بتطيّر شعرها",
+   "duration": 1.6,
+   "loop": true,
+   "use": "ثقة، أو «طبعا زبطت»"
+  },
+  {
+   "id": "03-eye-roll",
+   "name_ar": "بتدوّر عيونها",
+   "duration": 2.4,
+   "loop": true,
+   "use": "شي مكرر أو سؤال بديهي"
+  },
+  {
+   "id": "04-wink",
+   "name_ar": "بتغمز",
+   "duration": 1.8,
+   "loop": true,
+   "use": "نصيحة سرية أو تريك"
+  },
+  {
+   "id": "05-unimpressed",
+   "name_ar": "مش متأثرة",
+   "duration": 2.4,
+   "loop": true,
+   "use": "ادعاء كبير أو هايب مبالغ فيه"
+  },
+  {
+   "id": "06-shrug",
+   "name_ar": "ما بتفرق معها",
+   "duration": 1.6,
+   "loop": true,
+   "use": "«مين بيهتم» أو جواب مش مهم"
+  },
+  {
+   "id": "07-victory",
+   "name_ar": "ربحت",
+   "duration": 1,
+   "loop": true,
+   "use": "نتيجة حلوة أو إنجاز"
+  },
+  {
+   "id": "08-bored",
+   "name_ar": "زهقانة",
+   "duration": 3,
+   "loop": true,
+   "use": "شي ممل أو انتظار طويل"
+  },
+  {
+   "id": "09-giggle",
+   "name_ar": "بتضحك بخبث",
+   "duration": 1.2,
+   "loop": true,
+   "use": "مقلب أو سر حلو"
+  },
+  {
+   "id": "10-sip",
+   "name_ar": "بتشرب قهوتها",
+   "duration": 2.4,
+   "loop": true,
+   "use": "استراحة، أو «تابعوا وأنا بتفرج»"
+  }
+ ]
+}
