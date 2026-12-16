@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
 /* sharp-edged colour circles behind the glass: the blur on their edges is what makes the glass read as glass */
-.dot{position:absolute;border-radius:50%;will-change:transform}
+.dot{position:absolute;left:0;top:0;border-radius:50%;will-change:transform}
 .glass{position:absolute;left:110px;right:110px;box-sizing:border-box;border-radius:64px;background:rgba(255,255,255,.3);
   border:3px solid rgba(255,255,255,.8);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
   box-shadow:0 24px 60px rgba(40,30,90,.16),inset 0 2px 0 rgba(255,255,255,.9);color:var(--m-ink)}
@@ -22,7 +22,7 @@
   <div class="glass" id="b2"><div class="ic"></div><div class="t"><span></span></div><div class="s"><span></span></div></div>
   <div class="abs center line" id="end"><span></span></div>
 </div>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../elements/elements.js"></script>
 <script src="../sound-map.js"></script><script src="../runtime.js"></script>
@@ -32,7 +32,7 @@ TV2.boot((me, T) => {
   const clamp = x => Math.max(0, Math.min(1, x)), out3 = u => 1 - Math.pow(1 - u, 3);
 
   /* three circles, each sitting across a glass edge, drifting slowly on the clock */
-  const C = [[520, 160, 300], [460, 620, 1040], [400, -80, 1180]]; /* size, x, y */
+  const C = [[470, 560, 280], [540, 30, 740], [400, 620, 1060]]; /* size, x, y from the top left: each one runs under a glass box */
   T.circles.forEach((col, i) => {
     const d = $('#c' + i), [s, x, y] = C[i];
     Object.assign(d.style, { width: s + 'px', height: s + 'px', background: `linear-gradient(135deg, ${col}, color-mix(in srgb, ${col} 55%, white))` });
