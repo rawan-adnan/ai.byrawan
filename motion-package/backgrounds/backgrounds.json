@@ -848,5 +848,105 @@
   "preview": "previews/code-screen.mp4",
   "approved": false,
   "source": "كود أصلي"
+ },
+ {
+  "id": "sea-shore",
+  "name_ar": "بحر عالشط",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "هادي",
+   "استراحة",
+   "صيف"
+  ],
+  "use": "هدوء واستراحة. الموج عم يجي ويرجع عالرمل، والكلام بالسما أو عالرمل",
+  "text": "dark",
+  "min_contrast": 8.0,
+  "loop": 6,
+  "colors": {
+   "bg": "#e1edf4",
+   "line": "#7fb6cf",
+   "accent": "#ffffff",
+   "soft": "#f1e4cc"
+  },
+  "preview": "previews/sea-shore.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "loading-bar",
+  "name_ar": "شريط تحميل",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "انتظار",
+   "شي جاي",
+   "تقني"
+  ],
+  "use": "«في شي جاي»، انتظار، أو الـAI عم يفكّر. شريط عم يتعبّى ويرجع، والكلام فوقه",
+  "text": "dark",
+  "min_contrast": 14.1,
+  "loop": 4,
+  "colors": {
+   "bg": "#e7e2fa",
+   "line": "#171720",
+   "accent": "#776bb5",
+   "soft": "#cfc6f5"
+  },
+  "preview": "previews/loading-bar.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "notifications",
+  "name_ar": "إشعارات عم تطلع",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "سوشال ميديا",
+   "تشتت",
+   "زحمة"
+  ],
+  "use": "ريلز عن السوشال ميديا والتشتت. كروت إشعار عم تطلع وتختفي فوق وتحت، والنص فاضي للكلام",
+  "text": "dark",
+  "min_contrast": 14.8,
+  "loop": 8,
+  "colors": {
+   "bg": "#f7e6ec",
+   "line": "#ffffff",
+   "accent": "#a8446b",
+   "soft": "#efcbd8"
+  },
+  "preview": "previews/notifications.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "clock",
+  "name_ar": "ساعة عم تدور",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "وقت",
+   "سرعة",
+   "إنتاجية"
+  ],
+  "use": "الوقت، وكيف الـAI بيوفّره. ساعة كبيرة عقاربها عم تلف بسرعة، والكلام فوقها",
+  "text": "dark",
+  "min_contrast": 15.1,
+  "loop": 12,
+  "colors": {
+   "bg": "#e2f0e9",
+   "line": "#2f4a3f",
+   "accent": "#776bb5",
+   "soft": "#bcdccc"
+  },
+  "preview": "previews/clock.mp4",
+  "approved": false,
+  "source": "كود أصلي"
  }
 ]

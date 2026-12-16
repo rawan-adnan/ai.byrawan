@@ -171,6 +171,34 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;bo
         for (let k = floor(pos) - 16; k <= floor(pos); k++) { const y = yt + (k - pos) * lh + lh; if (y < 110) continue; const L = Ls[((k % N) + N) % N], f = clamp((pos - k) * 1.5); g.fillStyle = a(c.line, .7); g.beginPath(); g.roundRect(60, y, 34, 16, 8); g.fill(); let lim = L.len * f;
           for (const [x, w, col] of L.seg) { if (x >= lim) break; g.fillStyle = a(col, .6); g.beginPath(); g.roundRect(140 + L.ind + x, y, min(w, lim - x), 16, 8); g.fill(); }
           if (k == floor(pos) && sin(TAU * u * N * 2) > -.3) { g.fillStyle = c.accent; g.fillRect(140 + L.ind + lim + 10, y - 8, 14, 32); } } }; });
+  def('sea-shore', { ar: 'بحر عالشط', fam: 'مشاهد', mood: ['هادي', 'استراحة', 'صيف'], text: 'dark', bg: '#e1edf4', line: '#7fb6cf', accent: '#ffffff', soft: '#f1e4cc', use: 'هدوء واستراحة. الموج عم يجي ويرجع عالرمل، والكلام بالسما أو عالرمل', loop: 6 },
+    c => { const hz = c.H * .4, base = c.H * .6, E = (x, w) => base + 85 * w + 16 * sin(TAU * x / c.W * 2 + 1) + 10 * sin(TAU * x / c.W * 5), R = rng(c.seed + 61), F = Array.from({ length: 14 }, () => [R(), hz + 30 + R() * (base - hz - 120), 60 + R() * 90]);
+      const shape = (g, f) => { g.beginPath(); g.moveTo(0, hz); for (let x = 0; x <= c.W + 10; x += 10) g.lineTo(x, f(x)); g.lineTo(c.W, hz); g.closePath(); };
+      return (g, u) => { const w = sin(TAU * u), G = g.createLinearGradient(0, 0, 0, hz); G.addColorStop(0, c.bg); G.addColorStop(1, blend(c.bg, '#ffffff', .5)); g.fillStyle = G; g.fillRect(0, 0, c.W, hz);
+        g.fillStyle = c.soft; g.fillRect(0, hz, c.W, c.H - hz); g.fillStyle = blend(c.soft, c.line, .22); shape(g, x => E(x, 1) + 14); g.fill();
+        g.fillStyle = c.line; shape(g, x => E(x, w)); g.fill(); g.fillStyle = blend(c.line, '#2f5f80', .2); g.fillRect(0, hz, c.W, 12);
+        g.strokeStyle = a(c.accent, .55); g.lineWidth = 5; g.lineCap = 'round'; for (const [p, y, l] of F) { const x = fr(p + u) * (c.W + 200) - 100; line(g, x, y, x + l, y); }
+        g.strokeStyle = c.accent; g.lineWidth = 12; g.beginPath(); for (let x = 0; x <= c.W + 10; x += 10) { const y = E(x, w); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.strokeStyle = a(c.accent, .6); g.lineWidth = 5; g.beginPath(); for (let x = 0; x <= c.W + 10; x += 10) { const y = E(x, w) - 30 - 8 * sin(TAU * x / c.W * 3 + TAU * u); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); }; });
+  def('loading-bar', { ar: 'شريط تحميل', fam: 'مشاهد', mood: ['انتظار', 'شي جاي', 'تقني'], text: 'dark', bg: '#e7e2fa', line: '#171720', accent: '#776bb5', soft: '#cfc6f5', use: '«في شي جاي»، انتظار، أو الـAI عم يفكّر. شريط عم يتعبّى ويرجع، والكلام فوقه', loop: 4 },
+    c => { const bw = 820, bh = 84, x0 = (c.W - bw) / 2, y0 = c.H * .7;
+      return (g, u) => { fill(g, c.W, c.H, c.bg); const p = sm(clamp(u / .78)), o = 1 - sm(clamp((u - .9) / .1));
+        g.fillStyle = c.soft; g.beginPath(); g.roundRect(x0, y0, bw, bh, bh / 2); g.fill();
+        g.save(); g.globalAlpha = o; g.beginPath(); g.roundRect(x0, y0, bw, bh, bh / 2); g.clip(); g.fillStyle = c.accent; g.fillRect(x0, y0, bw * p, bh); g.strokeStyle = a('#ffffff', .18); g.lineWidth = 16; for (let x = x0 - 80 + fr(u * 4) * 60; x < x0 + bw * p; x += 60) line(g, x, y0 + bh + 10, x + 50, y0 - 10); g.restore();
+        g.globalAlpha = o; g.fillStyle = a(c.line, .55); g.font = '700 64px Beiruti, sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText(round(p * 100) + '%', x0, y0 - 30); g.globalAlpha = 1; }; });
+  def('notifications', { ar: 'إشعارات عم تطلع', fam: 'مشاهد', mood: ['سوشال ميديا', 'تشتت', 'زحمة'], text: 'dark', bg: '#f7e6ec', line: '#ffffff', accent: '#a8446b', soft: '#efcbd8', use: 'ريلز عن السوشال ميديا والتشتت. كروت إشعار عم تطلع وتختفي فوق وتحت، والنص فاضي للكلام', loop: 8 },
+    c => { const R = rng(c.seed + 71), N = 10, ic = [c.accent, '#776bb5', '#e0a84f'], C = Array.from({ length: N }, (_, i) => ({ s: i / N, x: 50 + R() * (c.W - 640), y: (i % 2 ? .62 + R() * .26 : .05 + R() * .24) * c.H, w: 540, n: 1 + floor(R() * 2), ic: ic[i % 3] }));
+      return (g, u) => { fill(g, c.W, c.H, c.bg);
+        for (const q of C) { const ph = fr(u - q.s); if (ph > .38) continue; const k = sm(clamp(ph / .05)), o = k * (1 - sm(clamp((ph - .32) / .06))), sc = .85 + .15 * k, h = 70 + q.n * 34;
+          g.save(); g.globalAlpha = o; g.translate(q.x + q.w / 2, q.y + h / 2); g.scale(sc, sc); g.translate(-q.w / 2, -h / 2);
+          g.fillStyle = a(c.accent, .08); g.beginPath(); g.roundRect(6, 10, q.w, h, 30); g.fill(); g.fillStyle = c.line; g.beginPath(); g.roundRect(0, 0, q.w, h, 30); g.fill();
+          g.fillStyle = q.ic; g.beginPath(); g.roundRect(q.w - 106, 24, 76, 76, 22); g.fill(); dot(g, q.w - 34, 28, 13, '#e5484d');
+          g.fillStyle = c.soft; for (let j = 0; j < q.n + 1; j++) { const bw = j ? 260 + 80 * ((j * 37) % 3) / 2 : 180; g.beginPath(); g.roundRect(q.w - 130 - bw, 32 + j * 34, bw, 18, 9); g.fill(); } g.restore(); } }; });
+  def('clock', { ar: 'ساعة عم تدور', fam: 'مشاهد', mood: ['وقت', 'سرعة', 'إنتاجية'], text: 'dark', bg: '#e2f0e9', line: '#2f4a3f', accent: '#776bb5', soft: '#bcdccc', use: 'الوقت، وكيف الـAI بيوفّره. ساعة كبيرة عقاربها عم تلف بسرعة، والكلام فوقها', loop: 12 },
+    c => { const cx = c.W / 2, cy = c.H / 2, r = c.W * .4;
+      return (g, u) => { fill(g, c.W, c.H, c.bg); dot(g, cx, cy, r + 26, c.soft); dot(g, cx, cy, r, blend(c.bg, '#ffffff', .55));
+        g.strokeStyle = a(c.line, .45); g.lineCap = 'round'; for (let i = 0; i < 12; i++) { const t = TAU * i / 12, l = i % 3 ? 26 : 50; g.lineWidth = i % 3 ? 7 : 12; line(g, cx + sin(t) * (r - 30), cy - cos(t) * (r - 30), cx + sin(t) * (r - 30 - l), cy - cos(t) * (r - 30 - l)); }
+        const hand = (t, l, w, col) => { g.strokeStyle = col; g.lineWidth = w; line(g, cx - sin(t) * 30, cy + cos(t) * 30, cx + sin(t) * l, cy - cos(t) * l); };
+        hand(TAU * u, r * .5, 22, a(c.line, .7)); hand(TAU * u * 12, r * .78, 12, a(c.accent, .85)); dot(g, cx, cy, 20, c.line); }; });
 
   /* a new bg colour brings its own line and soft tones, so nothing disappears on it */
   const lum = h => { const v = rgb(h).map(x => x / 255).map(x => x <= .03928 ? x / 12.92 : pow((x + .055) / 1.055, 2.4)); return v[0] * .2126 + v[1] * .7152 + v[2] * .0722; };
