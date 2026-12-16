@@ -1,7 +1,10 @@
 """Builds sound-map.js: the sound rule the templates play by, with the files it needs measured.
 
 Rawan's rule (2026-12-16):
-  * every ordinary word in the script gets ONE and the same soft sound;
+  * a sound plays only if it says what the element is doing at that moment. Typed text → typing,
+    never a tick or a zoom. A button pressed → a button press, never a whoosh or a zoom.
+    If no sound in the library fits the action, the moment stays silent;
+  * so an ordinary word that just comes in has no sound (a click on a rising word does not fit it);
   * only a word that matters (its meaning or its place in the scene) gets its own sound,
     and that sound follows how the word moves: typed → typing, falls from above → drop,
     comes up from below → slide up, grows / pops → zoom, stamped → stamp, lands hard → press;
@@ -23,27 +26,28 @@ here = pathlib.Path(__file__).resolve().parent
 pkg = here.parent
 lib = {s['id']: s for s in json.loads((pkg / 'sounds.json').read_text(encoding='utf-8'))['sounds']}
 
-WORD = 2      # كليك-تانوي: the one soft sound of every ordinary word
+WORD = None   # an ordinary word coming in: silent, no library sound says "a word came in"
 CUT = 105     # ووش-ناعم-فرو-قصير: a short soft whoosh on a scene cut
 KEY_DEFAULT = 1  # كبسة-زر-أساسية: an important word whose motion is not in the table
 KEY = {        # an important word: its sound follows how it moves
     'type-in': 9, 'ui-prompt': 9, 'ui-typing': 9,            # typed
-    'drop-in': 21, 'letters-fall': 24,                        # falls from above
+    'drop-in': 21, 'letters-fall': 21,                        # falls from above and lands
     'push-in-right': 22, 'push-in-left': 23,                  # pushed in from a side
-    'rise-in': 31, 'letters-rise': 25,                        # comes up from below
+    'rise-in': 31, 'letters-rise': 31,                        # comes up from below
     'pop-in': 27, 'zoom-in-from-dot': 27, 'keyword-grow': 27, 'zoom-punch': 27,  # grows / zoom in
     'shrink-away': 28,                                        # shrinks / zoom out
     'stamp-in': 37,                                           # stamped
     'slam': 1, 'press-land': 1,                               # lands hard
     'conclusion-press': 7, 'outro-lock': 8, 'morph-word': 123,
-    'count-up': 122, 'bar-grow': 122, 'ui-rating': 122,
+    'count-up': 122, 'bar-grow': 122,                         # a number counting
     'strike': 67, 'underline': 67, 'circle': 67, 'marker': 68,
-    'page-turn': 52, 'touch-tap': 39,
+    'page-turn': 52,                                          # a newspaper page
+    'touch-tap': 1, 'button': 1,                              # a finger presses a button
 }
 HOLD = {9}   # only typing lasts as long as its motion; every other sound is a short touch (Rawan: the rest was far too much)
 LEVEL = {'word': -40, 'key': -34, 'cut': -42}   # loudness each kind aims for (RMS dB), so a word stays quiet
 TAIL = {'word': .1, 'key': .14, 'cut': .16}     # how long a sound rings after its peak before it fades
-CLICKS = {1, 7, 8, 39}   # the button clicks Rawan liked keep their fuller level
+CLICKS = {1, 7, 8}   # the button clicks Rawan liked keep their fuller level
 LEAD = .1   # a long sound (a drag, a slide, a pen) is cut to its last tenth of a second before the peak
 
 
@@ -64,7 +68,7 @@ def measure(i, hold=False):
 
 
 out = {}
-for i, kind in [(WORD, 'word'), (CUT, 'cut'), (KEY_DEFAULT, 'key')] + [(i, 'key') for i in sorted(set(KEY.values()))]:
+for i, kind in [(CUT, 'cut'), (KEY_DEFAULT, 'key')] + [(i, 'key') for i in sorted(set(KEY.values()))]:
     if i in out:
         continue
     onset, peak, rms = measure(i, i in HOLD)

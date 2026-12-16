@@ -87,7 +87,7 @@
     const r = R(), role = c.role || 'word';
     if (role === 'quiet') return null;
     const id = c.sound || (role === 'cut' ? r.cut : role === 'key' ? (r.key[c.motion] ?? r.keyDefault) : r.word);
-    const s = r.lib[id]; return s ? { ...s, id, role } : null;
+    const s = id == null ? null : r.lib[id]; return s ? { ...s, id, role } : null;
   }
   const BASE = new URL('../../', location.href).href;
   let plan = [], bufs = {}, ctx = null, muted = false, last = null, voices = [];
@@ -134,10 +134,10 @@
   function sheet() {
     const rows = cues.slice().sort((a, b) => a.impact - b.impact).map(c => {
       const s = soundFor(c), heard = plan.some(o => o.motion === c.motion && o.label === c.label);
-      const why = { word: 'كلمة عادية', key: 'كلمة مهمة', cut: 'تنقل', quiet: 'زينة' }[c.role || 'word'];
+      const why = { word: 'كلمة عادية، بلا صوت', key: 'كلمة مهمة: صوت حركتها', cut: 'تنقل مشهد', quiet: 'زينة، بلا صوت' }[c.role || 'word'];
       return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.label || c.motion}</b><br><small>${c.motion}</small></td><td>${s && heard ? '#' + s.id + ' ' + s.name : '<small>بلا صوت</small>'}<br><small>${why}</small></td></tr>`;
     }).join('');
-    return `<b>ورقة الأصوات</b><br><small>كل كلمة عادية إلها نفس الصوت الخفيف، والكلمة المهمة إلها صوتها حسب حركتها، والتنقل صوت ناعم واحد. لتغيير الجدول: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
+    return `<b>ورقة الأصوات</b><br><small>الصوت بس إذا بيعبّر عن يلي عم يصير بهاللحظة: كتابة ← تايبنج، زر ← كبسة زر، نزول ← نزول، تنقل ← ووش ناعم. غير هيك بلا صوت. الجدول: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
   }
 
   function boot(build) {

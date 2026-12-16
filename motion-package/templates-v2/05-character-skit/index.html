@@ -18,11 +18,11 @@
   <div class="abs center line" id="punch"><span></span></div>
   <div class="abs center line" id="tip"><span></span></div>
 </div>
-<script src="data.js?v=7"></script>
+<script src="data.js?v=8"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../backgrounds/backgrounds.js"></script><script src="../../transitions/transitions.js"></script>
 <script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=3"></script><script src="../runtime.js?v=3"></script>
+<script src="../sound-map.js?v=4"></script><script src="../runtime.js?v=4"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), units = [];
@@ -43,7 +43,7 @@ TV2.boot((me, T) => {
   TV2.between('#punch', 0, T.punch.until);
   const fx = TV2.cue(Transition.mount('#stage', 'shake-hit', { on: '#stage > #who', start: T.punch.at + .18, ...me.transition }), 'هزة', 'quiet');
   Transition.drive([fx]);
-  units.push(TV2.cue(Motion.mount('#tip span', 'rise-in', { text: T.tip.text, start: T.tip.at }), 'الحل', { role: 'key', sound: 7 }));
+  units.push(TV2.cue(Motion.mount('#tip span', 'rise-in', { text: T.tip.text, start: T.tip.at }), 'الحل', 'key'));
   Motion.drive(units);
 });
 </script></body></html>
