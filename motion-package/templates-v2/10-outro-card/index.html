@@ -10,13 +10,13 @@
   <div class="abs center line" id="name"><span></span></div>
   <div class="abs center line" id="line"><span></span></div>
 </div>
-<script src="data.js?v=7"></script>
+<script src="data.js?v=9"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=4"></script><script src="../runtime.js?v=4"></script>
+<script src="../sound-map.js?v=5"></script><script src="../runtime.js?v=5"></script>
 <script>
 TV2.boot((me, T) => {
   /* outro-lock from the motion library: the name settles and the follow button comes in under it */
-  const u = [TV2.cue(Motion.mount('#name span', 'outro-lock', { text: T.handle, text2: T.follow, img: T.img || undefined, start: .2 }), 'الختام', 'key')];
+  const u = [TV2.cue(Motion.mount('#name span', 'outro-lock', { text: T.handle, text2: T.follow, img: T.img || undefined, start: .2 }), 'الختام', { role: 'key', sound: 8, strength: 'mid', why: 'زر «تابعني»: نقرتين' })];
   u.push(TV2.cue(Motion.mount('#line span', 'rise-in', { text: T.line.text, start: T.line.at }), 'السطر', 'word'));
   Motion.drive(u);
 });

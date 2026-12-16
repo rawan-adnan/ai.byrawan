@@ -89,6 +89,13 @@
     const id = c.sound || (role === 'cut' ? r.cut : role === 'key' ? (r.key[c.motion] ?? r.keyDefault) : r.word);
     const s = id == null ? null : r.lib[id]; return s ? { ...s, id, role } : null;
   }
+  /* the sound is as strong as the motion: a small soft move gets a quiet sound, a big hit a loud one.
+     Each cue says its strength ('soft', 'mid', 'strong'); the level comes from the sound's measured loudness. */
+  const TARGET = { soft: -42, mid: -34, strong: -26 };
+  function gainFor(s, c) {
+    const t = TARGET[c.strength || (s.role === 'cut' ? 'soft' : 'mid')];
+    return Math.min(1, Math.max(.02, Math.pow(10, (t - s.rms) / 20)));
+  }
   const BASE = new URL('../../', location.href).href;
   let plan = [], bufs = {}, ctx = null, muted = false, last = null, voices = [];
   function buildPlan() {
@@ -97,9 +104,10 @@
       const s = soundFor(c); if (!s) return;
       /* the sound never comes before the picture; its peak sits on the frame the motion lands */
       let at, len;
-      if (s.hold) { at = c.start; len = Math.max(.25, (c.end - c.start) + .1); }
+      if (s.hold || c.hold) { at = c.start; len = Math.max(.25, (c.end - c.start) + .1); }
+      else if (s.full) { at = Math.max(c.start, c.impact - (s.peak - s.onset)); len = s.full; }
       else { at = Math.max(c.start, c.impact - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
-      out.push({ at, len, id: s.id, role: s.role, vol: s.gain, label: c.label, motion: c.motion });
+      out.push({ at, len, id: s.id, role: s.role, vol: gainFor(s, c), hold: !!(s.hold || c.hold), off: (c.hold && !s.hold) ? Math.max(0, s.peak - .02) : s.onset, label: c.label, motion: c.motion });
     });
     /* budget: a word sound right on top of another sound is dropped; at most ~3 a second */
     plan = out.filter((o, i) => !(o.role === 'word' && out.some((p, j) => j !== i && Math.abs(p.at - o.at) < (p.role === 'word' ? .22 : .3) && (p.role !== 'word' || j < i))));
@@ -116,11 +124,13 @@
     const b = bufs[o.id], s = R().lib[o.id]; if (!ctx || !b) return;
     const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime;
     src.buffer = b;
+    /* a long motion with a short sound (typing a long line): the sound repeats to cover it */
+    if (o.hold && o.len > b.duration - o.off) { src.loop = true; src.loopStart = o.off; src.loopEnd = b.duration; }
     /* the rules: each repeat a little different, ±3% pitch and ±1.5 dB */
     src.playbackRate.value = 1 + (Math.random() - .5) * .06;
     const v = o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20);
     g.gain.setValueAtTime(v, now); g.gain.setValueAtTime(v, now + Math.max(.01, o.len - .08)); g.gain.linearRampToValueAtTime(0, now + o.len);
-    src.connect(g).connect(ctx.destination); src.start(now, s.onset, o.len + .02);
+    src.connect(g).connect(ctx.destination); src.start(now, o.off, o.len + .02);
     voices.push(src); src.onended = () => { voices = voices.filter(x => x !== src); };
   }
   function hush() { voices.forEach(v => { try { v.stop(); } catch (e) {} }); voices = []; }
@@ -135,7 +145,8 @@
     const rows = cues.slice().sort((a, b) => a.impact - b.impact).map(c => {
       const s = soundFor(c), heard = plan.some(o => o.motion === c.motion && o.label === c.label);
       const why = { word: 'كلمة عادية، بلا صوت', key: 'كلمة مهمة: صوت حركتها', cut: 'تنقل مشهد', quiet: 'زينة، بلا صوت' }[c.role || 'word'];
-      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.label || c.motion}</b><br><small>${c.motion}</small></td><td>${s && heard ? '#' + s.id + ' ' + s.name : '<small>بلا صوت</small>'}<br><small>${why}</small></td></tr>`;
+      const st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية' }[c.strength || (c.role === 'cut' ? 'soft' : 'mid')];
+      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.label || c.motion}</b><br><small>${c.motion}${s && heard ? ' · حركة ' + st : ''}</small></td><td>${s && heard ? '#' + s.id + ' ' + s.name + '<br><small>' + (c.why || why) + '<br>' + s.rms + ' dB · قمة ' + s.pdb + ' dB · ضربة ' + s.attack + ' ms · ' + s.dur + ' ث</small>' : '<small>بلا صوت<br>' + why + '</small>'}</td></tr>`;
     }).join('');
     return `<b>ورقة الأصوات</b><br><small>الصوت بس إذا بيعبّر عن يلي عم يصير بهاللحظة: كتابة ← تايبنج، زر ← كبسة زر، نزول ← نزول، تنقل ← ووش ناعم. غير هيك بلا صوت. الجدول: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
   }
