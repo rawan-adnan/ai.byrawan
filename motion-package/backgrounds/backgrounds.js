@@ -94,8 +94,8 @@
     c => { const R = rng(c.seed + 4), P = Array.from({ length: 90 }, () => ({ x: R(), y: R(), z: R(), p: R() })); return (g, u) => { fill(g, c.W, c.H, c.bg); glowDot(g, c.W * .8, c.H * .12, c.W * 1.25, c.soft, 1); for (const q of P) { const y = fr(q.y - u * (q.z > .6 ? 1 : 1)) * 1.1 - .05, x = q.x + .035 * sin(TAU * (u + q.p)), e = clamp(min(y + .05, 1.05 - y) * 12), r = 2 + q.z * q.z * 15, o = (.2 + .5 * (.5 + .5 * sin(TAU * (2 * u + q.p)))) * e; q.z > .72 ? glowDot(g, x * c.W, y * c.H, r * 2.2, c.line, o * .6) : dot(g, x * c.W, y * c.H, r * .6, a(c.line, o * .7)); } }; });
 
   /* ===== مشاهد ===== */
-  def('road-ahead', { ar: 'طريق لقدّام', fam: 'مشاهد', mood: ['تقدّم', 'رحلة', 'خطوات'], text: 'dark', bg: '#e7e2fa', line: '#3d3852', accent: '#fcfbf8', soft: '#cfc6f5', use: 'خطوات، تقدّم، «لوين رايحين». الطريق جاية لعندك والكلام فوق بالسما', loop: 4 },
-    c => { const hz = c.H * .5, D = c.H - hz, cx = c.W / 2, HW = 400, S = .9, M = 6, k = y => (y - hz) / D, Y = z => hz + D / z;
+  def('road-ahead', { ar: 'طريق لقدّام', fam: 'مشاهد', mood: ['تقدّم', 'رحلة', 'خطوات'], text: 'dark', bg: '#e7e2fa', line: '#3d3852', accent: '#fcfbf8', soft: '#cfc6f5', use: 'خطوات، تقدّم، «لوين رايحين». الطريق جاية لعندك والكلام بالنص فوق الأفق', loop: 4 },
+    c => { const hz = c.H * .6, D = c.H - hz, cx = c.W / 2, HW = 460, S = .9, M = 6, k = y => (y - hz) / D, Y = z => hz + D / z;
       const quad = (y1, y2, x1, x2, col) => { g0.fillStyle = col; g0.beginPath(); g0.moveTo(cx - x1, y1); g0.lineTo(cx + x1, y1); g0.lineTo(cx + x2, y2); g0.lineTo(cx - x2, y2); g0.closePath(); g0.fill(); };
       let g0; return (g, u) => { g0 = g;
         const G = g.createLinearGradient(0, 0, 0, hz); G.addColorStop(0, c.bg); G.addColorStop(1, blend(c.bg, '#ffffff', .55)); g.fillStyle = G; g.fillRect(0, 0, c.W, hz);
