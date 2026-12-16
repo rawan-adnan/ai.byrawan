@@ -698,5 +698,155 @@
   "preview": "previews/road-side.mp4",
   "approved": false,
   "source": "كود أصلي"
+ },
+ {
+  "id": "sky-clouds",
+  "name_ar": "سما وغيوم",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "هادي",
+   "حلم",
+   "شخصي"
+  ],
+  "use": "حكي شخصي هادي أو فكرة حالمة. الغيوم عم تمشي على مهلها",
+  "text": "dark",
+  "min_contrast": 13.5,
+  "loop": 16,
+  "colors": {
+   "bg": "#cfe3f2",
+   "line": "#ffffff",
+   "accent": "#ffffff",
+   "soft": "#eef5fa"
+  },
+  "preview": "previews/sky-clouds.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "warp-stars",
+  "name_ar": "طيران بين النجوم",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "سرعة",
+   "خبر كبير",
+   "فضا"
+  ],
+  "use": "خبر كبير أو إعلان قوي. النجوم جاية لعندك من النص",
+  "text": "light",
+  "min_contrast": 15.1,
+  "loop": 4,
+  "colors": {
+   "bg": "#0b0a17",
+   "line": "#ffffff",
+   "accent": "#a99ce8",
+   "soft": "#241e45"
+  },
+  "preview": "previews/warp-stars.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "chat-scroll",
+  "name_ar": "محادثة شات",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "ذكاء اصطناعي",
+   "حوار",
+   "تقني"
+  ],
+  "use": "أي شي عن ChatGPT أو Claude. فقاعات شات باهتة عم تطلع لفوق والكلام فوقها",
+  "text": "dark",
+  "min_contrast": 13.7,
+  "loop": 20,
+  "colors": {
+   "bg": "#f3effc",
+   "line": "#ffffff",
+   "accent": "#cfc6f5",
+   "soft": "#e4dff4"
+  },
+  "preview": "previews/chat-scroll.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "conveyor",
+  "name_ar": "شريط عم يمشي",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "قائمة",
+   "أدوات",
+   "ترتيب"
+  ],
+  "use": "قائمة أدوات أو توب 5: كروت عم تمرق ورا بعض عالشريط، والكلام فوق",
+  "text": "dark",
+  "min_contrast": 12.1,
+  "loop": 6,
+  "colors": {
+   "bg": "#e2f0e9",
+   "line": "#2f4a3f",
+   "accent": "#776bb5",
+   "soft": "#bcdccc"
+  },
+  "preview": "previews/conveyor.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "elevator",
+  "name_ar": "مصعد طالع",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "نمو",
+   "مستويات",
+   "ترتيب"
+  ],
+  "use": "نمو، مستويات، ترتيب أو عدّ. أرقام الطوابق عم تطلع والكلام بالنص",
+  "text": "dark",
+  "min_contrast": 11.1,
+  "loop": 4,
+  "colors": {
+   "bg": "#e7e2fa",
+   "line": "#3d3852",
+   "accent": "#776bb5",
+   "soft": "#cfc6f5"
+  },
+  "preview": "previews/elevator.mp4",
+  "approved": false,
+  "source": "كود أصلي"
+ },
+ {
+  "id": "code-screen",
+  "name_ar": "شاشة كود",
+  "family": "مشاهد",
+  "layer": "under",
+  "blend": null,
+  "mood": [
+   "كواليس",
+   "تقني",
+   "كود"
+  ],
+  "use": "كواليس أو شرح أداة. سطور كود باهتة عم تنكتب وتطلع لفوق",
+  "text": "light",
+  "min_contrast": 17.2,
+  "loop": 12,
+  "colors": {
+   "bg": "#171720",
+   "line": "#4a4563",
+   "accent": "#a99ce8",
+   "soft": "#6fb39a"
+  },
+  "preview": "previews/code-screen.mp4",
+  "approved": false,
+  "source": "كود أصلي"
  }
 ]
