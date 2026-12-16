@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قالب 7 — خبر AI بـ30 ثانية</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
+<style>
+#k{top:330px}
+#k span{font-size:52px}
+.hl{font-size:118px;font-weight:800}
+#h0{top:470px}#h1{top:620px}
+#src{top:800px;font-size:40px;opacity:.6}
+#rule{position:absolute;left:340px;right:340px;top:980px;height:6px;border-radius:3px;background:var(--m-accent);transform-origin:50% 50%}
+#why{top:1080px;font-size:60px;font-weight:700;color:var(--m-accent)}
+#ans{top:1190px;font-size:66px;font-weight:600}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
+  <div class="abs center line" id="k"><span class="pill"></span></div>
+  <div class="abs center line hl" id="h0"><span></span></div>
+  <div class="abs center line hl" id="h1"><span></span></div>
+  <div class="abs center line" id="src"><span></span></div>
+  <div id="rule"></div>
+  <div class="abs center line" id="why"><span></span></div>
+  <div class="abs center line" id="ans"><span></span></div>
+</div>
+<script src="data.js?v=1"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script>
+TV2.boot((me, T) => {
+  const $ = s => document.querySelector(s), u = [];
+  u.push(TV2.cue(Motion.mount('#k span', 'pop-in', { text: T.kicker.text, start: T.kicker.at }), 'خبر'));
+  T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, 'rise-in', { text: l, start: T.headline.at + i * .3 }), 'العنوان')));
+  u.push(Motion.mount('#src span', 'rise-in', { text: T.source.text, start: T.source.at }));
+  /* one short line drawn between the news and why it matters */
+  TV2.onTime(t => { const p = Math.max(0, Math.min(1, (t - T.why.at + .4) / .4)); $('#rule').style.transform = `scaleX(${1 - Math.pow(1 - p, 3)})`; });
+  u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك'));
+  u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب'));
+  if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: الخبر ومصدره لازم يكونوا حقيقيين</div>');
+  Motion.drive(u);
+});
+</script></body></html>

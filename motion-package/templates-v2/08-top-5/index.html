@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قالب 8 — توب 5</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
+<style>
+#t{top:780px;font-size:120px}
+.it{position:absolute;inset:0}
+.it .n{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:420px;line-height:1;color:var(--m-accent)}
+.it .w{position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:110px}
+#small{top:180px;font-size:44px;opacity:.55}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
+  <div class="abs center line" id="t"><span></span></div>
+  <div class="abs center line" id="small"><span></span></div>
+</div>
+<script src="data.js?v=1"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../sound-map.js"></script><script src="../runtime.js"></script>
+<script>
+TV2.boot((me, T) => {
+  const $ = s => document.querySelector(s), u = [], N = T.items.length;
+  u.push(TV2.cue(Motion.mount('#t span', 'slam', { text: T.title.text, start: T.title.at }), 'العنوان'));
+  TV2.between('#t', 0, T.title.until);
+  /* the title stays small at the top while the countdown runs */
+  $('#small span').textContent = T.title.text; TV2.between('#small', T.title.until, 99);
+  T.items.forEach((name, i) => {
+    const at = T.start + i * T.each, last = i === N - 1;
+    const it = document.createElement('div'); it.className = 'it'; $('#stage').append(it);
+    const n = document.createElement('div'); n.className = 'n'; it.append(n); const ns = document.createElement('span'); n.append(ns);
+    const w = document.createElement('div'); w.className = 'w'; it.append(w); const ws = document.createElement('span'); w.append(ws);
+    u.push(TV2.cue(Motion.mount(ns, last ? 'slam' : 'pop-in', { text: String(N - i), start: at }), 'رقم ' + (N - i)));
+    u.push(Motion.mount(ws, 'rise-in', { text: name, start: at + .25 }));
+    TV2.between(it, at, last ? 99 : at + T.each);
+  });
+  Motion.drive(u);
+});
+</script></body></html>

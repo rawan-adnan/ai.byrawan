@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>القوالب الستة — باكج الموشن</title>
+<title>القوالب — باكج الموشن</title>
 <link rel="stylesheet" href="../identity/fonts.css">
 <style>
 body{margin:0;background:#f4f1ea;color:#171720;font-family:beiruti,system-ui,sans-serif}
@@ -18,7 +18,7 @@ dl{margin:0;font-size:15px;line-height:1.5}dt{font-weight:700;margin-top:6px}dd{
 a.open{align-self:flex-start;color:#fff;background:#171720;padding:8px 16px;border-radius:12px;text-decoration:none;font-size:16px}
 </style></head><body>
 <header>
-  <h1>القوالب الستة</h1>
+  <h1>القوالب</h1>
   <p>كل قالب هو شكل ريل بيتكرر بالمحتوى، مش ستايل. الستايل (خط وألوان وخلفية) بيتبدّل من مكتبة الهوية جوا أي قالب. كل نسخة هون شغالة من مكتبات الباكج نفسها، والمحتوى كله بملف <code>data.js</code> جنبها.</p>
 </header>
 <main id="list"></main>
@@ -47,7 +47,23 @@ const T = [
   ['06-glass-cards', 'كروت زجاج', 'جديد (بدل القالب الزجاجي)', 1,
    'بوكسين زجاج بس فوق دواير ملونة، والزجاج بيغبّش حدودها فبيبين إنه زجاج. فكرة وحدة بأبسط شكل.',
    'أداة اليوم، نصيحة اليوم، أو أي فكرة وحدة.',
-   'Elements (أيقونة)، Motion (rise-in، pop-in)، Identity، وزجاج بالـCSS']
+   'Elements (أيقونة)، Motion (rise-in، pop-in)، Identity، وزجاج بالـCSS'],
+  ['07-ai-news', 'خبر AI بـ30 ثانية', 'جديد', 1,
+   'خبر الأسبوع بشاشة وحدة: العنوان، مصدره وتاريخه، وجملة عن ليش بيهمك.',
+   'أخبار الذكاء الاصطناعي، بمصدر حقيقي دايمًا.',
+   'Motion (pop-in، rise-in)، Identity'],
+  ['08-top-5', 'توب 5', 'جديد', 1,
+   'الترتيب من 5 لـ1 بيخلي الناس تكفّي لآخر الريل لتعرف مين الأول.',
+   'أفضل أدوات، أكتر أغلاط، أهم ميزات.',
+   'Motion (slam، pop-in، rise-in)، Identity'],
+  ['09-ai-word', 'كلمة AI', 'جديد', 1,
+   'مصطلح واحد بيتشرح بجملة ومثال، لسلسلة «كلمة».',
+   'برومبت، توكن، موديل، أي مصطلح بيسمعه المبتدئ.',
+   'Motion (letters-rise، rise-in، type-in)، Identity'],
+  ['10-outro-card', 'بطاقة الختام', 'جديد', 1,
+   'نفس آخر 3 ثواني بكل ريل بتثبّت اسمك بعقل المتابع.',
+   'ختام أي ريل.',
+   'Motion (outro-lock، rise-in)، Identity']
 ];
 document.getElementById('list').innerHTML = T.map(([dir, name, tag, isNew, why, use, libs], i) => `
   <article class="card"><div class="top">
