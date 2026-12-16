@@ -20,8 +20,23 @@
     if (S.theme) { try { bg = Background.mount(st, S.theme, me.background); } catch (e) { bg = null; } }
     const tx = document.createElement('div'), th = TH.find(t => t.id === S.theme);
     tx.className = 'tx' + (th && th.fam === 'مشاهد' ? ' up' : ''); tx.textContent = text(); st.append(tx);
+    tx.style.color = bg ? readable(bg, me.palette, th && th.fam === 'مشاهد') : '';
     fit(tx, st, me.font);
     save();
+  }
+  /* the theme can be darker or lighter than the palette: pick a palette colour that reads on it */
+  function readable(b, p, up) {
+    b.seek(1);
+    const k = b.canvas, g = k.getContext('2d'), w = k.width, h = k.height, y0 = up ? .18 : .35, y1 = up ? .42 : .65;
+    let r = 0, gg = 0, bb = 0, n = 0;
+    try {
+      const d = g.getImageData(Math.round(w * .15), Math.round(h * y0), Math.max(1, Math.round(w * .7)), Math.max(1, Math.round(h * (y1 - y0)))).data;
+      for (let i = 0; i < d.length; i += 4 * 37) { r += d[i]; gg += d[i + 1]; bb += d[i + 2]; n++; }
+    } catch (e) { return p.ink; }
+    if (!n) return p.ink;
+    const hx = v => Math.round(v / n).toString(16).padStart(2, '0'), avg = '#' + hx(r) + hx(gg) + hx(bb);
+    const ok = [p.ink, p.paper, p.bg, p.on].find(c => Identity.contrast(c, avg) >= 4.5);
+    return ok || (Identity.contrast('#fcfbf8', avg) > Identity.contrast('#171720', avg) ? '#fcfbf8' : '#171720');
   }
   function fit(tx, st, f) {
     const W = st.clientWidth, H = st.clientHeight;
