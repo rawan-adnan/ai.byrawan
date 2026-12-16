@@ -1,0 +1,69 @@
+{
+ "character": "driver",
+ "name_ar": "سوّاقة القهوة",
+ "viewBox": [
+  0,
+  0,
+  600,
+  440
+ ],
+ "bottom": "road",
+ "actions": [
+  {
+   "id": "01-drive",
+   "name_ar": "بتسوق",
+   "duration": 2,
+   "loop": true,
+   "use": "رايحين على شي، أو بداية قصة"
+  },
+  {
+   "id": "02-sip",
+   "name_ar": "بتشرب قهوة",
+   "duration": 3,
+   "loop": true,
+   "use": "استراحة، أو «أول شي القهوة»"
+  },
+  {
+   "id": "03-wave",
+   "name_ar": "بتسلّم",
+   "duration": 1.2,
+   "loop": true,
+   "use": "مرحبا أو باي"
+  },
+  {
+   "id": "04-sleepy",
+   "name_ar": "قبل القهوة",
+   "duration": 3,
+   "loop": true,
+   "use": "الصبح بكير، أو شغل ممل"
+  },
+  {
+   "id": "05-excited",
+   "name_ar": "بعد القهوة",
+   "duration": 1,
+   "loop": true,
+   "use": "طاقة عالية، إطلاق جديد، أو خبر حلو"
+  },
+  {
+   "id": "06-wink",
+   "name_ar": "بتغمز",
+   "duration": 2,
+   "loop": true,
+   "use": "نصيحة صغيرة أو سر"
+  },
+  {
+   "id": "07-love",
+   "name_ar": "مغرومة بالقهوة",
+   "duration": 2,
+   "loop": true,
+   "use": "شي بتحبه كتير"
+  },
+  {
+   "id": "08-sing",
+   "name_ar": "بتغني",
+   "duration": 2,
+   "loop": true,
+   "use": "مزاج حلو، أو موسيقى"
+  }
+ ]
+}
