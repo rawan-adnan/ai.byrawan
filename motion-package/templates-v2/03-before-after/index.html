@@ -3,46 +3,67 @@
 <title>قالب 3 — قبل وبعد</title>
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
-/* one calm ground for both sides; «قبل» is grey, «بعد» takes the identity colour */
-.scene{background:var(--m-bg)}
-#s0{--m-accent:#8b8a94;--m-soft:#dcdbe0}
-.lbl{top:230px;font-size:46px;font-weight:600;color:var(--m-accent)}
-.ttl{top:300px}
-.chat{left:110px;top:520px;width:860px}
-.mark{left:460px;top:1210px;width:160px}
-.vd{top:1410px;font-size:64px;font-weight:700}
-.outro{top:1620px;font-size:80px;font-weight:800;color:var(--m-accent)}
-.cmp{left:190px;top:1200px;width:700px}
+#frame{position:absolute;left:90px;right:90px;top:300px;height:1200px;border-radius:48px;overflow:hidden;box-shadow:0 24px 60px rgba(30,20,60,.18)}
+.side{position:absolute;inset:0}
+.side img.m,.side video.m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* the example posters: «قبل» plain and grey, «بعد» in the identity colours with a character */
+#before .poster{position:absolute;inset:0;background:#e9e8e6;display:grid;place-items:center;font:400 64px/1.2 Tahoma,Arial,sans-serif;color:#77767c}
+#after .poster{position:absolute;inset:0;background:var(--m-accent);color:var(--m-on,#fff)}
+#after .poster .w{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:190px;line-height:1.05}
+#after .poster img{position:absolute;left:50%;bottom:40px;width:640px;transform:translateX(-50%)}
+#after{clip-path:inset(0 0 0 100%)}
+#bar{position:absolute;top:0;bottom:0;width:8px;margin-left:-4px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.25)}
+#bar i{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tag{position:absolute;top:150px;font:700 52px/1 var(--m-caption-font,'tajawal'),sans-serif}
+#tb{right:120px;color:#8b8a94}#ta{left:120px;color:var(--m-accent)}
+#line{top:1600px;font-size:96px;color:var(--m-ink)}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
-  <div class="scene" id="s0"></div>
-  <div class="scene" id="s1"></div>
+  <div class="tag" id="tb"></div><div class="tag" id="ta"></div>
+  <div id="frame"><div class="side" id="before"></div><div class="side" id="after"></div><div id="bar"><i></i></div></div>
+  <div class="abs center line" id="line"><span></span></div>
 </div>
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../../transitions/transitions.js"></script><script src="../../elements/elements.js"></script>
 <script src="../sound-map.js"></script><script src="../runtime.js"></script>
 <script>
 TV2.boot((me, T) => {
-  const $ = s => document.querySelector(s), units = [];
-  document.getElementById('stage').style.setProperty('--m-bg', me.palette.bg);
-  const add = (sc, cls) => { const d = document.createElement('div'); d.className = 'abs ' + cls; sc.append(d); return d; };
-  const line = (sc, cls) => { const d = add(sc, 'center line ' + cls), s = document.createElement('span'); d.append(s); return s; };
-  /* each side: its label, its title, the question and answer, then one mark and a two-word verdict */
-  const side = (sc, d, t0, icon) => {
-    line(sc, 'lbl').textContent = d.label;
-    units.push(TV2.cue(Motion.mount(line(sc, 'title ttl'), 'rise-in', { text: d.title, start: t0 + .1 }), d.label));
-    TV2.cue(Elements.mount(add(sc, 'chat'), 'ui-chat', { start: t0 + .5, text: d.prompt, text2: d.answer }), 'السؤال والجواب');
-    if (d.compare) TV2.cue(Elements.mount(add(sc, 'cmp'), 'chart-compare', { start: t0 + 2.8, items: d.compare.items, values: d.compare.values, unit: d.compare.unit }), 'الرقمين');
-    else {
-      TV2.cue(Elements.mount(add(sc, 'mark'), icon, { start: t0 + 2.6 }), 'الحكم');
-      units.push(Motion.mount(line(sc, 'vd'), 'rise-in', { text: d.verdict, start: t0 + 2.9 }));
+  const $ = s => document.querySelector(s);
+  const clamp = x => Math.max(0, Math.min(1, x)), io = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  /* each side: the real picture or video, or the example poster */
+  const side = (el, d, wow) => {
+    if (d.media) {
+      const m = document.createElement(/\.(mp4|webm|mov)$/i.test(d.media) ? 'video' : 'img'); m.className = 'm'; m.src = d.media;
+      if (m.tagName === 'VIDEO') { m.muted = true; m.playsInline = true; TV2.onTime(t => { if (Math.abs(m.currentTime - t) > .12) m.currentTime = t; }); }
+      el.append(m); return;
     }
+    const p = document.createElement('div'); p.className = 'poster'; el.append(p);
+    if (!wow) { p.textContent = d.poster; return; }
+    const w = document.createElement('div'); w.className = 'w'; w.textContent = d.poster; p.append(w);
+    if (d.character) { const im = new Image(); im.src = '../../' + d.character; im.alt = ''; p.append(im); }
   };
-  side($('#s0'), T.before, 0, 'icon-cross');
-  side($('#s1'), { ...T.after, compare: T.compare }, T.cut + .3, 'icon-check');
-  units.push(TV2.cue(Motion.mount(line($('#s1'), 'outro'), 'rise-in', { text: T.outro.text, start: T.outro.at }), 'الخلاصة'));
-  Transition.drive([TV2.cue(Transition.mount('#stage', 'blur-melt', { from: '#s0', to: '#s1', start: T.cut, ...me.transition }), 'قبل ← بعد')]);
-  Motion.drive(units);
+  side($('#before'), T.before, false); side($('#after'), T.after, true);
+  $('#tb').textContent = T.before.label; $('#ta').textContent = T.after.label;
+
+  /* where the dividing line stands, from 0 (all «قبل») to 1 (all «بعد»):
+     a full wipe, a pause on «بعد», back to the middle to compare, then «بعد» again */
+  const at = t => {
+    const a = T.wipe, s = T.split;
+    if (t < a) return 0;
+    if (t < a + 1.2) return io(clamp((t - a) / 1.2));
+    if (t < s) return 1;
+    if (t < s + .8) return 1 - .5 * io(clamp((t - s) / .8));
+    if (t < s + 1.6) return .5;
+    return .5 + .5 * io(clamp((t - s - 1.6) / .7));
+  };
+  TV2.onTime(t => {
+    const u = at(t), x = (1 - u) * 100; /* «بعد» comes in from the right, as Arabic reads */
+    $('#after').style.clipPath = `inset(0 0 0 ${x}%)`;
+    $('#bar').style.left = x + '%'; $('#bar').style.visibility = u > 0 && u < 1 ? '' : 'hidden';
+    $('#tb').style.opacity = 1 - clamp((u - .5) * 4); $('#ta').style.opacity = clamp((u - .3) * 4);
+  });
+  TV2.cues.push({ motion: 'swipe-premium', start: T.wipe, impact: T.wipe + .6, end: T.wipe + 1.2, label: 'المسحة لـ«بعد»' });
+  Motion.drive([TV2.cue(Motion.mount('#line span', 'rise-in', { text: T.line.text, start: T.line.at }), 'الجملة')]);
+  if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: حط صورتين حقيقيين بـmedia</div>');
 });
 </script></body></html>

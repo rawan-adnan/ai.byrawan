@@ -8,7 +8,7 @@
 window.DASH_TEMPLATES = [
   { n: 1, name: 'هوك الكلمة الضخمة', page: 'templates-v2/01-hook-type/index.html', still: 1.6, video: 'templates/02-kinetic-typography.mp4', use: 'أول 3 ثواني من أي ريل: كلمات ضخمة بضربات ملونة' },
   { n: 2, name: 'تجربة أداة', page: 'templates-v2/02-tool-demo/index.html', still: 10.8, video: 'templates/03-ui-widget-motion.mp4', use: 'جرّبتلك: البرومبت، الانتظار، النتيجة، وتقييمك' },
-  { n: 3, name: 'قبل وبعد', page: 'templates-v2/03-before-after/index.html', still: 10, use: 'نفس الطلب بطريقتين، وحكم بكلمتين على كل وحدة' },
+  { n: 3, name: 'قبل وبعد', page: 'templates-v2/03-before-after/index.html', still: 5.6, use: 'نفس الشي مرتين: قبل عادي، وبعد واو، بخط بيمسح بيناتهن' },
   { n: 4, name: 'خطوات عالدفتر', page: 'templates-v2/04-steps-notebook/index.html', still: 11.5, use: 'خطوات مرقمة بخط قلم على ورق دفتر' },
   { n: 5, name: 'مشهد بشخصية', page: 'templates-v2/05-character-skit/index.html', still: 7.3, use: 'موقف بيصير مع الكل، وشخصية بترد عليه، وبالآخر الحل' },
   { n: 6, name: 'كروت زجاج', page: 'templates-v2/06-glass-cards/index.html', still: 5, use: 'بوكسين زجاج: عنوان وفكرة وحدة' }
