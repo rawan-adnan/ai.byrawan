@@ -20,7 +20,7 @@ window.TEMPLATE = {
       lines: [{ text: 'وبيرجعلك جواب', motion: 'drop-in', at: 2.5, size: 120 },
               { text: 'مفيد', text2: 'عادي', motion: 'morph-word', at: 3.3, size: 260, key: true }] },
     { from: 4.5, tone: 'soft',
-      lines: [{ text: 'المشكلة', motion: 'stamp-in', at: 4.7, size: 150 },
+      lines: [{ text: 'المشكلة', motion: 'stamp-in', at: 4.7, size: 150, key: true },
               { text: 'بالأداة؟', motion: 'drop-in', at: 5.05, size: 190, strike: 5.7 }] },
     { from: 6.3, tone: 'accent', effect: { id: 'zoom-punch', at: 6.9 },
       lines: [{ text: 'المشكلة', motion: 'rise-in', at: 6.4, size: 120 },
