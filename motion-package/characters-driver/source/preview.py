@@ -10,5 +10,5 @@ for i in range(n):
         t=(T/dur)%1
         x,y=(k%4)*600,(k//4)*440
         cells.append(f'<g transform="translate({x} {y})">'+''.join(fn(t))+'</g>')
-    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 880" width="1200" height="440"><rect width="2400" height="880" fill="{bg}"/>'+''.join(cells)+'</svg>'
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1320" width="1200" height="660"><rect width="2400" height="1320" fill="{bg}"/>'+''.join(cells)+'</svg>'
     cairosvg.svg2png(bytestring=svg.encode(),write_to=f'{out}/{i:04d}.png')

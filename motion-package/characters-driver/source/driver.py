@@ -139,7 +139,9 @@ def car_body(tf):
             P(path([('M', (536, 334)), ('L', (556, 334))], tf), stroke=INK, w=5),
             P(path([('M', (78, 342)), ('L', (58, 342))], tf), stroke=INK, w=6)]
 def seat(tf):
-    return [P(path([('M', (262, 262)), ('L', (262, 214)), ('C', (262, 200), (286, 200), (286, 214)), ('L', (288, 262)), ('Z',)], tf),
+    return [P(path([('M', (150, 262)), ('L', (150, 222)), ('C', (150, 208), (216, 208), (216, 222)), ('L', (218, 262)), ('Z',)], tf),
+              fill=SEAT, stroke=INK),
+            P(path([('M', (262, 262)), ('L', (262, 214)), ('C', (262, 200), (286, 200), (286, 214)), ('L', (288, 262)), ('Z',)], tf),
               fill=SEAT, stroke=INK)]
 def windshield(tf):
     return [P(path(poly([(394, 252), (372, 196), (382, 194), (406, 254)], True), tf), fill=GLASS, o=.55),
@@ -171,20 +173,21 @@ def arm(sh, hand, sign, tf, o=1):
     return [P(d, stroke=INK, w=18, o=o), P(d, stroke=TOP, w=12, o=o)]
 def hand(p, tf, o=1):
     return [E(tf(p), 7.5, SKIN, o, INK, 2.8)]
-def torso(tf):
+def torso(tf, long=False):
+    b = 302 if long else 266
     return [P(path([('M', (322, 196)), ('L', (322, 216))], tf), stroke=INK, w=19), P(path([('M', (322, 196)), ('L', (322, 216))], tf), stroke=SKIN, w=13),
-            P(path([('M', (290, 266)), ('C', (288, 240), (292, 222), (306, 214)), ('L', (338, 214)), ('C', (352, 222), (356, 240), (354, 266)), ('Z',)], tf), fill=TOP, stroke=INK),
+            P(path([('M', (290, b)), ('C', (288, 240), (292, 222), (306, 214)), ('L', (338, 214)), ('C', (352, 222), (356, 240), (354, b)), ('Z',)], tf), fill=TOP, stroke=INK),
             P(path([('M', (308, 214)), ('C', (306, 226), (318, 228), (322, 218)), ('C', (326, 228), (338, 226), (336, 214)), ('Z',)], tf), fill=CUP, stroke=INK, w=2.6)]
 
 EYES = [(307, 172), (337, 172)]
-def scarf_tails(tf, t, amp=1, fast=1):
+def scarf_tails(tf, t, amp=1, fast=1, droop=0):
     out = []
     for k, (L, dr, ph) in enumerate(((58, -6, 0), (46, 10, .35))):
         top, bot = [], []
         for j in range(9):
             s = j / 8
-            x = 288 - L * s
-            y = 140 + dr * s + amp * 7 * s * math.sin(TAU * (fast * t - s * .9 + ph))
+            x = 288 - L * s * (1 - .5 * droop)
+            y = 140 + dr * s * (1 - droop) + droop * 44 * s ** 1.2 + amp * 7 * s * math.sin(TAU * (fast * t - s * .9 + ph))
             w = 4.5 - 1.8 * s
             top.append((x, y - w)); bot.append((x, y + w))
         out.append(P(path(poly(top + bot[::-1], True), tf), fill=BAND, stroke=INK, w=2.6))
@@ -243,7 +246,7 @@ def scene(t, bob=0, tilt=0, spin=None, sway=0, hd=(0, 0, 0), face=None, near=Non
     out = road(t)
     out.append(E((306, GROUND + 3), 236 - bob * 2, '#3b2a20', .14, ry=8))
     out += list(back_fx)
-    out += back_cups(car, sway) + seat(car)
+    out += seat(car)
     out += arm(SH_F, far, 1, car)
     out += torso(car)
     out += car_body(car) + wheels(car, spin)
@@ -359,6 +362,88 @@ def p08_sing(t):  # بتغني عالطريق
     return scene(t, bob=1.5 * sn(4 * t), sway=1.5 * sn(4 * t), hd=(2 * sn(2 * t), -2 * beat, 7 * sn(2 * t)),
                  face=dict(eyes={'happy': 1}, mouth={'open': 1}, mo=.25 + .45 * abs(math.sin(TAU * 4 * t)), blush=.5), front_fx=notes)
 
+# ---------- البنت واقفة لحالها (جسم كامل) ----------
+PANTS, SHOE = '#e8d3ae', '#fffaf1'
+HIP_L, HIP_R = (311, 310), (333, 310)
+def sc(k, o):
+    return lambda p: (o[0] + (p[0] - o[0]) * k, o[1] + (p[1] - o[1]) * k)
+def legs(tf, feet):
+    out = [P(path([('M', (297, 290)), ('L', (347, 290)), ('L', (350, 318)), ('L', (294, 318)), ('Z',)], tf), fill=PANTS, stroke=INK)]
+    for hip, (ft, lift) in zip((HIP_L, HIP_R), feet):
+        knee = ik(hip, ft, 31.6, 31.6, 1 if hip[0] < 322 else -1)
+        d = path([('M', hip), ('L', knee), ('L', ft)], tf)
+        out += [P(d, stroke=INK, w=30), P(d, stroke=PANTS, w=24)]
+        out.append(P(path(oval(ft[0] + 4, ft[1] + 5, 14, 7), tf), fill=SHOE, stroke=INK, w=3))
+    return out
+def standing(t, tf, feet=None, near=(292, 296), far=(352, 296), near_sign=1, far_sign=-1, held=None, hd=(0, 0, 0), face=None):
+    """near: الإيد على يسار الشاشة، far: على اليمين. held: (زاوية، حجم) للكاسة بالإيد اليمين"""
+    feet = feet or [((306, 372), 0), ((338, 372), 0)]
+    htf = chain(tf, rot(NECK, hd[2]), mv(hd[0], hd[1]))
+    out = legs(tf, feet) + torso(tf, long=True)
+    f = dict(scarf=(.25, 1, .75)); f.update(face or {})
+    out += head(htf, t, **f)
+    out += arm(SH_N, near, near_sign, tf) + hand(near, tf)
+    out += arm(SH_F, far, far_sign, tf)
+    if held:
+        deg, k = held
+        out += cup((far[0] - 2, far[1] + 16 * k), deg, k, tf)
+    out += hand(far, tf)
+    return out
+def ground(t, n=6, L=240, o=1):
+    out = [P(path([('M', (0, GROUND)), ('L', (W, GROUND))]), stroke=INK, w=4)]
+    for i in range(n):
+        q = (t + i / n) % 1
+        x = 120 + i * 70 - L * q
+        out.append(P(path([('M', (x, 404 + 6 * (i % 2))), ('L', (x + 14, 404 + 6 * (i % 2)))]), stroke=INK, w=4, o=.5 * o * math.sin(math.pi * q)))
+    return out
+def parked_car():
+    k = .8
+    g = chain(mv(80, 0), sc(k, (305, 385)))
+    out = [E((80 + 305, GROUND + 3), 200, '#3b2a20', .14, ry=7)]
+    out += seat(g) + car_body(g) + wheels(g, 20) + wheel_ring(g) + windshield(g)
+    return out
+GIRL_ON_GROUND = mv(0, 20)
+
+def p09_stand_car(t):  # واقفة حد السيارة، والسيارة وراها
+    tf = chain(mv(-60, 0), GIRL_ON_GROUND)
+    far = (360, 276 + 1.5 * sn(t))
+    top = cup_top((far[0] - 2, far[1] + 16 * .62), 0, .62, tf)
+    out = [P(path([('M', (0, GROUND)), ('L', (W, GROUND))]), stroke=INK, w=4)] + parked_car()
+    out += standing(t, tf, near=(290, 300), far=far, held=(0, .62), hd=(0, 0, 3 * sn(t)),
+                    face=dict(blink=blinker(t, [.6]), mouth={'smile': 1}, look=(-2, 0)))
+    return out + steam(top, (2 * t) % 1, .9)
+
+def p10_walk(t):  # عم تتمشى لحالها
+    p = 2 * t
+    tf = chain(mv(-20, -3 * abs(math.sin(TAU * p))), GIRL_ON_GROUND)
+    feet = []
+    for ph, hx in ((0, 306), (.5, 338)):
+        sw = math.sin(TAU * (p + ph))
+        lift = max(0, math.cos(TAU * (p + ph))) * 14
+        feet.append(((hx + 9 * sw, 372 - lift), 0))
+    near = (294 - 10 * math.sin(TAU * p), 292 - 3 * abs(math.sin(TAU * p)))
+    far = (360, 276)
+    top = cup_top((far[0] - 2, far[1] + 16 * .62), 0, .62, tf)
+    out = ground(t)
+    out += standing(t, tf, feet=feet, near=near, far=far, held=(0, .62), hd=(0, 0, 2.5 * math.sin(TAU * p)),
+                    face=dict(blink=blinker(t, [.35]), mouth={'smile': 1}, look=(4, 0), blush=.45))
+    return out + steam(top, (2 * t) % 1, .8)
+
+def p11_coffee(t):  # عم تشرب قهوة لحالها
+    tf = chain(mv(-20, 0), GIRL_ON_GROUND)
+    rest, mouthp = (360, 276), (340, 214)
+    up = hold(t, .16, .34, .74, .9)
+    sip = hold(t, .32, .4, .66, .74)
+    happy = hold(t, .78, .84, .95, .99)
+    far = lerp(rest, mouthp, up)
+    deg = -(4 + 56 * sip)
+    face = dict(eyes={'open': 1 - sip - happy, 'closed': sip, 'happy': happy}, blink=blinker(t, [.08]),
+                mouth={'smile': 1 - sip, 'o': sip}, blush=.35 + .45 * happy, look=(2 * up, -1))
+    top = cup_top((far[0] - 2, far[1] + 16 * .62), deg, .62, tf)
+    out = [P(path([('M', (0, GROUND)), ('L', (W, GROUND))]), stroke=INK, w=4)]
+    out += standing(t, tf, near=(298, 270), near_sign=1, far=far, held=(deg, .62), hd=(0, -1 * sip, 4 * sip), face=face)
+    return out + steam(top, (2 * t) % 1, 1 - up)
+
 POSES = [  # id، الاسم، المدة، لحظة الصورة الثابتة، الدالة، بينفع لـ
     ('01-drive', 'بتسوق', 2, .2, p01_drive, 'رايحين على شي، أو بداية قصة'),
     ('02-sip', 'بتشرب قهوة', 3, .5, p02_sip, 'استراحة، أو «أول شي القهوة»'),
@@ -368,6 +453,9 @@ POSES = [  # id، الاسم، المدة، لحظة الصورة الثابتة
     ('06-wink', 'بتغمز', 2, .45, p06_wink, 'نصيحة صغيرة أو سر'),
     ('07-love', 'مغرومة بالقهوة', 2, .4, p07_love, 'شي بتحبه كتير'),
     ('08-sing', 'بتغني', 2, .3, p08_sing, 'مزاج حلو، أو موسيقى'),
+    ('09-stand-car', 'واقفة حد السيارة', 3, .3, p09_stand_car, 'وصلت، أو بداية قصة على مهل'),
+    ('10-walk', 'عم تتمشى', 2, .1, p10_walk, 'رايحة لشي، مشوار، أو انتقال'),
+    ('11-coffee', 'عم تشرب قهوة لحالها', 3, .5, p11_coffee, 'استراحة، لحظة هدوء، أو «أول شي القهوة»'),
 ]
 
 def svg(title, body, uid):
