@@ -18,12 +18,16 @@
 </div>
 <script src="data.js?v=11"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=9"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s), u = [];
   $('#lb span').textContent = T.label;
-  u.push(TV2.cue(Motion.mount('#w span', 'letters-rise', { text: T.word.text, start: T.word.at }), 'الكلمة', { weight: 'big', sound: 25, why: 'الكلمة الكبيرة: أحرف طالعة، قوي' }));
+  u.push(TV2.cue(Motion.mount('#w span', 'letters-rise', { text: T.word.text, start: T.word.at }), 'الكلمة', (() => {
+    /* each letter comes up on its own (letters-rise: one every gap seconds), so each letter gets its own soft pop, a little higher each time */
+    const n = Array.from(T.word.text.replace(/\s/g, '')).length, gap = n > 1 ? Math.min(.09, (1 - .42 - .2) / (n - 1)) : 0;
+    return { sounds: Array.from({ length: n }, (_, i) => ({ t: i * gap + .04, sound: 89, strength: 'mid', rate: 1 + i * .04, why: 'حرف بيطلع لحاله: بوب لكل حرف' })) };
+  })()));
   if (T.word.en) u.push(TV2.cue(Motion.mount('#en span', 'rise-in', { text: T.word.en, start: T.word.at + .8 }), 'بالإنجليزي', { weight: 'small' }));
   u.push(TV2.cue(Motion.mount('#m span', 'rise-in', { text: T.meaning.text, start: T.meaning.at }), 'المعنى', { weight: 'mid' }));
   /* the example sits in one soft card, which comes up with it */

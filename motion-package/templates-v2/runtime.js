@@ -133,7 +133,7 @@
     cues.forEach(c => eventsOf(c).forEach(e => {
       const s = R().lib[e.sound]; if (!s) return;
       const st = e.strength || 'mid', hit = c.start + e.t;
-      let at, len, off = s.onset, rate = 1, loop = false;
+      let at, len, off = s.onset, rate = e.rate || 1, loop = false;
       if (e.len) {
         /* it lasts as long as the motion: stretched a little to fit, or its active part repeats */
         const act = Math.max(.05, s.end - s.onset);

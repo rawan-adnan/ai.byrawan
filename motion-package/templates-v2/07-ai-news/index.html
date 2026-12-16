@@ -3,61 +3,60 @@
 <title>قالب 7 — خبر AI بـ30 ثانية</title>
 <link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css">
 <style>
-/* a front page: masthead between double rules, a red «new» strip, the headline, its source, why it matters */
-.rule{position:absolute;left:80px;right:80px;height:0;border-top:4px solid var(--m-ink)}
-.rule.d{border-top:10px double var(--m-ink);height:0}
-#r1{top:170px}#r2{top:420px}
-#paper{top:200px;font-size:150px;font-weight:700}
-#date{top:370px;font-size:34px;opacity:.7}
-#flash{position:absolute;left:0;right:0;top:490px;height:170px;background:var(--m-accent);transform-origin:100% 50%}
-#flash .t{--m-accent:#fff;--m-ink:#fff}
-#flash .t{position:absolute;left:0;right:0;top:26px;text-align:center;font-size:84px;font-weight:700;color:#fff}
-.hl{font-size:132px;font-weight:700}
-#h0{top:700px}#h1{top:860px}
-#src{top:1060px;font-size:40px;opacity:.65}
-#r3{top:1150px;left:300px;right:300px}
-#why{top:1210px;font-size:60px;font-weight:700;color:var(--m-accent)}
-#ans{top:1300px;font-size:64px}
+/* a breaking-news card: a red «new» label with a live dot, the headline big, its source, then one white card: why it matters */
+#stage{--red:#e5262f}
+#bg{background:radial-gradient(120% 60% at 50% 100%, #2a0d10 0%, #0d0e11 60%)}
+#tag{position:absolute;right:90px;top:230px;display:flex;align-items:center;gap:22px;padding:18px 38px 22px 34px;border-radius:999px;background:var(--red);color:#fff;font-size:58px;font-weight:700;transform-origin:100% 50%}
+#tag .dot{width:22px;height:22px;border-radius:50%;background:#fff;flex:none}
+#meta{position:absolute;right:96px;top:365px;font-size:36px;color:#ffffffa6;text-align:right}
+.hl{position:absolute;right:90px;left:90px;text-align:right;line-height:1.12;font-size:124px;font-weight:700;color:#fff}
+#h0{top:520px}#h1{top:672px}
+#bar{position:absolute;right:92px;top:860px;width:220px;height:12px;border-radius:6px;background:var(--red);transform-origin:100% 50%}
+#src{position:absolute;right:96px;left:96px;top:905px;text-align:right;font-size:38px;color:#ffffffa6}
+#card{position:absolute;left:70px;right:70px;top:1190px;padding:54px 60px 64px;border-radius:44px;background:#fff;color:#111}
+#why{font-size:46px;font-weight:700;color:var(--red);text-align:right}
+#ans{margin-top:22px;font-size:66px;font-weight:700;line-height:1.25;text-align:right}
+#hand{position:absolute;right:96px;bottom:150px;font-size:34px;color:#ffffff73}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920">
   <div class="layer" id="bg"></div>
-  <div class="rule d" id="r1"></div>
-  <div class="abs center line" id="paper"><span></span></div>
-  <div class="abs center line" id="date"><span></span></div>
-  <div class="rule d" id="r2"></div>
-  <div id="flash"><div class="t"><span></span></div></div>
-  <div class="abs center line hl" id="h0"><span></span></div>
-  <div class="abs center line hl" id="h1"><span></span></div>
-  <div class="abs center line" id="src"><span></span></div>
-  <div class="rule" id="r3"></div>
-  <div class="abs center line" id="why"><span></span></div>
-  <div class="abs center line" id="ans"><span></span></div>
+  <div id="tag"><span class="dot"></span><span class="t"></span></div>
+  <div id="meta"><span></span></div>
+  <div class="hl" id="h0"><span></span></div>
+  <div class="hl" id="h1"><span></span></div>
+  <div id="bar"></div>
+  <div id="src"><span></span></div>
+  <div id="card"><div id="why"><span></span></div><div id="ans"><span></span></div></div>
+  <div id="hand"></div>
 </div>
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../../backgrounds/backgrounds.js"></script>
-<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=8"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=9"></script>
 <script>
 TV2.boot((me, T) => {
-  const $ = s => document.querySelector(s), u = [], clamp = x => Math.max(0, Math.min(1, x)), out3 = x => 1 - Math.pow(1 - x, 3);
-  Background.drive([Background.mount('#bg', 'paper-soft', me.background)]);
-  /* the page turns in: masthead and rules first */
-  TV2.cues.push({ motion: 'page-turn', start: 0, impact: .05, end: .9, label: 'الجريدة', role: 'key', sound: 52, strength: 'mid', why: 'صفحة جريدة بتنقلب' });
-  const grow = (el, at) => TV2.onTime(t => { el.style.transform = `scaleX(${out3(clamp((t - at) / .5))})`; });
-  ['#r1', '#r2'].forEach((r, i) => grow($(r), .05 + i * .1));
-  TV2.cues.push({ motion: 'rules', start: .05, impact: .1, end: .65, label: 'خطوط الجريدة بتنرسم', sound: 67, strength: 'soft', why: 'خط بينرسم: قلم' });
-  u.push(TV2.cue(Motion.mount('#paper span', 'rise-in', { text: T.paper, start: .15 }), 'اسم الجريدة', { weight: 'mid', sound: 72, why: 'اسم الجريدة: ورقة بتنزلق' }));
-  u.push(TV2.cue(Motion.mount('#date span', 'rise-in', { text: T.date, start: .4 }), 'التاريخ', { weight: 'small' }));
-  /* the red strip slides in from the right, then «نزل جديد» is stamped on it */
-  TV2.onTime(t => { $('#flash').style.transform = `scaleX(${out3(clamp((t - T.flash.at) / .35))})`; });
-  TV2.cues.push({ motion: 'swipe-premium', start: T.flash.at, impact: T.flash.at + .1, end: T.flash.at + .35, label: 'الشريط', role: 'key', sound: 65, strength: 'soft', why: 'شريط أحمر بينفرد: شريط لاصق' });
-  u.push(TV2.cue(Motion.mount('#flash .t span', 'stamp-in', { text: T.flash.text, start: T.flash.at + .3 }), 'نزل جديد', { weight: 'box', why: 'ختم «نزل جديد» بمربع: أعلى شي' }));
-  T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, 'rise-in', { text: l, start: T.headline.at + i * .3 }), 'العنوان', i ? { weight: 'mid' } : { weight: 'big', why: 'عنوان الخبر الكبير: نزول تقيل' })));
+  const $ = s => document.querySelector(s), u = [], clamp = x => Math.max(0, Math.min(1, x));
+  const out3 = x => 1 - Math.pow(1 - x, 3), back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  $('#stage').style.setProperty('--m-accent', '#e5262f');
+  /* the red label pops in, its dot blinks like a live broadcast */
+  $('#tag .t').textContent = T.flash.text;
+  TV2.onTime(t => {
+    const p = clamp((t - T.flash.at) / .45);
+    $('#tag').style.transform = `scale(${t < T.flash.at ? 0 : back(p)})`;
+    $('#tag .dot').style.opacity = t < T.flash.at + .45 ? 1 : (Math.floor((t - T.flash.at) * 2) % 2 ? .25 : 1);
+  });
+  TV2.cues.push({ motion: 'tag', start: T.flash.at, impact: T.flash.at + .18, end: T.flash.at + .45, label: T.flash.text, sound: 90, weight: 'box', why: 'شارة «نزل جديد» بتطلع فجأة: أعلى صوت' });
+  u.push(TV2.cue(Motion.mount('#meta span', 'rise-in', { text: T.paper + ' · ' + T.date, start: T.flash.at + .5 }), 'التاريخ', { weight: 'small' }));
+  /* the headline: two big lines, the first one lands hard */
+  T.headline.lines.forEach((l, i) => u.push(TV2.cue(Motion.mount(`#h${i} span`, i ? 'rise-in' : 'slam', { text: l, start: T.headline.at + i * .45 }), 'العنوان', i ? { weight: 'mid' } : { weight: 'big', why: 'عنوان الخبر: خبطة تقيلة' })));
+  TV2.onTime(t => { $('#bar').style.transform = `scaleX(${out3(clamp((t - T.source.at + .25) / .4))})`; });
+  TV2.cues.push({ motion: 'bar', start: T.source.at - .25, impact: T.source.at - .2, end: T.source.at + .15, label: 'خط أحمر بينرسم', sound: 67, strength: 'soft', why: 'خط قصير بينرسم: قلم' });
   u.push(TV2.cue(Motion.mount('#src span', 'rise-in', { text: T.source.text, start: T.source.at }), 'المصدر', { weight: 'small' }));
-  grow($('#r3'), T.why.at - .3);
-  TV2.cues.push({ motion: 'rule', start: T.why.at - .3, impact: T.why.at - .25, end: T.why.at + .2, label: 'خط فاصل', sound: 67, strength: 'soft', why: 'خط بينرسم: قلم' });
-  u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك', { weight: 'mid' }));
-  u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب', { weight: 'mid', sound: 84, why: 'الجواب: ورقة بتنزلق' }));
+  /* one white card: why it matters */
+  TV2.onTime(t => { const p = clamp((t - T.why.at + .35) / .55); $('#card').style.opacity = out3(p); $('#card').style.transform = `translateY(${(1 - back(p)) * 120}px)`; });
+  TV2.cues.push({ motion: 'card', start: T.why.at - .35, impact: T.why.at - .15, end: T.why.at + .2, label: 'الكرت الأبيض', sound: 72, strength: 'mid', why: 'كرت ورق بيطلع من تحت' });
+  u.push(TV2.cue(Motion.mount('#why span', 'rise-in', { text: T.why.text, start: T.why.at }), 'ليش بيهمك', { weight: 'small' }));
+  u.push(TV2.cue(Motion.mount('#ans span', 'rise-in', { text: T.answer.text, start: T.answer.at }), 'الجواب', { weight: 'mid' }));
+  $('#hand').textContent = T.handle || 'ai.byrawan';
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: الخبر ومصدره لازم يكونوا حقيقيين</div>');
   Motion.drive(u);
 });
