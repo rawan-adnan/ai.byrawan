@@ -24,30 +24,30 @@ a.open{align-self:flex-start;color:#fff;background:#171720;padding:8px 16px;bord
 <main id="list"></main>
 <script>
 const T = [
-  ['01-face-captions', 'وجه + كابشن حركي', 'معتمد (Kinetic Captions)', 0,
-   'قالب السلاسل الأساسي: وجهك تحت بإطار الهوية، الفكرة فوقك بحركة، والكابشن كلمة كلمة من كلامك.',
-   'أي ريل بتحكي فيه وانت قدام الكاميرا: شرح مصطلح، رأي، نصيحة.',
-   'Motion (word-by-word، keyword-grow، conclusion-press)، Elements (أيقونات وui-prompt)، Background (dot-wave)، Transition (blur-melt)، Identity'],
-  ['02-hook-type', 'هوك الكلمة الضخمة', 'معتمد (Kinetic Typography)', 0,
+  ['01-hook-type', 'هوك الكلمة الضخمة', 'معتمد (Kinetic Typography)', 0,
    'أول تلات ثواني هنن يلي بيوقفوا التمرير، والكلمة الضخمة بتشد أكتر من أي صورة.',
    'افتتاحية أي ريل، أو ريل قصير كله جملة وحدة بتضرب.',
    'Motion (slam، morph-word، stamp-in، strike)، Transition (whip-pass، flash-cut، zoom-through، shake-hit)، Elements (arrow-down)، Identity بخطوط جريئة'],
-  ['03-tool-demo', 'تجربة أداة', 'معتمد (UI/Widget Motion)', 0,
+  ['02-tool-demo', 'تجربة أداة', 'معتمد (UI/Widget Motion)', 0,
    'أكتر محتوى بينحفظ بحساب AI هو «جرّبتلك»، وهاد القالب بيوري التجربة نفسها مش بس بيحكي عنها.',
    'تجربة أداة جديدة: البرومبت، الانتظار، النتيجة، وتقييمك الحقيقي.',
    'Elements (ui-phone، ui-prompt، ui-progress، ui-card، touch-tap، ui-rating)، Motion، Background (glass-panels)، Identity'],
-  ['04-before-after', 'قبل وبعد', 'جديد', 1,
+  ['03-before-after', 'قبل وبعد', 'جديد', 1,
    'المقارنة بتعلّم بثانية شو بتاخد صفحة شرح، وبتخلي الفرق ينشاف بالعين.',
    'برومبت عادي ضد برومبت واضح، أداتين ضد بعض، شغل يدوي ضد AI.',
    'Elements (ui-chat، chart-compare، icon-check وicon-cross)، Transition (neon-wipe، shake-hit)، Motion (stamp-in، conclusion-press)، Background'],
-  ['05-steps-notebook', 'خطوات عالدفتر', 'جديد (من فكرة الدفتر بالكتالوج)', 1,
+  ['04-steps-notebook', 'خطوات عالدفتر', 'جديد (من فكرة الدفتر بالكتالوج)', 1,
    'محتوى الخطوات هو أكتر شي بينحفظ، وشكل الدفتر بيعطيه إحساس «ملاحظات المهندسة» الخاص فيكي.',
    '٣ خطوات لـ…، طريقة استعمال، checklist.',
    'Background (notebook-lines)، Elements (mark-steps، icon-save)، Motion (type-in، underline، marker)، Characters (الشخص المرسوم)، Identity بخط قلم وورقة'],
-  ['06-character-skit', 'مشهد بشخصية', 'جديد', 1,
+  ['05-character-skit', 'مشهد بشخصية', 'جديد', 1,
    'الموقف المضحك يلي الكل عاشه بينبعت للأصحاب، والشخصيات يلي عملناها بتصير وجه ثابت للحساب.',
    'ميم تعليمي: «لما تسأل الـAI وبيرد…»، وبالآخر الحل.',
-   'مكتبات الشخصيات (القطة، البنّوتة، البلوبة، بنت الكعكة، سوّاقة القهوة)، Elements (ui-chat)، Motion (slam، drop-in)، Transition (shake-hit)، Background']
+   'مكتبات الشخصيات (القطة، البنّوتة، البلوبة، بنت الكعكة، سوّاقة القهوة)، Elements (ui-chat)، Motion (slam، drop-in)، Transition (shake-hit)، Background'],
+  ['06-glass-cards', 'كروت زجاج', 'جديد (بدل القالب الزجاجي)', 1,
+   'زجاج حقيقي بيغبّش الألوان يلي وراه، والكروت بتطلع وحدة ورا وحدة، فالقائمة القصيرة بتبين أنيقة وبتنقرا بسرعة.',
+   'قائمة قصيرة: 3 أدوات، نصائح، أخبار الأسبوع، وبالآخر دعوة حفظ.',
+   'Background (aurora)، Elements (أيقونات)، Motion (focus-in، rise-in، press-land)، Transition (glow-pulse)، Identity، وزجاج بالـCSS']
 ];
 document.getElementById('list').innerHTML = T.map(([dir, name, tag, isNew, why, use, libs], i) => `
   <article class="card"><div class="top">
