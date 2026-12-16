@@ -1,50 +1,82 @@
-"""Builds sound-map.js: for every motion id, the sounds that sounds.json links to it, with the file to play.
+"""Builds sound-map.js: the sound rule the templates play by, with the files it needs measured.
+
+Rawan's rule (2026-12-16):
+  * every ordinary word in the script gets ONE and the same soft sound;
+  * only a word that matters (its meaning or its place in the scene) gets its own sound,
+    and that sound follows how the word moves: typed → typing, falls from above → drop,
+    comes up from below → slide up, grows / pops → zoom, stamped → stamp, lands hard → press;
+  * a scene cut gets one soft whoosh; decoration, backgrounds, icons and characters get none.
+
+In a template, each TV2.cue(...) says its role: 'word' (the default), 'key', 'cut' or 'quiet',
+and a key word may name its own sound id ({ role: 'key', sound: 7 }).
 
 Run from anywhere:  python3 motion-package/templates-v2/build-sound-map.py
-The templates play the first sound of each motion in their preview. Milo can change the choice
-by editing sounds.json (movements) or FALLBACK below, then running this again.
+It needs ffmpeg and numpy to measure where each sound starts and peaks, so the peak lands on the frame.
 """
 import json
 import pathlib
+import subprocess
+
+import numpy as np
 
 here = pathlib.Path(__file__).resolve().parent
 pkg = here.parent
-lib = json.loads((pkg / 'sounds.json').read_text(encoding='utf-8'))['sounds']
+lib = {s['id']: s for s in json.loads((pkg / 'sounds.json').read_text(encoding='utf-8'))['sounds']}
+
+WORD = 2      # كليك-تانوي: the one soft sound of every ordinary word
+CUT = 105     # ووش-ناعم-فرو-قصير: a short soft whoosh on a scene cut
+KEY_DEFAULT = 1  # كبسة-زر-أساسية: an important word whose motion is not in the table
+KEY = {        # an important word: its sound follows how it moves
+    'type-in': 9, 'ui-prompt': 9, 'ui-typing': 9,            # typed
+    'drop-in': 21, 'letters-fall': 24,                        # falls from above
+    'push-in-right': 22, 'push-in-left': 23,                  # pushed in from a side
+    'rise-in': 31, 'letters-rise': 25,                        # comes up from below
+    'pop-in': 27, 'zoom-in-from-dot': 27, 'keyword-grow': 27, 'zoom-punch': 27,  # grows / zoom in
+    'shrink-away': 28,                                        # shrinks / zoom out
+    'stamp-in': 37,                                           # stamped
+    'slam': 1, 'press-land': 1,                               # lands hard
+    'conclusion-press': 7, 'outro-lock': 8, 'morph-word': 123,
+    'count-up': 122, 'bar-grow': 122, 'ui-rating': 122,
+    'strike': 67, 'underline': 67, 'circle': 67, 'marker': 68,
+    'page-turn': 52, 'touch-tap': 39,
+}
+HOLD = {9}   # only typing lasts as long as its motion; every other sound is a short touch (Rawan: the rest was far too much)
+LEVEL = {'word': -40, 'key': -34, 'cut': -42}   # loudness each kind aims for (RMS dB), so a word stays quiet
+TAIL = {'word': .1, 'key': .14, 'cut': .16}     # how long a sound rings after its peak before it fades
+CLICKS = {1, 7, 8, 39}   # the button clicks Rawan liked keep their fuller level
+LEAD = .1   # a long sound (a drag, a slide, a pen) is cut to its last tenth of a second before the peak
 
 
-def src(f):
-    """path of the file from motion-package/: library sounds live under sounds/, Claude's under sounds-claude/"""
-    if f.startswith('sounds-claude/'):
-        return f
-    return 'sounds/' + f
+def path(f):
+    return pkg / (f if f.startswith('sounds-claude/') else 'sounds/' + f)
 
 
-by_id = {s['id']: s for s in lib}
-entry = lambda s: {'id': s['id'], 'name': s['name'], 'grade': s['grade'], 'src': src(s['file'])}
+def measure(i, hold=False):
+    raw = subprocess.run(['ffmpeg', '-v', '0', '-i', str(path(lib[i]['file'])), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'],
+                         capture_output=True, check=True).stdout
+    a = np.abs(np.frombuffer(raw, np.float32))
+    onset = float(np.argmax(a > a.max() * .1)) / 16000
+    peak = float(a.argmax()) / 16000
+    body = a[int(max(onset, peak - LEAD) * 16000):int((peak + .2) * 16000)]
+    rms = 20 * np.log10(np.sqrt((body ** 2).mean()) + 1e-9)
+    start = max(0, onset - .005) if hold else max(onset - .005, peak - LEAD)   # skip a long build-up: start just before the peak
+    return round(start, 3), round(peak, 3), rms
+
+
 out = {}
-for s in lib:
-    if not ((pkg / src(s['file'])).exists()):
+for i, kind in [(WORD, 'word'), (CUT, 'cut'), (KEY_DEFAULT, 'key')] + [(i, 'key') for i in sorted(set(KEY.values()))]:
+    if i in out:
         continue
-    for mv in s.get('movements', []):
-        out.setdefault(mv, []).append(entry(s))
-for mv in out:
-    out[mv].sort(key=lambda x: 0 if str(x['grade']).startswith('أساسي') else 1)
+    onset, peak, rms = measure(i, i in HOLD)
+    f = lib[i]['file']
+    out[i] = {'name': lib[i]['name'], 'src': f if f.startswith('sounds-claude/') else 'sounds/' + f,
+              'onset': onset, 'peak': peak, 'tail': TAIL[kind], 'hold': i in HOLD,
+              'gain': round(float(min(1, max(.03, 10 ** (((-28 if i in CLICKS else LEVEL[kind]) - rms) / 20)))), 3)}
 
-# motions from the other libraries (elements, transitions, effects, character poses) that sounds.json
-# does not link yet: one fitting library sound by the start of their id. First match wins.
-FALLBACK = [
-    ('ui-prompt', 9), ('ui-typing', 9), ('ui-code', 9),
-    ('ui-', 39), ('cursor-', 39), ('touch-', 39),
-    ('icon-', 89), ('mark-', 2), ('arrow-', 2),
-    ('chart-', 122),
-    ('glow-pulse', 111), ('flash-', 104), ('shake-hit', 14), ('zoom-punch', 105),
-    ('blur-melt', 109), ('neon-wipe', 105), ('zoom-through', 103), ('flash-cut', 104),
-    ('swipe-premium', 120), ('pose:', 89),
-    ('', 105),  # any other transition or effect: a short soft whoosh
-]
-fallback = [[p, entry(by_id[i])] for p, i in FALLBACK]
-js = ('/* generated by build-sound-map.py from sounds.json — do not edit by hand */\n'
-      'window.SOUND_MAP = ' + json.dumps(out, ensure_ascii=False) + ';\n'
-      'window.SOUND_FALLBACK = ' + json.dumps(fallback, ensure_ascii=False) + ';\n')
+rules = {'word': WORD, 'cut': CUT, 'keyDefault': KEY_DEFAULT, 'key': KEY, 'lib': out}
+js = ('/* generated by build-sound-map.py — do not edit by hand. The rule is written at the top of that file. */\n'
+      'window.SOUND_RULES = ' + json.dumps(rules, ensure_ascii=False) + ';\n')
 (here / 'sound-map.js').write_text(js, encoding='utf-8')
-print(f'{len(out)} motions with sounds, {len(fallback)} fallbacks')
+print(f'{len(out)} sounds: word #{WORD}, cut #{CUT}, {len(KEY)} motions with their own sound')
+for i, s in out.items():
+    print(i, s['name'], s['onset'], s['peak'], s['gain'])

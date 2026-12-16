@@ -67,7 +67,7 @@ const T = [
 ];
 document.getElementById('list').innerHTML = T.map(([dir, name, tag, isNew, why, use, libs], i) => `
   <article class="card"><div class="top">
-    <div class="shot"><iframe loading="lazy" src="${dir}/index.html?mini" title="${name}"></iframe></div>
+    <div class="shot"><iframe loading="lazy" src="${dir}/index.html?mini&v=13" title="${name}"></iframe></div>
     <div><h2><span class="n">${i + 1}.</span> ${name}</h2><span class="tag${isNew ? ' new' : ''}">${tag}</span><p class="why">${why}</p></div></div>
     <dl><dt>لشو بينستعمل</dt><dd>${use}</dd><dt>من أي مكتبات</dt><dd>${libs}</dd></dl>
     <a class="open" href="${dir}/index.html">افتح القالب</a></article>`).join('');

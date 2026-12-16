@@ -23,9 +23,9 @@
   <div id="frame"><div class="side" id="before"></div><div class="side" id="after"></div><div id="bar"><i></i></div></div>
   <div class="abs center line" id="line"><span></span></div>
 </div>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=7"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
-<script src="../sound-map.js?v=2"></script><script src="../runtime.js?v=2"></script>
+<script src="../sound-map.js?v=3"></script><script src="../runtime.js?v=3"></script>
 <script>
 TV2.boot((me, T) => {
   const $ = s => document.querySelector(s);
@@ -62,8 +62,8 @@ TV2.boot((me, T) => {
     $('#bar').style.left = x + '%'; $('#bar').style.visibility = u > 0 && u < 1 ? '' : 'hidden';
     $('#tb').style.opacity = 1 - clamp((u - .5) * 4); $('#ta').style.opacity = clamp((u - .3) * 4);
   });
-  TV2.cues.push({ motion: 'swipe-premium', start: T.wipe, impact: T.wipe + .6, end: T.wipe + 1.2, label: 'المسحة لـ«بعد»' });
-  Motion.drive([TV2.cue(Motion.mount('#line span', 'rise-in', { text: T.line.text, start: T.line.at }), 'الجملة')]);
+  TV2.cues.push({ motion: 'swipe-premium', start: T.wipe, impact: T.wipe + .6, end: T.wipe + 1.2, label: 'المسحة لـ«بعد»', role: 'cut' });
+  Motion.drive([TV2.cue(Motion.mount('#line span', 'rise-in', { text: T.line.text, start: T.line.at }), 'الجملة', 'key')]);
   if (T.example) $('#stage').insertAdjacentHTML('beforeend', '<div class="example-tag">محتوى مثال: حط صورتين حقيقيين بـmedia</div>');
 });
 </script></body></html>

@@ -8,10 +8,10 @@
 .arrow{width:170px;margin-top:10px}
 </style></head><body>
 <div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920"></div>
-<script src="data.js?v=5"></script>
+<script src="data.js?v=7"></script>
 <script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
 <script src="../../transitions/transitions.js"></script><script src="../../elements/elements.js"></script>
-<script src="../sound-map.js?v=2"></script><script src="../runtime.js?v=2"></script>
+<script src="../sound-map.js?v=3"></script><script src="../runtime.js?v=3"></script>
 <script>
 TV2.boot((me, T) => {
   const stage = document.getElementById('stage'), p = me.palette, units = [], tr = [];
@@ -25,18 +25,18 @@ TV2.boot((me, T) => {
     b.lines.forEach(l => {
       const ln = document.createElement('div'); ln.className = 'line'; ln.style.fontSize = l.size + 'px'; sc.append(ln);
       const w = document.createElement('span'); ln.append(w);
-      units.push(TV2.cue(Motion.mount(w, l.motion, { text: l.text, text2: l.text2, start: l.at }), l.text));
+      units.push(TV2.cue(Motion.mount(w, l.motion, { text: l.text, text2: l.text2, start: l.at }), l.text, l.key ? { role: 'key', ...(l.sound ? { sound: l.sound } : {}) } : 'word'));
       if (l.strike != null) {
         /* the same words, crossed out, take over in the same spot */
         ln.style.display = 'grid'; w.style.gridArea = '1/1';
         const x = document.createElement('span'); x.style.gridArea = '1/1'; ln.append(x);
-        units.push(TV2.cue(Motion.mount(x, 'strike', { text: l.text, start: l.strike }), 'شطب'));
+        units.push(TV2.cue(Motion.mount(x, 'strike', { text: l.text, start: l.strike }), 'شطب', 'key'));
         TV2.between(w, 0, l.strike); TV2.between(x, l.strike, 99);
       }
-      if (l.arrow) { const a = document.createElement('div'); a.className = 'arrow'; sc.append(a); TV2.cue(Elements.mount(a, 'arrow-down', { start: l.at + .2 })); }
+      if (l.arrow) { const a = document.createElement('div'); a.className = 'arrow'; sc.append(a); TV2.cue(Elements.mount(a, 'arrow-down', { start: l.at + .2 }), 'سهم', 'quiet'); }
     });
-    if (b.effect) tr.push(TV2.cue(Transition.mount(stage, b.effect.id, { on: sc, start: b.effect.at, ...me.transition }), 'مؤثر'));
-    if (i) tr.push(TV2.cue(Transition.mount(stage, T.cut[(i - 1) % T.cut.length], { from: '#b' + (i - 1), to: sc, start: b.from - .25, ...me.transition }), 'قطع'));
+    if (b.effect) tr.push(TV2.cue(Transition.mount(stage, b.effect.id, { on: sc, start: b.effect.at, ...me.transition }), 'مؤثر', 'quiet'));
+    if (i) tr.push(TV2.cue(Transition.mount(stage, T.cut[(i - 1) % T.cut.length], { from: '#b' + (i - 1), to: sc, start: b.from - .25, ...me.transition }), 'قطع', 'cut'));
   });
   Motion.drive(units); Transition.drive(tr);
 });

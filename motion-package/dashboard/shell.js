@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const TABS = [
-    { id: 'templates', name: 'القوالب', src: 'dashboard/templates.html?v=12' },
+    { id: 'templates', name: 'القوالب', src: 'dashboard/templates.html?v=13' },
     { id: 'motions', name: 'الحركات', src: 'gallery/index.html' },
     { id: 'sounds', name: 'الأصوات', src: 'dashboard/sounds.html' },
     { id: 'backgrounds', name: 'الخلفيات', src: 'backgrounds/index.html' },
@@ -41,7 +41,7 @@
       const on = x.id === t.id;
       btn[x.id].setAttribute('aria-selected', on);
       btn[x.id].tabIndex = on ? 0 : -1;
-      if (frame[x.id]) frame[x.id].hidden = !on;
+      if (frame[x.id]) { frame[x.id].hidden = !on; if (!on) try { frame[x.id].contentWindow.postMessage({ tv2: 'stop' }, '*'); } catch (e) {} }
     });
     if (!frame[t.id]) {
       const f = document.createElement('iframe');

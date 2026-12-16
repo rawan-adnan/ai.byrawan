@@ -1,6 +1,6 @@
 /*! Templates v2 runtime — one clock for a 1080×1920 template, no dependencies.
  *  TV2.boot(build)  → applies the identity from window.TEMPLATE, waits for the fonts, runs build(me), then plays.
- *  In a normal browser it plays and loops with controls under the reel.
+ *  In a normal browser it plays once with controls under the reel, and stops on its last frame.
  *  ?render  → no clock, no controls, no scaling: HyperFrames drives it with its own hf-seek events.
  *  ?t=3.2   → frozen at that second (for checking a frame).   ?mini → plays with no controls (for the overview page).
  *  Every library (Motion, Background, Transition, Elements, Characters) already listens to hf-seek,
@@ -17,8 +17,9 @@
   root.addEventListener('hf-seek', e => hooks.forEach(f => f(e.detail.time)));
 
   /* keep a unit's timing for the sound sheet; returns what it was given */
-  function cue(x, label) {
-    [].concat(x).forEach(i => { if (i && i.cue) cues.push({ ...i.cue, label: label || '' }); });
+  function cue(x, label, how) {
+    const o = typeof how === 'string' ? { role: how } : (how || {});
+    [].concat(x).forEach(i => { if (i && i.cue) cues.push({ ...i.cue, label: label || '', ...o }); });
     return x;
   }
   /* show an element only between two seconds (captions, lines, character poses) */
@@ -37,7 +38,7 @@
       const sp = document.createElement('span'); sp.style.gridArea = '1/1'; host.append(sp);
       const m = root.Motion.mount(sp, s.motion, { text, ...s });
       between(sp, i ? s.start : -1e9, steps[i + 1] ? steps[i + 1].start : 1e9);
-      return cue(m, s.label);
+      return cue(m, s.label, { role: s.role || 'word', ...(s.sound ? { sound: s.sound } : {}) });
     });
   }
 
@@ -68,43 +69,63 @@
     const $ = id => document.getElementById(id), r = $('tv2-range');
     $('tv2-play').onclick = () => state.toggle();
     $('tv2-again').onclick = () => state.go(0, true);
-    $('tv2-sound').onclick = () => { muted = !muted; $('tv2-sound').textContent = muted ? '🔇 الصوت' : '🔊 الصوت'; };
+    $('tv2-sound').onclick = () => { muted = !muted; if (muted) hush(); $('tv2-sound').textContent = muted ? '🔇 الصوت' : '🔊 الصوت'; };
     r.oninput = () => state.go(+r.value, false);
     $('tv2-sheet').onclick = () => { box.style.display = box.style.display === 'block' ? 'none' : 'block'; if (box.style.display === 'block') box.innerHTML = sheet(); };
     return (t, playing) => { r.value = t; $('tv2-time').textContent = t.toFixed(1) + ' / ' + dur + ' ث'; $('tv2-play').textContent = playing ? '⏸ وقف' : '▶ شغّل'; };
   }
 
-  /* the library sound for a motion: what sounds.json links to it, or the fallback for its kind */
-  function soundOf(motion) {
-    const own = (root.SOUND_MAP || {})[motion];
-    if (own && own.length) return own[0];
-    const f = (root.SOUND_FALLBACK || []).find(([p]) => motion.startsWith(p));
-    return f ? f[1] : null;
+  /* ── sound, by Rawan's rule ──────────────────────────────────────────────
+     Every ordinary word gets one and the same soft sound. Only a word that matters
+     (its meaning or its place in the scene) gets its own sound, and that sound follows
+     how the word moves: typed in → typing, falls from above → drop, comes up → slide up,
+     grows / pops → zoom, stamped → stamp. Scene cuts get one soft whoosh. Decoration,
+     backgrounds, icons, characters: no sound. The table lives in build-sound-map.py.
+     Each cue has a role: 'word' (default), 'key', 'cut' or 'quiet'.                     */
+  const R = () => root.SOUND_RULES || { lib: {}, key: {} };
+  function soundFor(c) {
+    const r = R(), role = c.role || 'word';
+    if (role === 'quiet') return null;
+    const id = c.sound || (role === 'cut' ? r.cut : role === 'key' ? (r.key[c.motion] ?? r.keyDefault) : r.word);
+    const s = r.lib[id]; return s ? { ...s, id, role } : null;
   }
-  /* the sound plan: every cue plays its sound on the frame it lands, at its grade's level
-     (main sound full, secondary 6 dB lower), never twice within a few frames */
-  const LEVEL = g => /^أساسي/.test(g) ? .9 : /^تانوي/.test(g) ? .45 : /صغير|الأوطى/.test(g) ? .32 : .6;
   const BASE = new URL('../../', location.href).href;
-  let plan = [], pool = {}, muted = false, last = null;
+  let plan = [], bufs = {}, ctx = null, muted = false, last = null, voices = [];
   function buildPlan() {
     const out = [];
     cues.slice().sort((a, b) => a.impact - b.impact).forEach(c => {
-      const s = soundOf(c.motion); if (!s) return;
-      if (out.some(o => o.src === s.src && Math.abs(o.at - c.impact) < .09)) return;
-      out.push({ at: Math.max(c.start, c.impact - .02), src: s.src, vol: LEVEL(String(s.grade)) });
+      const s = soundFor(c); if (!s) return;
+      /* the sound never comes before the picture; its peak sits on the frame the motion lands */
+      let at, len;
+      if (s.hold) { at = c.start; len = Math.max(.25, (c.end - c.start) + .1); }
+      else { at = Math.max(c.start, c.impact - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
+      out.push({ at, len, id: s.id, role: s.role, vol: s.gain, label: c.label, motion: c.motion });
     });
-    out.forEach(o => { if (!pool[o.src]) { const a = new Audio(BASE + o.src); a.preload = 'auto'; pool[o.src] = a; } });
-    plan = out;
+    /* budget: a word sound right on top of another sound is dropped; at most ~3 a second */
+    plan = out.filter((o, i) => !(o.role === 'word' && out.some((p, j) => j !== i && Math.abs(p.at - o.at) < (p.role === 'word' ? .22 : .3) && (p.role !== 'word' || j < i))));
+    plan.forEach(o => { if (!(o.id in bufs)) bufs[o.id] = null; });
+  }
+  async function load() {
+    if (!ctx) ctx = new (root.AudioContext || root.webkitAudioContext)();
+    await Promise.all(Object.keys(bufs).map(async id => {
+      if (bufs[id]) return;
+      try { const r = await fetch(BASE + R().lib[id].src); bufs[id] = await ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { bufs[id] = null; }
+    }));
   }
   function play(o) {
-    const a = pool[o.src].cloneNode();
+    const b = bufs[o.id], s = R().lib[o.id]; if (!ctx || !b) return;
+    const src = ctx.createBufferSource(), g = ctx.createGain(), now = ctx.currentTime;
+    src.buffer = b;
     /* the rules: each repeat a little different, ±3% pitch and ±1.5 dB */
-    a.preservesPitch = false; a.playbackRate = 1 + (Math.random() - .5) * .06;
-    a.volume = Math.min(1, o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20));
-    a.play().catch(() => {});
+    src.playbackRate.value = 1 + (Math.random() - .5) * .06;
+    const v = o.vol * Math.pow(10, (Math.random() - .5) * 3 / 20);
+    g.gain.setValueAtTime(v, now); g.gain.setValueAtTime(v, now + Math.max(.01, o.len - .08)); g.gain.linearRampToValueAtTime(0, now + o.len);
+    src.connect(g).connect(ctx.destination); src.start(now, s.onset, o.len + .02);
+    voices.push(src); src.onended = () => { voices = voices.filter(x => x !== src); };
   }
+  function hush() { voices.forEach(v => { try { v.stop(); } catch (e) {} }); voices = []; }
   function hear(t) {
-    if (!SOUND || muted) { last = t; return; }
+    if (!SOUND || muted || !ctx) { last = t; return; }
     if (last != null && t > last && t - last < .5) plan.forEach(o => { if (o.at > last && o.at <= t) play(o); });
     last = t;
   }
@@ -112,10 +133,11 @@
   /* a cue sheet: when each motion lands, and which library sound plays with it */
   function sheet() {
     const rows = cues.slice().sort((a, b) => a.impact - b.impact).map(c => {
-      const s = soundOf(c.motion);
-      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.motion}</b>${c.label ? '<br><small>' + c.label + '</small>' : ''}</td><td>${s ? s.name + '<br><small>' + s.grade + '</small>' : '<small>بلا صوت</small>'}</td></tr>`;
+      const s = soundFor(c), heard = plan.some(o => o.motion === c.motion && o.label === c.label);
+      const why = { word: 'كلمة عادية', key: 'كلمة مهمة', cut: 'تنقل', quiet: 'زينة' }[c.role || 'word'];
+      return `<tr><td>${c.impact.toFixed(2)}</td><td><b>${c.label || c.motion}</b><br><small>${c.motion}</small></td><td>${s && heard ? '#' + s.id + ' ' + s.name : '<small>بلا صوت</small>'}<br><small>${why}</small></td></tr>`;
     }).join('');
-    return `<b>ورقة الأصوات</b><br><small>الصوت يلي عم يشتغل مع كل حركة، من مكتبة الأصوات (sounds.json). لتغييره: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
+    return `<b>ورقة الأصوات</b><br><small>كل كلمة عادية إلها نفس الصوت الخفيف، والكلمة المهمة إلها صوتها حسب حركتها، والتنقل صوت ناعم واحد. لتغيير الجدول: build-sound-map.py.</small><table><tr><th>ثانية</th><th>الحركة</th><th>الصوت</th></tr>${rows}</table>`;
   }
 
   function boot(build) {
@@ -128,25 +150,42 @@
     if (RENDER) return ready;
     scaleStage(stage);
     if (FREEZE != null) { document.body.classList.add('tv2-frozen'); return ready; }
+    /* a template plays once and stops on its last frame. Only the silent overview (?mini with no sound) loops. */
+    const LOOP = MINI && !SOUND;
     let t0 = 0, cur = 0, playing = true, ui = null;
+    const tell = what => { try { parent !== root && parent.postMessage({ tv2: what }, '*'); } catch (e) {} };
     const state = {
-      toggle() { playing = !playing; t0 = performance.now() - cur * 1000; },
-      go(t, play) { cur = t; t0 = performance.now() - t * 1000; if (play) playing = true; last = null; seek(cur); ui && ui(cur, playing); }
+      toggle() { if (!playing && cur >= dur - .01) return state.go(0, true); playing = !playing; t0 = performance.now() - cur * 1000; if (!playing) hush(); ui && ui(cur, playing); },
+      go(t, play) { cur = t; t0 = performance.now() - t * 1000; if (play) playing = true; hush(); last = null; seek(cur); ui && ui(cur, playing); },
+      stop() { playing = false; hush(); ui && ui(cur, playing); }
     };
-    ready.then(() => {
+    /* the dashboard can stop or restart the preview */
+    addEventListener('message', e => { const m = e.data && e.data.tv2; if (m === 'stop') state.stop(); if (m === 'again') state.go(0, true); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) state.stop(); });
+    ready.then(async () => {
       if (!MINI) ui = controls(dur, state);
       buildPlan();
-      /* browsers start sound only after a click: the first click on the page starts the reel again with sound */
-      if (SOUND && !MINI) {
-        const hint = document.createElement('div');
-        hint.textContent = '🔈 كبسي بأي مكان لتسمعي الصوت';
-        hint.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#14131cdd;color:#fff;padding:10px 18px;border-radius:12px;font:500 16px system-ui,sans-serif;pointer-events:none';
-        document.body.append(hint);
-        addEventListener('pointerdown', () => { hint.remove(); Object.values(pool).forEach(a => a.load()); state.go(0, true); }, { once: true });
+      if (SOUND) {
+        try { await load(); } catch (e) {}
+        /* browsers start sound only after a click: in the page itself the first click starts the reel again with sound */
+        if (ctx && ctx.state !== 'running') {
+          try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 300))]); } catch (e) {}
+        }
+        if (ctx && ctx.state !== 'running' && !MINI) {
+          const hint = document.createElement('div');
+          hint.textContent = '🔈 كبسي بأي مكان لتسمعي الصوت';
+          hint.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#14131cdd;color:#fff;padding:10px 18px;border-radius:12px;font:500 16px system-ui,sans-serif;pointer-events:none';
+          document.body.append(hint);
+          addEventListener('pointerdown', () => { hint.remove(); ctx.resume().then(() => state.go(0, true)); }, { once: true });
+        }
       }
-      t0 = performance.now();
+      t0 = performance.now(); cur = 0; seek(0);
       const tick = now => {
-        if (playing) { cur = ((now - t0) / 1000) % dur; seek(cur); hear(cur); ui && ui(cur, playing); }
+        if (playing) {
+          let t = (now - t0) / 1000;
+          if (t >= dur) { if (LOOP) { t0 = now; t = 0; } else { t = dur - .001; playing = false; tell('ended'); } }
+          cur = t; seek(cur); hear(cur); ui && ui(cur, playing);
+        }
         requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
