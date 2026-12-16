@@ -16,7 +16,7 @@
   /* find each file: the path in sounds.json, or the same path under sounds/ */
   const src = new Map();
   function probe(s) {
-    const tries = ['../' + s.file, '../sounds/' + s.file];
+    const tries = ['../sounds/' + s.file, '../' + s.file];
     (function next(i) {
       if (i >= tries.length) return;
       const a = new Audio(); a.preload = 'metadata';
