@@ -20,7 +20,7 @@
     <div id="g" style="--w:190px;padding-top:20px"></div>
   </section>
 </div>
-<script src="templates.js"></script>
+<script src="templates.js?v=4"></script>
 <script>
 /* صفحة القوالب: كل بوكس بيفرجي قالبو شغّال، والكبسة بتكبّرو بالمعاينة. فيديو الرندر بياخد مكانو لحالو بس يكون الملف بالريبو */
 (function () {
@@ -60,9 +60,8 @@
   T.forEach(t => {
     const c = document.createElement('button');
     c.type = 'button'; c.className = 'c'; c._t = t; c.setAttribute('aria-pressed', 'false');
-    const st = document.createElement('span'); st.className = 'st'; st.style.background = BG[t.n - 1];
-    const n = document.createElement('span'); n.className = 'num'; n.textContent = t.n; st.append(n);
-    fill(st, t, n);
+    const st = document.createElement('span'); st.className = 'st';
+    fill(st, t, document.createElement('span'));
     c.append(st, label(t));
     c.addEventListener('click', () => pick(t));
     $('g').append(c);
