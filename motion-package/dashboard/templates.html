@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القوالب</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../identity/fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div id="app">
+  <section id="pv" aria-label="المعاينة">
+    <h1>القوالب</h1>
+    <div class="st" id="big"></div>
+    <p class="say" id="say"></p>
+  </section>
+  <section class="pk" aria-label="كل القوالب">
+    <div id="g" style="--w:170px;--h:120px;padding-top:20px"></div>
+  </section>
+</div>
+<script src="templates.js"></script>
+<script>
+/* صفحة القوالب: فيديو المعاينة بيطلع لحالو بس ينحط مسارو بـ templates.js ويكون الملف بالريبو */
+(function () {
+  'use strict';
+  const T = window.DASH_TEMPLATES, $ = id => document.getElementById(id);
+  const BG = ['#e7e2fa', '#e2f0e9', '#e1edf4', '#f7e6ec', '#f4efcf', '#f6e7dc', '#efecfa', '#e2f0e9', '#e1edf4', '#f7e6ec'];
+  const en = s => /[A-Za-z]/.test(s);
+  const label = t => { const s = document.createElement('span'); s.textContent = t.name; if (en(t.name)) s.className = 'en'; return s; };
+  let cur = null;
+  function pick(t) {
+    cur = t;
+    document.querySelectorAll('.c').forEach(c => c.setAttribute('aria-pressed', c._t === t));
+    const big = $('big'); big.replaceChildren(); big.style.background = BG[t.n - 1];
+    const n = document.createElement('span'); n.className = 'num'; n.textContent = t.n; big.append(n);
+    if (t.video) {
+      const v = document.createElement('video');
+      v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.addEventListener('loadeddata', () => { if (cur === t) n.remove(); });
+      v.addEventListener('error', () => v.remove());
+      v.src = '../' + t.video; big.append(v);
+    }
+    const say = $('say'); say.replaceChildren();
+    const b = document.createElement('b'); b.append(label(t)); say.append(b);
+  }
+  T.forEach(t => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'c'; c._t = t; c.setAttribute('aria-pressed', 'false');
+    const st = document.createElement('span'); st.className = 'st'; st.style.background = BG[t.n - 1];
+    const n = document.createElement('span'); n.className = 'num'; n.textContent = t.n; st.append(n);
+    c.append(st, label(t));
+    c.addEventListener('click', () => pick(t));
+    $('g').append(c);
+  });
+  pick(T[0]);
+})();
+</script>
+</body>
+</html>

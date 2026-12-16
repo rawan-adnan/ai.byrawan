@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الأصوات</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../identity/fonts.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div id="app">
+  <section id="pv" aria-label="المعاينة">
+    <h1>الأصوات</h1>
+    <div class="st" id="big"><span class="num" id="big-n"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <p class="say" id="say"></p>
+    <button class="play" id="play" type="button" hidden></button>
+  </section>
+  <section class="pk" aria-label="كل الأصوات">
+    <div class="hd">
+      <div class="f" role="group" aria-label="المجموعة" id="f"></div>
+      <input class="q" id="q" type="search" placeholder="دوّر برقم الصوت أو اسمه أو حركتو" aria-label="دوّر بالأصوات">
+    </div>
+    <div id="g" style="--w:150px;--h:104px"></div>
+    <p class="none" id="none" hidden>ما في نتيجة</p>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="sounds.js"></script>
+</body>
+</html>

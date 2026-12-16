@@ -6,97 +6,14 @@
 <title>باكج الموشن</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="identity/fonts.css">
-<link rel="stylesheet" href="dashboard/dashboard.css">
+<link rel="stylesheet" href="dashboard/shell.css">
 </head>
 <body>
-<header class="top" id="top">
+<header class="bar">
   <h1>باكج الموشن</h1>
-  <div class="stats" id="stats"></div>
+  <nav class="tabs" role="tablist" aria-label="المكتبات" id="tabs"></nav>
 </header>
-
-<nav class="nav" aria-label="الأقسام">
-  <a href="#templates">القوالب</a>
-  <a href="#motions">الحركات</a>
-  <a href="#sounds">الأصوات</a>
-  <a href="#backgrounds">الخلفيات</a>
-  <a href="#transitions">الانتقالات</a>
-  <a href="#identity">الهوية</a>
-  <a href="#elements">العناصر</a>
-  <a href="#characters">الشخصيات</a>
-</nav>
-
-<main>
-  <section class="sec" id="templates" aria-labelledby="h-templates">
-    <div class="sh"><h2 id="h-templates">القوالب</h2></div>
-    <div class="tpl-wrap">
-      <div class="tpl-main" id="tpl-main"></div>
-      <div class="tpl-rest" id="tpl-rest"></div>
-    </div>
-  </section>
-
-  <section class="sec" id="motions" aria-labelledby="h-motions">
-    <div class="sh"><h2 id="h-motions">الحركات</h2><input class="q" type="search" data-for="motions" placeholder="دوّر على حركة أو معنى أو صوت" aria-label="دوّر بالحركات"></div>
-    <div class="groups" id="motions-list"></div>
-    <p class="none" hidden>ما في نتيجة</p>
-  </section>
-
-  <section class="sec" id="sounds" aria-labelledby="h-sounds">
-    <div class="sh"><h2 id="h-sounds">الأصوات</h2><input class="q" type="search" data-for="sounds" placeholder="دوّر برقم الصوت أو اسمه أو وين بينستعمل" aria-label="دوّر بالأصوات"></div>
-    <div class="groups" id="sounds-list"></div>
-    <p class="none" hidden>ما في نتيجة</p>
-  </section>
-
-  <section class="sec" id="backgrounds" aria-labelledby="h-backgrounds">
-    <div class="sh"><h2 id="h-backgrounds">الخلفيات</h2></div>
-    <div class="groups" id="backgrounds-list"></div>
-  </section>
-
-  <section class="sec" id="transitions" aria-labelledby="h-transitions">
-    <div class="sh"><h2 id="h-transitions">الانتقالات والمؤثرات</h2></div>
-    <div class="groups" id="transitions-list"></div>
-  </section>
-
-  <section class="sec" id="identity" aria-labelledby="h-identity">
-    <div class="sh"><h2 id="h-identity">الهوية</h2></div>
-    <h3 class="sub">الخطوط</h3>
-    <div class="groups" id="fonts-list"></div>
-    <h3 class="sub">لوحات الألوان</h3>
-    <div class="grid pal" id="palettes-list"></div>
-  </section>
-
-  <section class="sec" id="elements" aria-labelledby="h-elements">
-    <div class="sh"><h2 id="h-elements">العناصر</h2><input class="q" type="search" data-for="elements" placeholder="دوّر على عنصر" aria-label="دوّر بالعناصر"></div>
-    <div class="groups" id="elements-list"></div>
-    <p class="none" hidden>ما في نتيجة</p>
-  </section>
-
-  <section class="sec" id="characters" aria-labelledby="h-characters">
-    <div class="sh"><h2 id="h-characters">الشخصيات</h2></div>
-    <div class="groups" id="characters-list"></div>
-  </section>
-</main>
-
-<dialog class="zoom" id="zoom" aria-labelledby="zoom-name">
-  <div class="zb">
-    <div class="zstage"><div class="cv" id="zoom-cv"></div></div>
-    <div class="zinfo">
-      <button class="x" id="zoom-close" aria-label="سكّر"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <h3 id="zoom-name"></h3>
-      <div id="zoom-text"></div>
-      <button class="again" id="zoom-again">عيدها</button>
-    </div>
-  </div>
-</dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="gallery/motion.js"></script>
-<script src="backgrounds/backgrounds.js"></script>
-<script src="transitions/transitions.js"></script>
-<script src="elements/elements.js"></script>
-<script src="characters/characters.js"></script>
-<script src="identity/identity.js"></script>
-<script src="dashboard/data.js"></script>
-<script src="dashboard/templates.js"></script>
-<script src="dashboard/dashboard.js"></script>
+<main class="frames" id="frames"></main>
+<script src="dashboard/shell.js"></script>
 </body>
 </html>

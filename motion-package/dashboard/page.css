@@ -1,0 +1,55 @@
+/* صفحتا الأصوات والقوالب: نفس تصميم معارض الباكج */
+:root{color-scheme:light;--ink:#24242e;--mut:#666675;--ln:#e6e4e0;--acc:#6a5dab;--sel:#efecfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f7f6f3;color:var(--ink);font:400 17px/1.45 beiruti,Tahoma,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+h1{font-weight:600;line-height:1.2;margin:0;font-size:26px}
+#app{display:grid;max-width:1360px;margin:auto;gap:20px;padding:20px}
+#pv{display:flex;flex-direction:column;gap:14px}
+.st{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;line-height:1.2;font-weight:600;background:var(--sel)}
+#big{aspect-ratio:9/16;border-radius:26px;font-weight:700}
+#big video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.say{margin:0;color:var(--mut)}.say b{display:block;font-weight:600;font-size:20px;color:var(--ink)}
+.en{direction:ltr;unicode-bidi:isolate}
+.pk{background:#fff;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.hd{padding:16px 22px 10px;display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.f{display:flex;gap:4px;margin-inline-start:-10px;overflow-x:auto;scrollbar-width:none}
+.f button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;color:var(--mut)}
+.f [aria-pressed=true]{background:var(--sel);color:var(--acc)}
+.q{width:260px;height:42px;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:0 14px}
+.q::placeholder{color:var(--mut)}
+#g{padding:8px 20px 24px;display:grid;align-content:start;gap:16px 14px;grid-template-columns:repeat(auto-fill,minmax(var(--w,150px),1fr))}
+.c{padding:0;color:var(--mut);text-align:center}
+.c .st{border-radius:14px;margin-bottom:6px;height:var(--h,118px);color:var(--ink)}
+.c[aria-pressed=true]{color:var(--acc)}.c[aria-pressed=true] .st{outline:2.5px solid var(--acc);outline-offset:3px}
+.none{margin:0;padding:10px 22px 30px;color:var(--mut)}
+@media(min-width:900px){
+  #app{grid-template-columns:minmax(240px,280px) minmax(0,1fr);height:100vh;height:100dvh;min-height:600px}
+  #pv,.pk{min-height:0}
+  #big{flex:1 1 0;min-height:0;aspect-ratio:auto;max-height:500px}
+  #g{overflow-y:auto;flex:1;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8d6d0 transparent}
+}
+@media(max-width:899px){
+  #app{padding:0;gap:0}
+  #pv{position:sticky;top:0;z-index:60;background:#f7f6f3;display:grid;grid-template-columns:118px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 16px;padding:14px 16px;border-bottom:1px solid var(--ln)}
+  #big{grid-row:1/4;width:118px;border-radius:18px;align-self:start}
+  h1{font-size:21px}.say{font-size:15px;line-height:1.35}.say b{font-size:18px}
+  .pk{border-radius:0}.hd{padding:10px 16px 4px}
+  .f{width:calc(100% + 26px);margin-inline:-10px -16px}.f button{min-height:44px}
+  .q{width:100%;height:44px}
+  #g{padding:8px 16px 30px;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* الأصوات */
+.num{font-size:64px;font-weight:700;line-height:1}
+.c .num{font-size:34px}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;align-self:start}
+.play svg{width:18px;height:18px;fill:currentColor}
+.eq{position:absolute;bottom:22%;inset-inline:0;display:flex;justify-content:center;gap:5px;height:34px;align-items:flex-end;opacity:0;transition:opacity .2s}
+.eq i{width:6px;border-radius:3px;background:currentColor;height:30%}
+.on .eq{opacity:.55}.on .eq i{animation:eq .7s ease-in-out infinite alternate}
+.on .eq i:nth-child(2){animation-delay:-.2s}.on .eq i:nth-child(3){animation-delay:-.45s}.on .eq i:nth-child(4){animation-delay:-.1s}
+@keyframes eq{from{height:20%}to{height:100%}}
+@media(max-width:899px){#big .num{font-size:40px}.eq{height:20px;gap:3px}.eq i{width:4px}.play{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.on .eq i{animation:none;height:70%}}
