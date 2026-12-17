@@ -150,7 +150,7 @@ async function mine(f) {
   try {
     const top = await listen(await f.arrayBuffer(), 0);
     say('');
-    const fits = [...new Set(top.slice(0, 2).flatMap(([k]) => byKey[k].fits))].map(k => window.HEAR_MOMENTS[k].name);
+    const fits = [...new Set(top.slice(0, 1).flatMap(([k]) => byKey[k].fits))].map(k => window.HEAR_MOMENTS[k].name);
     const alike = (() => { const ids = Object.keys(M).filter(id => (confirmed[id] || (heard[id] && heard[id][0][0])) === top[0][0]); return ids.slice(0, 4).map(id => M[id].name); })();
     $('mine').innerHTML = `<p><b>${esc(f.name)}</b>: ${top.map(([k, s], i) => (i ? 'أو ' : '') + '<b>' + esc(byKey[k].name) + '</b>' + (i ? '' : '، ' + sure(s))).join('، ')}.</p>`
       + (fits.length ? `<p>بيناسب: ${fits.map(esc).join('، ')}.</p>` : '')
