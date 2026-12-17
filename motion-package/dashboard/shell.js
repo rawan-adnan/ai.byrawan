@@ -10,7 +10,8 @@
     { id: 'identity', name: 'الهوية', src: 'identity/index.html' },
     { id: 'elements', name: 'العناصر', src: 'elements/index.html' },
     { id: 'characters', name: 'الشخصيات', src: 'characters-gallery.html' },
-    { id: 'preview', name: 'المعاينة', src: 'dashboard/preview.html?v=7' }
+    { id: 'preview', name: 'المعاينة', src: 'dashboard/preview.html?v=7' },
+    { id: 'hear', name: 'سمع الأصوات', src: 'hear/index.html?v=1' }
   ];
   const tabs = document.getElementById('tabs'), frames = document.getElementById('frames');
   const btn = {}, frame = {};

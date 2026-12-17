@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سمع الأصوات</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../identity/fonts.css">
+<link rel="stylesheet" href="../dashboard/page.css">
+<style>
+#app{grid-template-columns:minmax(0,1fr);max-width:1100px}
+.box{background:#fff;border-radius:22px;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.box p{margin:0;color:var(--mut)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:#fff;font-weight:600}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+#drop{border:2px dashed var(--ln);border-radius:16px;padding:20px;text-align:center;color:var(--mut);cursor:pointer}
+#drop.over{border-color:var(--acc);background:var(--sel);color:var(--acc)}
+#mine:empty,#state:empty{display:none}
+#state{color:var(--acc);font-weight:600}
+.list{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.it:first-child{border-top:0}
+.it .pl{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center}
+.it .pl svg{width:12px;height:12px;fill:var(--ink)}
+.it .nm{font-weight:600}.it .nm small{font-weight:400;color:var(--mut);margin-inline-start:6px}
+.it .gs{color:var(--mut);font-size:15px}.it .gs b{color:var(--ink);font-weight:600}
+.it .ac{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.it select{min-height:38px;border:1px solid var(--ln);border-radius:10px;background:#fff;font:inherit;font-size:15px;padding:0 8px}
+.it .ok{min-height:38px;padding:0 14px;border-radius:10px;background:var(--sel);color:var(--acc);font-weight:600}
+.it.done .gs b{color:var(--acc)}
+.it.done .ok{display:none}
+.tabs2{display:flex;gap:4px}.tabs2 button{min-height:40px;padding:0 12px;border-radius:10px;color:var(--mut)}
+.tabs2 [aria-pressed=true]{background:var(--sel);color:var(--acc)}
+#dump{white-space:pre-wrap;direction:ltr;font-size:11px}
+@media(max-width:899px){.it{grid-template-columns:40px minmax(0,1fr)}.it .ac{grid-column:1/-1;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="box">
+    <h1>سمع الأصوات</h1>
+    <p>نموذج بيسمع (CLAP) بيسمع كل صوت وبيقول شو بيشبه. بعدها بتسمع الصوت وبتأكد تصنيفه أو بتغيّره، والقوالب بتختار الصوت من هالتصنيفات.</p>
+    <div id="state" role="status"></div>
+  </section>
+
+  <section class="box">
+    <b>جرّب صوت من عندك</b>
+    <div id="drop" tabindex="0" role="button">حط ملف صوت هون، أو اضغط لتختار ملف</div>
+    <input type="file" id="file" accept="audio/*" hidden>
+    <div id="mine"></div>
+  </section>
+
+  <section class="box">
+    <div class="row2" style="justify-content:space-between">
+      <b id="count"></b>
+      <div class="tabs2" id="show" role="group" aria-label="شو بدك تشوف">
+        <button type="button" data-v="todo" aria-pressed="true">لسا بدها تأكيد</button>
+        <button type="button" data-v="done" aria-pressed="false">تأكدت</button>
+      </div>
+    </div>
+    <div class="row2">
+      <button type="button" class="btn dark" id="all">خلّي كلود يسمع كل الأصوات</button>
+      <button type="button" class="btn" id="save">نزّل ملف التصنيفات</button>
+      <button type="button" class="btn" id="load">رجّع ملف تصنيفات</button>
+      <input type="file" id="loadf" accept="application/json,.json" hidden>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+  <pre id="dump" hidden></pre>
+</div>
+<script src="labels.js?v=1"></script>
+<script src="measures.js?v=1"></script>
+<script src="results.js?v=1"></script>
+<script src="pick.js?v=1"></script>
+<script type="module" src="hear.js?v=1"></script>
+</body>
+</html>
