@@ -154,6 +154,13 @@ exact error instead of working around them silently.
   the event, lasts no longer than the motion plus a short tail, and sits
   under speech. Silence only before the first element and during holds.
   Use only licensed sounds with a recorded source per file.
+- **Pick sounds by what moves, not by file name**: `hear/` holds what a
+  listening model (CLAP) heard in every package sound, the labels the
+  owner confirmed, and each file's measurements. Load `hear/labels.js`,
+  `measures.js`, `results.js`, `pick.js`, then
+  `SoundPick.pick('زر عم ينضغط', { strength: 'mid', len: 0.4 })`.
+  Confirmed labels win; unconfirmed ones are the model's guess. Read
+  `hear/README.md` first.
 - **One continuity element** through the reel, changing function per
   scene; never repeat one move throughout.
 - **Margins, alignment, contrast** are checked on phone-sized frames;

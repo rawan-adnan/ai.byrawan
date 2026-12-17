@@ -82,7 +82,9 @@
      is typing gets typing. Each element is split into its real moments (the box comes up, the
      text is typed, the send button is pressed), read from its own timeline in the library code.
      A cue may name its own events: { sounds: [{ t, sound, strength, len }] }, t in seconds from
-     its start, len for a sound that must last (it repeats its active part to cover it).          */
+     its start, len for a sound that must last (it repeats its active part to cover it).
+     A cue may instead describe itself: { desc: 'حرف عم يطلع' }; its sound then comes from the
+     labels confirmed on the dashboard's «سمع الأصوات» tab (motion-package/hear/).                */
   const R = () => root.SOUND_RULES || { lib: {} };
   /* what each motion or element does, moment by moment: [t from start, sound, strength, len] */
   const MOMENTS = {
@@ -117,6 +119,11 @@
     if (c.role === 'quiet') return [];
     let ev = c.sounds || (MOMENTS[c.motion] || []).map(([t, sound, strength, len, fit]) => ({ t, sound, strength, len, fit }));
     if (c.sound != null && !c.sounds) ev = ev.length ? ev.map((e, i) => i ? e : { ...e, sound: c.sound }) : [{ t: c.impact - c.start, sound: c.sound }];
+    /* a cue that only says what it is ({ desc: 'زر عم ينضغط' }) gets its sound from the hearing labels (hear/pick.js) */
+    if (!ev.length && c.desc && root.SoundPick) {
+      const p = root.SoundPick.pick(c.desc, { strength: { soft: 'soft', strong: 'big', max: 'big' }[c.strength] || 'mid' });
+      if (p) ev = [{ t: c.impact - c.start, sound: p.id, strength: c.strength || (p.moment === 'important' ? 'strong' : 'soft'), why: 'من وصفو: ' + c.desc }];
+    }
     /* a scene cut with no sound named: a soft whoosh on the cut */
     if (!ev.length && c.role === 'cut') ev = [{ t: c.impact - c.start, sound: 105, strength: 'soft' }];
     if (c.strength && !c.sounds) ev = ev.map(e => ({ ...e, strength: c.strength }));
@@ -127,6 +134,13 @@
     return ev.map(e => ({ ...e, len: e.len === 'all' ? (c.end - c.start) : e.len }));
   }
   const BASE = new URL('../../', location.href).href;
+  /* the hearing scripts load only when a cue describes itself instead of naming a sound */
+  function descSounds() {
+    if (root.SoundPick || !cues.some(c => c.desc)) return Promise.resolve();
+    return ['labels.js', 'measures.js', 'results.js', 'pick.js'].reduce((p, f) => p.then(() => new Promise(r => {
+      const s = document.createElement('script'); s.src = BASE + 'hear/' + f; s.onload = s.onerror = r; document.head.append(s);
+    })), Promise.resolve());
+  }
   let plan = [], bufs = {}, ctx = null, muted = false, last = null, voices = [];
   function buildPlan() {
     const out = [];
@@ -205,6 +219,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) state.stop(); });
     ready.then(async () => {
       if (!MINI) ui = controls(dur, state);
+      await descSounds();
       buildPlan();
       if (SOUND) {
         try { await load(); } catch (e) {}

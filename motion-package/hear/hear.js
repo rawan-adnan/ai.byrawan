@@ -14,7 +14,7 @@ const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-
 const store = (k, v) => v === undefined ? JSON.parse(localStorage.getItem(k) || '{}') : localStorage.setItem(k, JSON.stringify(v));
 
 /* heard: what the model said on this browser; confirmed: Rawan's choices on this browser. Both start from the shipped file. */
-let heard = Object.assign({}, Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.top).map(([id, r]) => [id, r.top])), store('hear-heard'));
+let heard = Object.assign({}, Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.top).map(([id, r]) => [id, r.top])), store('hear-heard-2'));
 let confirmed = Object.assign({}, Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.confirmed).map(([id, r]) => [id, r.confirmed])), store('hear-confirmed'));
 store('hear-confirmed', confirmed);
 let view = 'todo';
@@ -56,7 +56,7 @@ async function decode(buf, from) {
 async function listen(buf, from) {
   const c = await model(), x = await decode(buf, from);
   const r = await c(x, L.map(l => l.say), { hypothesis_template: '{}' });
-  return r.slice(0, 3).map(o => [bySay[o.label], +o.score.toFixed(3)]);
+  return [...r].sort((a, b) => b.score - a.score).slice(0, 3).map(o => [bySay[o.label], +o.score.toFixed(3)]);
 }
 
 /* ── the list ──────────────────────────────────────────────── */
@@ -111,7 +111,7 @@ $('all').onclick = async () => {
       try {
         const buf = await (await fetch('../' + m.src)).arrayBuffer();
         heard[id] = await listen(buf, m.onset);
-        store('hear-heard', heard);
+        store('hear-heard-2', heard);
       } catch (err) { console.warn(id, err); }
       if (i % 5 === 4 || i === ids.length - 1) draw();
     }
@@ -139,7 +139,7 @@ $('loadf').onchange = async e => {
   try {
     const d = JSON.parse(await f.text());
     for (const [id, r] of Object.entries(d.sounds || {})) { if (r.top && r.top.length) heard[id] = r.top; if (r.confirmed && byKey[r.confirmed]) confirmed[id] = r.confirmed; }
-    store('hear-heard', heard); store('hear-confirmed', confirmed); draw(); say('رجع الملف.');
+    store('hear-heard-2', heard); store('hear-confirmed', confirmed); draw(); say('رجع الملف.');
   } catch (err) { say('هالملف مو ملف تصنيفات.'); }
   e.target.value = '';
 };
