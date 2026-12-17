@@ -1,0 +1,15 @@
+{
+  "name": "motion-package-start-here",
+  "private": true,
+  "description": "Tools the motion package needs: Playwright drives headless Chromium to export templates to MP4.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "list": "node export.mjs --list",
+    "export": "node export.mjs",
+    "test": "bash setup.sh --test"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

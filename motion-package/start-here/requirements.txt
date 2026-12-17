@@ -1,0 +1,7 @@
+# Only needed to REBUILD parts of the package (bash start-here/setup.sh --with-python).
+# Exporting templates does not need Python.
+numpy>=1.26        # templates-v2/build-sound-map.py, dashboard/build-sound-sets.py (sound measurements, with ffmpeg)
+scipy>=1.11        # sounds-claude/generate.py (count-up and morph sounds at any length)
+cairosvg>=2.7      # characters-*/source/png.py and preview.py (SVG → PNG)
+Pillow>=10         # characters-*/source/preview.py
+playwright==1.63.0 # characters-painted/source/bake.py and cast.py (Python side; run: python -m playwright install chromium)
