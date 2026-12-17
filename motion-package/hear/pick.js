@@ -42,7 +42,9 @@
     o = o || {};
     const moment = o.moment || momentOf(desc); if (!moment) return [];
     const fit = new Set(LABELS.filter(l => l.fits.includes(moment)).map(l => l.key));
-    const strength = o.strength || (moment === 'important' ? 'big' : 'mid'), target = LOUD[strength] ?? LOUD.mid;
+    /* how strong a moment is when nobody says: the important word is heavy, small repeated things are soft */
+    const strength = o.strength || ({ important: 'big', letters: 'soft', appear: 'soft', cut: 'soft', draw: 'soft', count: 'soft', shine: 'soft' }[moment] || 'mid');
+    const target = LOUD[strength] ?? LOUD.mid;
     const mine = local(), out = [];
     for (const id of Object.keys(M)) {
       const l = labelOf(id, mine); if (!l) continue;
@@ -53,7 +55,8 @@
       const m = M[id];
       w -= Math.abs(m.rms - target) / 30;                               /* loudness close to the motion's strength */
       if (strength === 'big' && m.bright < 2000) w += .15;              /* a heavy word likes a low sound */
-      if (strength !== 'big' && m.active > 3) w -= .2;                  /* a light moment wants a short sound */
+      if (m.active > 2) w -= .25;                                       /* every moment is short: a long sound needs cutting */
+      if (strength !== 'big' && m.active > 1) w -= .1;                  /* a light moment wants a short sound */
       out.push({ id: +id, w, l, m, moment, target });
     }
     return out.sort((a, b) => b.w - a.w);
