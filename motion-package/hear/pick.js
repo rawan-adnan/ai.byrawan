@@ -16,12 +16,13 @@
 
   function local() { try { return JSON.parse(localStorage.getItem('hear-confirmed') || '{}'); } catch (e) { return {}; } }
 
-  /* what a sound is: Rawan's confirmation first, then what the model heard */
+  /* what a sound is: Rawan's own confirmation first, then Claude's decision, then what the model heard */
   function labelOf(id, mine) {
     mine = mine || local();
     if (mine[id]) return { key: mine[id], sure: true, score: 1 };
     const r = R[id]; if (!r) return null;
     if (r.confirmed) return { key: r.confirmed, sure: true, score: 1 };
+    if (r.chosen) return { key: r.chosen, sure: true, score: .9, by: 'claude' };   /* Claude's decision: hearing + name (decide.py) */
     return r.top && r.top.length ? { key: r.top[0][0], sure: false, score: r.top[0][1], second: r.top[1] } : null;
   }
 
@@ -51,6 +52,10 @@
       let w = 0;
       if (fit.has(l.key)) w = l.sure ? 1 : .4 + .6 * l.score;
       else if (!l.sure && l.second && fit.has(l.second[0])) w = .3 * l.second[1];
+      /* a sound made for this very moment (its own use or motion names say so) fits it whatever its label */
+      const own = R[id] ? [R[id].use, ...(R[id].moves || [])].filter(Boolean).map(momentOf) : [];
+      if (own.includes(moment)) w = Math.max(w, .6) + .4;
+      if (R[id] && (R[id].moves || []).includes(String(desc).trim())) w += 1;   /* made for exactly this motion */
       if (!w) continue;
       const m = M[id];
       w -= Math.abs(m.rms - target) / 30;                               /* loudness close to the motion's strength */

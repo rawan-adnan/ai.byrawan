@@ -17,6 +17,7 @@ const store = (k, v) => v === undefined ? JSON.parse(localStorage.getItem(k) || 
 let heard = Object.assign({}, Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.top).map(([id, r]) => [id, r.top])), store('hear-heard-2'));
 let confirmed = Object.assign({}, Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.confirmed).map(([id, r]) => [id, r.confirmed])), store('hear-confirmed'));
 store('hear-confirmed', confirmed);
+const chosen = Object.fromEntries(Object.entries(SHIP).filter(([, r]) => r.chosen).map(([id, r]) => [id, r.chosen]));
 let view = 'todo';
 
 const sure = s => s >= .5 ? 'أكيد تقريبًا' : s >= .25 ? 'محتمل' : 'مش متأكد';
@@ -61,26 +62,27 @@ async function listen(buf, from) {
 
 /* ── the list ──────────────────────────────────────────────── */
 function options(sel) {
-  return '<option value="">اختار غيره…</option>' + L.map(l => `<option value="${l.key}"${l.key === sel ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
+  return '<option value="">غيّر التصنيف…</option>' + L.map(l => `<option value="${l.key}"${l.key === sel ? ' selected' : ''}>${esc(l.name)}</option>`).join('');
 }
 
 function draw() {
   const ids = Object.keys(M);
   const n = ids.filter(id => confirmed[id]).length;
-  $('count').textContent = `تأكد ${n} من ${ids.length}`;
-  const rows = ids.filter(id => view === 'done' ? confirmed[id] : !confirmed[id])
-    .sort((a, b) => (heard[a] ? heard[a][0][1] : -1) - (heard[b] ? heard[b][0][1] : -1) || a - b);
+  $('count').textContent = `كلود اختار تصنيف ${ids.filter(id => chosen[id]).length} صوت` + (n ? `، وتغيّر منهن ${n}` : '');
+  const rows = ids.filter(id => view === 'done' ? confirmed[id] : !confirmed[id]).sort((a, b) => a - b);
   $('list').innerHTML = rows.map(id => {
     const m = M[id], h = heard[id], c = confirmed[id];
+    const k = chosen[id];
     const gs = c ? `<b>${esc(byKey[c].name)}</b>`
+      : k ? `<b>${esc(byKey[k].name)}</b>${h && h[0][0] !== k ? '<small> · النموذج سمع ' + esc(byKey[h[0][0]].name) + '</small>' : ''}`
       : h ? `<b>${esc(byKey[h[0][0]].name)}</b>، ${sure(h[0][1])}${h[1] ? '، أو ' + esc(byKey[h[1][0]].name) : ''}`
       : 'لسا ما انسمع';
     return `<div class="it${c ? ' done' : ''}" data-id="${id}">
       <button type="button" class="pl" data-play="${id}" aria-label="اسمع ${esc(m.name)}">${PLAY}</button>
       <div><div class="nm">${esc(m.name)}<small>${id}</small></div><div class="gs">${gs}</div></div>
-      <div class="ac">${h && !c ? `<button type="button" class="ok" data-ok="${id}">صح</button>` : ''}
+      <div class="ac">${h && !c && !k ? `<button type="button" class="ok" data-ok="${id}">صح</button>` : ''}
         <select data-pick="${id}" aria-label="تصنيف ${esc(m.name)}">${options(c)}</select></div></div>`;
-  }).join('') || `<p class="none">${view === 'done' ? 'لسا ما تأكد ولا صوت.' : 'كل الأصوات تأكدت.'}</p>`;
+  }).join('') || `<p class="none">${view === 'done' ? 'لسا ما تغيّر ولا تصنيف.' : 'كل التصنيفات تغيّرت يدويًا.'}</p>`;
   if (new URLSearchParams(location.search).has('dump')) { $('dump').hidden = false; $('dump').textContent = JSON.stringify(heard); }
 }
 
@@ -115,7 +117,7 @@ $('all').onclick = async () => {
       } catch (err) { console.warn(id, err); }
       if (i % 5 === 4 || i === ids.length - 1) draw();
     }
-    say('خلص السمع. ابدأ من فوق: الأصوات يلي النموذج مش متأكد منها أول شي.');
+    say('خلص السمع.');
   } catch (err) {
     say('ما قدر يحمّل نموذج السمع. لازم يكون في إنترنت أول مرة.'); console.error(err);
   }
@@ -125,7 +127,7 @@ $('all').onclick = async () => {
 /* the file to keep: everything heard and confirmed, in the shape results.js holds */
 function file() {
   const sounds = {};
-  for (const id of Object.keys(M)) if (heard[id] || confirmed[id]) sounds[id] = { top: heard[id] || [], confirmed: confirmed[id] || null };
+  for (const id of Object.keys(M)) if (heard[id] || confirmed[id] || chosen[id]) sounds[id] = { ...(SHIP[id] || {}), top: heard[id] || [], confirmed: confirmed[id] || null };
   return { model: MODEL, made: new Date().toISOString().slice(0, 10), sounds };
 }
 $('save').onclick = () => {
@@ -138,7 +140,7 @@ $('loadf').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text());
-    for (const [id, r] of Object.entries(d.sounds || {})) { if (r.top && r.top.length) heard[id] = r.top; if (r.confirmed && byKey[r.confirmed]) confirmed[id] = r.confirmed; }
+    for (const [id, r] of Object.entries(d.sounds || {})) { if (r.top && r.top.length) heard[id] = r.top; if (r.chosen && byKey[r.chosen]) chosen[id] = r.chosen; if (r.confirmed && byKey[r.confirmed]) confirmed[id] = r.confirmed; }
     store('hear-heard-2', heard); store('hear-confirmed', confirmed); draw(); say('رجع الملف.');
   } catch (err) { say('هالملف مو ملف تصنيفات.'); }
   e.target.value = '';

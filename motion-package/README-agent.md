@@ -159,7 +159,7 @@ exact error instead of working around them silently.
   owner confirmed, and each file's measurements. Load `hear/labels.js`,
   `measures.js`, `results.js`, `pick.js`, then
   `SoundPick.pick('زر عم ينضغط', { strength: 'mid', len: 0.4 })`.
-  Confirmed labels win; unconfirmed ones are the model's guess. Read
+  Labels were decided by Claude from hearing plus each file name (hear/decide.py); a hand change on the tab wins. Read
   `hear/README.md` first.
 - **One continuity element** through the reel, changing function per
   scene; never repeat one move throughout.

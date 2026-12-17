@@ -52,7 +52,7 @@ window.HEAR_MOMENTS = {
   cut:       { name: 'انتقال مشهد',        words: ['انتقال', 'مشهد', 'cut', 'transition', 'scene'] },
   draw:      { name: 'خط عم ينرسم',        words: ['خط', 'تحت', 'دائرة', 'شطب', 'underline', 'circle', 'strike', 'marker', 'draw'] },
   count:     { name: 'رقم عم يعد',         words: ['عدّاد', 'عداد', 'رقم', 'أرقام', 'يعد', 'عد', 'count', 'bar', 'number'] },
-  page:      { name: 'صفحة عم تنقلب',      words: ['صفحة', 'قلبة', 'تنقلب', 'page', 'flip'] },
+  page:      { name: 'صفحة عم تنقلب',      words: ['صفحة', 'قلبة', 'تنقلب', 'page'] },
   card:      { name: 'كرت عم يتحرك',       words: ['كرت', 'كروت', 'card', 'glass'] },
   shine:     { name: 'لمعة',               words: ['لمعة', 'لمعان', 'sparkle', 'shine', 'shimmer'] },
   reveal:    { name: 'كشف كبير',           words: ['كشف', 'reveal', 'product'] },

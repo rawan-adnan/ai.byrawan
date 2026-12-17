@@ -25,7 +25,7 @@
 .it .pl{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);display:grid;place-items:center}
 .it .pl svg{width:12px;height:12px;fill:var(--ink)}
 .it .nm{font-weight:600}.it .nm small{font-weight:400;color:var(--mut);margin-inline-start:6px}
-.it .gs{color:var(--mut);font-size:15px}.it .gs b{color:var(--ink);font-weight:600}
+.it .gs{color:var(--mut);font-size:15px}.it .gs small{font-size:13px}.it .gs b{color:var(--ink);font-weight:600}
 .it .ac{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 .it select{min-height:38px;border:1px solid var(--ln);border-radius:10px;background:#fff;font:inherit;font-size:15px;padding:0 8px}
 .it .ok{min-height:38px;padding:0 14px;border-radius:10px;background:var(--sel);color:var(--acc);font-weight:600}
@@ -41,7 +41,7 @@
 <div id="app">
   <section class="box">
     <h1>سمع الأصوات</h1>
-    <p>نموذج بيسمع (CLAP) بيسمع كل صوت وبيقول شو بيشبه. بعدها بتسمع الصوت وبتأكد تصنيفه أو بتغيّره، والقوالب بتختار الصوت من هالتصنيفات.</p>
+    <p>كلود سمع كل صوت بنموذج بيسمع (CLAP)، وقارن اللي سمعه باسم الصوت، واختار تصنيفه. القوالب بتختار الصوت من هالتصنيفات. التغيير اختياري: كل صوت إلو قائمة لتغيير تصنيفه.</p>
     <div id="state" role="status"></div>
   </section>
 
@@ -56,12 +56,12 @@
     <div class="row2" style="justify-content:space-between">
       <b id="count"></b>
       <div class="tabs2" id="show" role="group" aria-label="شو بدك تشوف">
-        <button type="button" data-v="todo" aria-pressed="true">لسا بدها تأكيد</button>
-        <button type="button" data-v="done" aria-pressed="false">تأكدت</button>
+        <button type="button" data-v="todo" aria-pressed="true">اختيار كلود</button>
+        <button type="button" data-v="done" aria-pressed="false">اللي تغيّر</button>
       </div>
     </div>
     <div class="row2">
-      <button type="button" class="btn dark" id="all">خلّي كلود يسمع كل الأصوات</button>
+      <button type="button" class="btn dark" id="all">خلّي كلود يسمع من جديد</button>
       <button type="button" class="btn" id="save">نزّل ملف التصنيفات</button>
       <button type="button" class="btn" id="load">رجّع ملف تصنيفات</button>
       <input type="file" id="loadf" accept="application/json,.json" hidden>
@@ -70,10 +70,10 @@
   </section>
   <pre id="dump" hidden></pre>
 </div>
-<script src="labels.js?v=2"></script>
+<script src="labels.js?v=3"></script>
 <script src="measures.js?v=1"></script>
-<script src="results.js?v=2"></script>
-<script src="pick.js?v=2"></script>
-<script type="module" src="hear.js?v=3"></script>
+<script src="results.js?v=3"></script>
+<script src="pick.js?v=3"></script>
+<script type="module" src="hear.js?v=4"></script>
 </body>
 </html>
