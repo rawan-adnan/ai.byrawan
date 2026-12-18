@@ -4,7 +4,7 @@ window.STYLE = {
   id: 'explain', name: 'لوح الشرح',
   fits: 'شرح، خطوات، نصايح، كيف تعمل شي',
   identity: { palette: 'clinic', font: 'readex-pro', caption: 'readex-pro' },
-  background: ['dot-wave'],
+  background: [],
   character: { family: 'characters-blob', width: 300, left: 60, bottom: 110 },
   motion: { word: 'rise-in', key: 'pop-in', box: 'pop-in' },
   marks: { key: 'underline', box: 'box' },
