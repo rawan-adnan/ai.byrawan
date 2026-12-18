@@ -62,6 +62,7 @@
     const s1 = scene(0, T_L1 - .1);
     const h = say(s1, 'hook', HOOK, T_HOOK, .28);
     const keyWord = h.spans[h.spans.length - 1];
+    if (N === 1) { const pill = h.spans[0]; TV2.onTime(t => { const k = Math.min(1, Math.max(0, (t - T_HOOK) / .25)); pill.style.background = `color-mix(in srgb, var(--m-accent) ${k * 100}%, transparent)`; }); }
     if (N === 2) marks.push({ host: s1, kind: 'circle', el: keyWord, at: h.end + .1 }, { host: s1, kind: 'underline', el: h.spans[0], at: h.end + .45 });
 
     /* ── the noisy head ── */
@@ -81,8 +82,8 @@
       else { x = (i % 2 ? 50 : (N === 1 ? 560 : 640)) + (rnd(i, 1) - .3) * 120; y = 560 + Math.floor(i / 2) * 260 + rnd(i, 2) * 60; }
       Object.assign(d.style, { left: x + 'px', top: y + 'px', transform: `rotate(${r}deg)` });
       if (N === 2) { r = (rnd(i, 3) - .5) * 10; Object.assign(d.style, i % 2 ? { left: 30 + rnd(i, 1) * 30 + 'px' } : { left: 'auto', right: 30 + rnd(i, 1) * 30 + 'px' }, { transform: `rotate(${r}deg)` }); }
-      if (N === 1) TV2.cue(Elements.mount(d, 'ui-notice', { start: times[i], text: txt, text2: 'هلق' }), 'إشعار: ' + txt);
-      if (N === 3) TV2.cue(Elements.mount(d, 'ui-message', { start: times[i], text: txt, side: i % 2 ? 'left' : 'right' }), 'فكرة: ' + txt);
+      if (N === 1) TV2.cue(Elements.mount(d, 'ui-notice', { start: times[i], text: txt, text2: 'هلق' }), 'إشعار: ' + txt, { sound: 21, strength: 'soft', why: 'إشعار نازل من فوق' });
+      if (N === 3) TV2.cue(Elements.mount(d, 'ui-message', { start: times[i], text: txt, side: i % 2 ? 'left' : 'right' }), 'فكرة: ' + txt, { sound: 90, strength: 'soft', why: 'فقاعة بتنفتح' });
       if (N === 2) { const sp = document.createElement('span'); d.append(sp); units.push(TV2.cue(Motion.mount(sp, 'pop-in', { text: txt, start: times[i] }), txt, { weight: 'small' })); }
       return { d, x, y, r, i };
     });
