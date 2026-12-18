@@ -152,7 +152,7 @@
       });
       /* the sound comes before the words appear: on purpose, this is the bad version */
       push({ motion: 'pop-in', start: at + .45, impact: at + .48, end: at + .7, label: 'الكلام المقلوب: الصوت قبل ما يطلع (غلط عن قصد)', sound: 27, strength: 'mid', why: 'النتيجة البشعة: صوت بمكان وحركة بمكان' });
-      push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة البشعة بتطلع', sound: 69, strength: 'soft', why: 'شاشة بتنحط' });
+      push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة البشعة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
       /* a hand-drawn cross over it */
       marks.push({ rect: () => ({ x: 250, y: 900, w: 580, h: 560 }), host: host, kind: 'cross', at: at + 2.4, sound: 67, label: 'شطب النتيجة البشعة' });
     }
@@ -199,7 +199,7 @@
         lab.style.opacity = clamp((tt - at - 1.4) / .15);
         lab.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${tt > at + 1.4 ? back((tt - at - 1.4) / .3) : 1.6})`;
       });
-      push({ motion: 'pack-box', start: from + .2, impact: from + .45, end: from + .6, label: 'العلبة بتنزل', sound: 21, strength: 'mid', why: 'نزول' });
+      push({ motion: 'pack-box', start: from + .2, impact: from + .45, end: from + .6, label: 'العلبة بتنزل', desc: 'علبة بتنزل وبتخبط', strength: 'mid' });
       names.forEach((n, k) => push({ motion: 'shrink-away', start: at + k * .16, impact: at + k * .16 + .1, end: at + k * .16 + .5, label: n + ' بتفوت عالعلبة', strength: 'soft' }));
       push({ motion: 'pack-lid', start: at + 1.05, impact: at + 1.3, end: at + 1.35, label: 'العلبة بتتسكّر', sound: 1, strength: 'mid', why: 'كبسة: الغطا بيتسكّر' });
       push({ motion: 'stamp-in', start: at + 1.4, impact: at + 1.6, end: at + 1.7, label: 'ختم «باكج»', weight: 'box', why: 'ختم' });
@@ -219,7 +219,7 @@
         f.style.transform = `translateY(${(1 - out(u / .35)) * 60}px)`;
         im.style.transform = `translateY(${Math.sin(Math.max(0, u) * 3.2) * 6}px)`;
       });
-      push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة الحلوة بتطلع', sound: 69, strength: 'soft', why: 'شاشة بتنحط' });
+      push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة الحلوة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
       marks.push({ rect: () => ({ x: 690, y: 880, w: 150, h: 130 }), host: host, kind: 'check', at: at + 1.7, sound: 68, label: 'صح بخط الإيد' });
     }
 
@@ -229,9 +229,9 @@
       const ty = document.createElement('div'); ty.className = 'cmt-typing'; wrap.append(ty);
       root.TV2.cue(root.Elements.mount(ty, 'ui-typing', { start: at, end: at + 1 }), 'عم ينكتب تعليق', { sounds: [{ t: .05, sound: 9, strength: 'soft', len: .85 }] });
       const msg = document.createElement('div'); msg.className = 'cmt-msg'; wrap.append(msg);
-      root.TV2.cue(root.Elements.mount(msg, 'ui-message', { start: at + 1, text: 'باكج', side: 'right' }), 'التعليق «باكج» بيطلع', { sounds: [{ t: .18, sound: 89, strength: 'mid' }] });
+      root.TV2.cue(root.Elements.mount(msg, 'ui-message', { start: at + 1, text: 'باكج', side: 'right' }), 'التعليق «باكج» بيطلع', { desc: 'فقاعة رسالة بتطلع', strength: 'mid' });
       const ic = document.createElement('div'); ic.className = 'cmt-icon'; wrap.append(ic);
-      root.TV2.cue(root.Elements.mount(ic, 'icon-comment', { start: at - .1 }), 'أيقونة الكومنت', { sounds: [{ t: .5, sound: 89, strength: 'soft' }] });
+      root.TV2.cue(root.Elements.mount(ic, 'icon-comment', { start: at - .1 }), 'أيقونة الكومنت', { desc: 'إشي بيطلع', strength: 'soft' });
     }
 
     /* ── the closing card: one line, the name, the follow button, a heart ── */
@@ -245,7 +245,7 @@
           units.push(root.TV2.cue(root.Motion.mount(sp, 'focus-in', { text: w.w, start: outroAt + .15 + k * .22 }), w.w, { weight: 'small', sound: 4 }));
         });
         const h = document.createElement('div'); h.className = 'outro-heart'; cap.append(h);
-        root.TV2.cue(root.Elements.mount(h, 'icon-heart', { start: outroAt + .2 + words(R.closing).length * .22 - .5 }), 'قلب', { sounds: [{ t: .5, sound: 89, strength: 'soft' }] });
+        root.TV2.cue(root.Elements.mount(h, 'icon-heart', { start: outroAt + .2 + words(R.closing).length * .22 - .5 }), 'قلب', { desc: 'قلب بيطلع', strength: 'soft' });
       }
       const n = document.createElement('div'); n.className = 'outro-name'; col.append(n); const s = document.createElement('span'); n.append(s);
       units.push(root.TV2.cue(root.Motion.mount(s, 'outro-lock', { text: R.handle, text2: R.follow || 'تابعني', start: outroAt + 1.1 }), 'بطاقة الختام: الاسم، زر المتابعة بيطلع وبينكبس'));
