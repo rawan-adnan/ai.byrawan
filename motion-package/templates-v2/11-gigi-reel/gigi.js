@@ -155,7 +155,7 @@
       push({ motion: 'pop-in', start: at + .45, impact: at + .48, end: at + .7, label: 'الكلام المقلوب: الصوت قبل ما يطلع (غلط عن قصد)', sound: 27, strength: 'mid', why: 'النتيجة البشعة: صوت بمكان وحركة بمكان' });
       push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة البشعة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
       /* a hand-drawn cross over it */
-      marks.push({ rect: () => ({ x: 250, y: 740, w: 580, h: 480 }), host: host, kind: 'cross', at: at + 2.4, sound: 67, label: 'شطب النتيجة البشعة' });
+      marks.push({ rect: () => ({ x: 250, y: 740, w: 580, h: 480 }), host: host, kind: 'cross', at: at + 1.9, sound: 67, label: 'شطب النتيجة البشعة' });
     }
 
     /* ── tools: the five names land one after the other ────────────────── */
