@@ -40,7 +40,12 @@
       else out.push({ w, kind: 'word' });
       return m;
     });
-    return out;
+    /* English words in a row stay one piece ("Claude Duet"), or the right-to-left row would swap them */
+    return out.reduce((a, w) => {
+      const p = a[a.length - 1];
+      if (p && p.kind === w.kind && /[A-Za-z0-9]$/.test(p.w) && /^[A-Za-z]/.test(w.w)) p.w += ' ' + w.w; else a.push(w);
+      return a;
+    }, []);
   }
   const lines = R.lines.map(l => ({ ...l, words: words(l.say) }));
 
