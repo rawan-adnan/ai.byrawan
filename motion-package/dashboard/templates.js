@@ -4,7 +4,7 @@
  * القوالب القديمة 01 لـ10 لسا بالمجلد كقطع مشاهد، بس ما عادت بالباكج.
  */
 window.DASH_TEMPLATES = [
-  { n: 1, name: 'حكاية', page: 'templates-v2/11-story/index.html', still: 13.6, use: 'قصص شخصية، «صار معي»، تجربة، درس تعلمته' },
+  { n: 1, name: 'حكاية', page: 'templates-v2/11-story/index.html', still: 13.3, use: 'قصص شخصية، «صار معي»، تجربة، درس تعلمته' },
   { n: 2, name: 'لوح الشرح', page: 'templates-v2/12-explain/index.html', still: 12, use: 'شرح، خطوات، نصايح، كيف تعمل شي' },
   { n: 3, name: 'شاشة AI', page: 'templates-v2/13-screen/index.html', still: 8.6, use: 'تجربة أداة، برومبت، «جرّبتلك»' }
 ];
