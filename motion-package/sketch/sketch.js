@@ -8,7 +8,7 @@
  *  the word), strike (crossed out), arrow (from → to), check (tick), cross (X), bracket (curly side mark).
  *  Where: target (an element inside the stage) or rect {x, y, w, h} in the stage's own pixels. arrow takes from/to
  *  as [x, y] stage pixels or as elements. pad grows the area round the target.
- *  Look: color (default the palette accent), width (stroke, default 6), rough (roughness, default 1.3), seed.
+ *  Look: color (default the palette accent), fill (highlight only, default the palette soft colour, light so the word stays readable), width (stroke, default 6), rough (roughness, default 1.3), seed.
  *  Every frame is a function of t: the same seed draws the same wobble every time, so an export is stable.
  *  The pen moves at an even speed: dur is the time from the first touch to the last.
  */
@@ -65,7 +65,7 @@
   function mount(stage, kind, opts = {}) {
     const k = kinds[kind]; if (!k) throw new Error('Sketch: unknown kind ' + kind);
     const pal = root.Identity && opts.palette ? root.Identity.palettes.find(p => p.id === opts.palette) : null;
-    const o = { pad: k.pad, dur: k.dur, start: 0, color: (pal && pal.accent) || '#776bb5', width: 6, rough: 1.3, seed: 7, size: 80, ...opts };
+    const o = { pad: k.pad, dur: k.dur, start: 0, color: (pal && pal.accent) || '#776bb5', fill: (pal && pal.soft) || '#cfc6f5', width: 6, rough: 1.3, seed: 7, size: 80, ...opts };
     if (o.pad == null) o.pad = k.pad;
     let a = o.rect || (o.target ? box(stage, o.target) : { x: 0, y: 0, w: o.size, h: o.size });
     if (kind === 'arrow') { o.from = pt(stage, o.from || [a.x, a.y]); o.to = pt(stage, o.to || [a.x + a.w, a.y + a.h]); }
