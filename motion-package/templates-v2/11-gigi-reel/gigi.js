@@ -194,9 +194,10 @@
           c.style.transform = `translate(${x * (1 - u)}px, ${y * (1 - u) + 40 * u}px) scale(${1 - .7 * u})`;
         });
         const shut = out((tt - at - 1.05) / .3);
-        lidL.style.transform = `rotate(${-shut * 0}deg)`;
-        lidL.setAttribute('d', `M30 90 L150 130 L${120 + shut * 30} ${60 + shut * 70} L${0 + shut * 30} ${20 + shut * 70}Z`);
-        lidR.setAttribute('d', `M150 130 L270 90 L${300 - shut * 30} ${20 + shut * 70} L${180 - shut * 30} ${60 + shut * 70}Z`);
+        /* the flaps fold from open into the two halves of the top face */
+        const L = (a, b2) => (a + (b2 - a) * shut).toFixed(1);
+        lidL.setAttribute('d', `M30 90 L150 130 L${L(120, 150)} ${L(60, 50)} L${L(0, 90)} ${L(20, 70)}Z`);
+        lidR.setAttribute('d', `M150 130 L270 90 L${L(300, 210)} ${L(20, 70)} L${L(180, 150)} ${L(60, 50)}Z`);
         lab.style.opacity = clamp((tt - at - 1.4) / .15);
         lab.style.transform = `translate(-50%, -50%) rotate(-6deg) scale(${tt > at + 1.4 ? back((tt - at - 1.4) / .3) : 1.6})`;
       });
