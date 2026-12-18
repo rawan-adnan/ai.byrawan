@@ -37,6 +37,7 @@ body.solo #big{width:1080px;height:1920px;aspect-ratio:auto;border-radius:0;font
 </section>
 <section class="pk" aria-label="الخلفيات">
 <div id="g"></div>
+<p class="note" id="warn" hidden>هالمتصفح ما شغّل WebGL، فعم تبيّن صورة ثابتة بنفس الألوان بدل الخلفية الحيّة.</p>
 <p class="note">مبنية على Paper Shaders 0.0.84 (رخصة Apache-2.0). كل فريم بيطلع من الوقت، فالتصدير بيطلع نفسه كل مرة. مش لوب: بتضل تمشي طول الريل.</p>
 </section>
 </div>
@@ -65,6 +66,7 @@ body.solo #big{width:1080px;height:1920px;aspect-ratio:auto;border-radius:0;font
     });
     if (hero) hero.dispose();
     hero = Shader.mount(big, cur, { palette });
+    document.getElementById('warn').hidden = !hero.failed;
     const m = Shader.defs[cur];
     big.style.color = m.text === 'light' ? '#fff' : (Identity.palettes.find(p => p.id === palette) || {}).ink || '#171720';
     say.innerHTML = '';
@@ -75,7 +77,7 @@ body.solo #big{width:1080px;height:1920px;aspect-ratio:auto;border-radius:0;font
   pal.addEventListener('change', () => { palette = pal.value; build(); });
   if (solo) { document.body.classList.add('solo'); const fit = () => big.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; fit(); addEventListener('resize', fit); }
   if (q.has('text')) document.getElementById('bt').textContent = q.get('text');
-  build();
+  Shader.ready.then(build);
   addEventListener('hf-seek', e => tick(e.detail.time));
   if (still === null && !q.has('render') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(); const loop = () => { tick((performance.now() - t0) / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 }
