@@ -23,7 +23,7 @@
   const lines = R.lines.map(l => ({ ...l, words: words(l.say) }));
 
   /* ── timing: a voice (words from tools/captions.py) sets every word; without one, length and pace do ── */
-  const HOLD = { bad: 3.1, tools: 1.2, pack: 2.2, good: 2.4, comment: 2.0 };
+  const HOLD = { bad: 3.1, tools: 1.2, pack: 2.4, good: 2.9, comment: 2.0 };
   const P = S.pace || {}, LEAD = P.lead ?? .4, GAP = P.gap ?? .55, K = P.speed ?? 1;
   const said = Array.isArray(R.words) ? R.words : (R.words && R.words.words) || [];
   const spoken = said.length ? said.slice() : null;
@@ -222,7 +222,7 @@
         im.style.transform = `translateY(${Math.sin(Math.max(0, u) * 3.2) * 6}px)`;
       });
       push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة الحلوة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
-      marks.push({ rect: () => ({ x: 720, y: 760, w: 130, h: 120 }), host: host, kind: 'check', at: at + 1.7, sound: 68, label: 'صح بخط الإيد' });
+      marks.push({ rect: () => ({ x: 760, y: 745, w: 105, h: 105 }), host: host, kind: 'check', at: at + 1.4, sound: 68, label: 'صح بخط الإيد' });
     }
 
     /* ── comment: «باكج» typed under the reel ─────────────────────────── */
