@@ -11,6 +11,7 @@
  *      name: 'حكاية',                    // shown in lists
  *      handle: 'ai.byrawan', follow: 'تابعني',   // the closing card ('' for none)
  *      character: 'characters-girl',     // optional: another character family, or '' for none
+ *      voice: 'voice.mp3',               // optional: the buyer's voice recording, in the template folder. Plays with the reel, and export.mjs mixes it in
  *      words: null,                      // optional: word times from tools/captions.py, [{ w, start, end }], to follow a voice
  *      lines: [
  *        { say: 'كنت مفكرة إنو الـAI *صعب*', mood: 'think' },
@@ -45,7 +46,9 @@
 
   /* ── timing ───────────────────────────────────────────────────────────── */
   const P = S.pace || {}, LEAD = P.lead ?? .4, GAP = P.gap ?? .55, K = P.speed ?? 1;
-  const spoken = Array.isArray(R.words) && R.words.length ? R.words.slice() : null;
+  /* words: the list itself, or the whole words.json that tools/captions.py writes ({ words: [...] }) */
+  const said = Array.isArray(R.words) ? R.words : (R.words && R.words.words) || [];
+  const spoken = said.length ? said.slice() : null;
   let t = LEAD;
   lines.forEach((l, li) => {
     l.words.forEach((w, wi) => {
@@ -162,4 +165,18 @@
       root.Sketch.drive(made);
     }
   });
+
+  /* ── the buyer's voice: follows the reel's clock while it plays (not when rendering, in a silent preview or on a still) ── */
+  const q = location.search;
+  if (R.voice && !/[?&]render\b/.test(q) && !/[?&]t=/.test(q) && !(/[?&]mini\b/.test(q) && !/[?&]sound\b/.test(q))) {
+    const a = new Audio(R.voice); a.preload = 'auto';
+    let last = -1, idle;
+    root.addEventListener('hf-seek', e => {
+      const t = e.detail.time, dt = t - last; last = t;
+      clearTimeout(idle); idle = setTimeout(() => a.pause(), 250);          // the clock stopped: stop the voice too
+      if (!(dt > 0 && dt < .25) || t >= duration) { a.pause(); return; }     // a jump, the start, or the end
+      if (a.paused) { a.currentTime = t; a.play().catch(() => {}); }
+      else if (Math.abs(a.currentTime - t) > .2) a.currentTime = t;
+    });
+  }
 })(window);

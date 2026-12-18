@@ -168,7 +168,22 @@ if (!opt['no-sound']) {
   if (!got) planNote = 'runtime.js changed shape, so its sound plan could not be read: exported without sound';
   else mixed = await mixPlan({ plan: got.plan, lib: got.lib, pkg: PKG, out: wav, from: FROM, seconds: N / FPS });
 }
-if (opt['no-sound'] || planNote) {
+/* a reel template may carry the buyer's own voice (REEL.voice in data.js): lay it over the sounds, at full level */
+const voice = await page.evaluate(() => (window.REEL || {}).voice || '');
+let voiced = '';
+if (voice && !opt['no-sound']) {
+  const vf = path.join(TPL, id, voice);
+  if (!fs.existsSync(vf)) errors.push('voice file not found: ' + voice);
+  else {
+    const base = planNote ? null : wav, both = path.join(tmp, 'voiced.wav');
+    const ins = base ? ['-i', base] : ['-f', 'lavfi', '-t', String(N / FPS), '-i', 'anullsrc=r=48000:cl=stereo'];
+    await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', ...ins, '-ss', String(FROM), '-i', vf,
+      '-filter_complex', `[1:a]aresample=48000,aformat=channel_layouts=stereo,apad[v];[0:a][v]amix=inputs=2:duration=first:normalize=0[a]`,
+      '-map', '[a]', '-t', String(N / FPS), both]);
+    fs.renameSync(both, wav); voiced = voice; planNote = '';
+  }
+}
+if (opt['no-sound'] || (planNote && !voiced)) {
   await run('ffmpeg', ['-y', '-hide_banner', '-loglevel', 'error', '-i', silent, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
     '-shortest', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', OUT]);
 } else {
@@ -176,12 +191,12 @@ if (opt['no-sound'] || planNote) {
     '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT]);
 }
 fs.rmSync(tmp, { recursive: true, force: true });
-report({ mixed, planNote });
+report({ mixed, planNote, voiced });
 await done(errors.length ? 3 : 0);
 
-function report({ still, mixed, planNote }) {
+function report({ still, mixed, planNote, voiced }) {
   console.log(`\n✓ ${path.relative(process.cwd(), OUT) || OUT}`);
-  if (!still) console.log(`  sounds mixed: ${mixed}${planNote ? '  (' + planNote + ')' : ''}`);
+  if (!still) console.log(`  sounds mixed: ${mixed}${planNote ? '  (' + planNote + ')' : ''}${voiced ? '  + voice ' + voiced : ''}`);
   if (errors.length) { console.log(`\n⚠ the page reported ${errors.length} problem(s):`); [...new Set(errors)].slice(0, 12).forEach(e => console.log('  - ' + e)); }
   else console.log('  page: no load or script errors');
   if (!still) console.log('  check it: ffprobe the file, and look at a few frames (e.g. --still 1.5) before calling it done.');
