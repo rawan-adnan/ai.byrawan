@@ -127,9 +127,10 @@
       const who = ['characters-girl/static/01-idle', 'characters-silhouette/static/black/01-stand', 'characters-bun/static/01-smug', 'characters-girl/static/04-excited', 'characters-cat/static/02-side-eye'];
       const im = document.createElement('img'); im.className = 'bad-fig'; scr.append(im);
       who.forEach(w => { new Image().src = '../../' + w + '.svg'; });
-      /* Arabic as broken tools show it: letters cut apart and in reverse order, in a font with no Arabic style */
+      /* Arabic as broken tools show it: letters cut apart and backwards, in a font with no Arabic style */
       const txt = 'كان يا ما كان', cap = document.createElement('div'); cap.className = 'bad-cap'; scr.append(cap);
-      Array.from(txt).reverse().forEach(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0' : ch; cap.append(s); });
+      /* left to right in reading order (so it reads backwards), with a non-joiner after every letter so none of them connect */
+      Array.from(txt).forEach(ch => { const s = document.createElement('span'); s.textContent = ch === ' ' ? '\u00a0\u00a0' : ch + '\u200c'; cap.append(s); });
       const rec = document.createElement('div'); rec.className = 'bad-bar'; f.append(rec);
       rec.innerHTML = '<i class="bad-wave"></i><i class="bad-head"></i><b>صوت</b><b class="bad-mot">حركة</b>';
       let lastWho = -1;
@@ -154,7 +155,7 @@
       push({ motion: 'pop-in', start: at + .45, impact: at + .48, end: at + .7, label: 'الكلام المقلوب: الصوت قبل ما يطلع (غلط عن قصد)', sound: 27, strength: 'mid', why: 'النتيجة البشعة: صوت بمكان وحركة بمكان' });
       push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة البشعة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
       /* a hand-drawn cross over it */
-      marks.push({ rect: () => ({ x: 250, y: 900, w: 580, h: 560 }), host: host, kind: 'cross', at: at + 2.4, sound: 67, label: 'شطب النتيجة البشعة' });
+      marks.push({ rect: () => ({ x: 250, y: 740, w: 580, h: 480 }), host: host, kind: 'cross', at: at + 2.4, sound: 67, label: 'شطب النتيجة البشعة' });
     }
 
     /* ── tools: the five names land one after the other ────────────────── */
@@ -176,15 +177,15 @@
     /* ── pack: the five names go into one package, over the Paper Shaders «metaballs» ── */
     function pack(host, from, at, tl) {
       const glow = document.createElement('div'); glow.className = 'pack-glow'; host.append(glow);
-      if (root.Shader) fx.push(root.Shader.mount(glow, 'metaballs', { palette: p, start: from }));
+      if (root.Shader) fx.push(root.Shader.mount(glow, 'metaballs', { palette: p, colors: [p.soft, '#f4e6d2', p.good], start: from }));
       const names = tl ? tl.words.map(w => w.w) : [];
       const boxEl = document.createElement('div'); boxEl.className = 'pack-box'; host.append(boxEl);
       boxEl.innerHTML = '<svg viewBox="0 0 300 260"><path class="pk-side" d="M30 90 L150 130 L150 250 L30 210Z"/><path class="pk-front" d="M150 130 L270 90 L270 210 L150 250Z"/><path class="pk-lid l" d="M30 90 L150 130 L120 60 L0 20Z"/><path class="pk-lid r" d="M150 130 L270 90 L300 20 L180 60Z"/></svg><span class="pk-label">باكج</span>';
       const lidL = boxEl.querySelector('.l'), lidR = boxEl.querySelector('.r'), lab = boxEl.querySelector('.pk-label');
-      const start = [[-300, -330], [250, -280], [-260, -60], [280, -40], [0, -420]];
+      const start = [[-250, -300], [260, -300], [-300, -70], [300, -70], [0, -190]];
       const chips = names.map((n, k) => { const c = document.createElement('div'); c.className = 'tool mini'; c.textContent = n; host.append(c); return c; });
       root.TV2.onTime(tt => {
-        glow.style.opacity = clamp((tt - from) / .5) * .85;
+        glow.style.opacity = clamp((tt - from) / .5) * .75;
         boxEl.style.opacity = clamp((tt - from - .2) / .3);
         boxEl.style.transform = `translateY(${(1 - out((tt - from - .2) / .4)) * 80}px)`;
         chips.forEach((c, k) => {
@@ -220,18 +221,24 @@
         im.style.transform = `translateY(${Math.sin(Math.max(0, u) * 3.2) * 6}px)`;
       });
       push({ motion: 'clip', start: at, impact: at + .2, end: at + .4, label: 'شاشة النتيجة الحلوة بتطلع', desc: 'شاشة بتنزل', strength: 'soft' });
-      marks.push({ rect: () => ({ x: 690, y: 880, w: 150, h: 130 }), host: host, kind: 'check', at: at + 1.7, sound: 68, label: 'صح بخط الإيد' });
+      marks.push({ rect: () => ({ x: 720, y: 760, w: 130, h: 120 }), host: host, kind: 'check', at: at + 1.7, sound: 68, label: 'صح بخط الإيد' });
     }
 
     /* ── comment: «باكج» typed under the reel ─────────────────────────── */
     function comment(host, at) {
-      const wrap = document.createElement('div'); wrap.className = 'cmt'; host.append(wrap);
-      const ty = document.createElement('div'); ty.className = 'cmt-typing'; wrap.append(ty);
-      root.TV2.cue(root.Elements.mount(ty, 'ui-typing', { start: at, end: at + 1 }), 'عم ينكتب تعليق', { sounds: [{ t: .05, sound: 9, strength: 'soft', len: .85 }] });
-      const msg = document.createElement('div'); msg.className = 'cmt-msg'; wrap.append(msg);
-      root.TV2.cue(root.Elements.mount(msg, 'ui-message', { start: at + 1, text: 'باكج', side: 'right' }), 'التعليق «باكج» بيطلع', { desc: 'فقاعة رسالة بتطلع', strength: 'mid' });
-      const ic = document.createElement('div'); ic.className = 'cmt-icon'; wrap.append(ic);
-      root.TV2.cue(root.Elements.mount(ic, 'icon-comment', { start: at - .1 }), 'أيقونة الكومنت', { desc: 'إشي بيطلع', strength: 'soft' });
+      const card = document.createElement('div'); card.className = 'cmt-card'; host.append(card);
+      card.innerHTML = '<i class="cmt-av"></i><div class="cmt-body"><small>تعليق جديد</small><div class="cmt-text"><span></span><b class="cmt-caret"></b></div></div>';
+      const txt = card.querySelector('.cmt-text span'), caret = card.querySelector('.cmt-caret'), word = 'باكج', T0 = at + .45, PER = .22;
+      root.TV2.onTime(tt => {
+        const u = tt - at;
+        card.style.opacity = clamp(u / .15);
+        card.style.transform = `translateY(${(1 - out(u / .35)) * 50}px) scale(${u > 0 ? .92 + .08 * back(u / .35) : .92})`;
+        const n = Math.max(0, Math.min(word.length, Math.floor((tt - T0) / PER) + 1));
+        txt.textContent = tt < T0 ? '' : word.slice(0, n);
+        caret.style.opacity = Math.floor(tt * 2.5) % 2 ? .15 : 1;
+      });
+      push({ motion: 'comment-card', start: at, impact: at + .18, end: at + .4, label: 'خانة التعليق بتطلع', desc: 'فقاعة رسالة بتطلع', strength: 'soft' });
+      push({ motion: 'comment-type', start: T0, impact: T0, end: T0 + PER * word.length, label: 'عم تنكتب «باكج» حرف حرف', sounds: [{ t: 0, sound: 9, strength: 'soft', len: PER * word.length }], why: 'تايبنج لآخر حرف' });
     }
 
     /* ── the closing card: one line, the name, the follow button, a heart ── */

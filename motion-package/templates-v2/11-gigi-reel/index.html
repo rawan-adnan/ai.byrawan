@@ -8,7 +8,7 @@
 .line-scene.with-scene{--cap-pad:240px 70px 0;--word:80px;--key:132px}
 .scene-box{position:absolute;inset:0;pointer-events:none}
 /* the little screen that shows Gigi's result */
-.clip{position:absolute;left:210px;top:760px;width:660px;height:660px;border-radius:34px;box-sizing:border-box}
+.clip{position:absolute;left:210px;top:700px;width:660px;height:660px;border-radius:34px;box-sizing:border-box}
 .clip-screen{position:absolute;left:26px;right:26px;top:26px;bottom:134px;border-radius:20px;overflow:hidden}
 .clip-bad{background:#2b2b2b;box-shadow:0 18px 50px #0004}
 .clip-bad .clip-screen{background:#fff}
@@ -39,10 +39,12 @@
 .pk-lid{fill:var(--m-soft);stroke:var(--m-ink);stroke-width:5;stroke-linejoin:round}
 .pk-label{position:absolute;left:64%;top:66%;font-family:inherit;font-size:74px;color:var(--m-accent);border:5px solid var(--m-accent);border-radius:14px;padding:0 18px 6px;background:var(--m-paper)}
 /* the comment */
-.cmt{position:absolute;left:170px;right:170px;top:860px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.cmt-icon{width:150px;height:150px;order:-1}
-.cmt-typing{width:260px}
-.cmt-msg{width:640px;margin-top:-150px;font-family:inherit}
+.cmt-card{position:absolute;left:120px;right:120px;top:820px;display:flex;align-items:center;gap:34px;padding:38px 44px;border-radius:44px;background:var(--m-paper);border:5px solid var(--m-ink);box-shadow:10px 12px 0 var(--m-soft);direction:rtl}
+.cmt-av{flex:none;width:120px;height:120px;border-radius:50%;background:var(--m-soft);border:5px solid var(--m-ink)}
+.cmt-body{display:flex;flex-direction:column;gap:6px}
+.cmt-body small{font-family:var(--m-caption-font),serif;font-size:40px;font-weight:700;color:var(--m-accent)}
+.cmt-text{font-family:inherit;font-size:120px;line-height:1.1;color:var(--m-ink);display:flex;align-items:center;gap:10px;min-height:132px}
+.cmt-caret{display:inline-block;width:7px;height:100px;background:var(--m-accent);border-radius:4px}
 /* the closing card */
 .outro-col{display:flex;flex-direction:column;align-items:center;gap:90px;margin-top:-120px}
 .outro-line{--word:84px}
