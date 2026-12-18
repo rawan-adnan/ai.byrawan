@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>الخلفيات الحيّة</title>
+<meta name="claude:search" content="معرض حي لعشر خلفيات بتتنفس للريلز، مبنية على Paper Shaders: تدرّجات ناعمة، حبيبات، فقاعات، رخام، دوامة، أشعة كشف وحلقة دخان. بتختار مجموعة ألوان الهوية وبتكبس على أي خلفية لتشوفها كبيرة مع كلام فوقها.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Beiruti;font-weight:200 900;src:url(../identity/fonts/beiruti/beiruti-arabic-wght-normal.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#24242e;--mut:#666675;--ln:#e6e4e0;--acc:#6a5dab;--sel:#efecfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f7f6f3;color:var(--ink);font:16px/1.5 Beiruti,Tahoma,sans-serif}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;max-width:1360px;margin:auto;gap:20px;padding:20px}
+h1{margin:0;font-size:30px;font-weight:800}
+.st{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;text-align:center;line-height:1.15;font-weight:800;background:var(--sel)}
+#big{aspect-ratio:9/16;border-radius:26px;font-size:clamp(28px,4.4vw,46px);padding:12%}
+#pv{display:flex;flex-direction:column;gap:14px}
+.say{margin:0;color:var(--mut)}.say b{display:block;font-weight:700;font-size:20px;color:var(--ink)}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+select{height:46px;border:1px solid var(--ln);border-radius:12px;background:#fff;padding:0 12px}
+.pk{background:#fff;border-radius:22px;padding:16px 20px 24px}
+#g{display:grid;gap:16px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.c{padding:0;color:var(--mut);text-align:center;display:flex;flex-direction:column;gap:6px}
+.c .st{aspect-ratio:9/16;border-radius:16px;font-size:20px}
+.c[aria-pressed=true] .st{outline:3px solid var(--acc);outline-offset:3px}
+.c span{font-weight:600;color:var(--ink)}
+.note{margin:14px 0 0;color:var(--mut);font-size:14px}
+@media(min-width:900px){#app{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}#pv{position:sticky;top:20px;align-self:start}}
+body.solo{background:#000}body.solo #app{display:block;padding:0;max-width:none}body.solo #pv>*:not(#big),body.solo .pk{display:none}
+body.solo #big{width:1080px;height:1920px;aspect-ratio:auto;border-radius:0;font-size:96px;transform-origin:0 0}
+</style></head><body>
+<div id="app">
+<section id="pv" aria-label="المعاينة">
+<h1>الخلفيات الحيّة</h1>
+<div class="st" id="big"><span id="bt">الفكرة الحلوة بتبلش من هون</span></div>
+<p class="say" id="say"><b>تدرّج حي</b></p>
+<label for="pal">ألوان الهوية<select id="pal"></select></label>
+</section>
+<section class="pk" aria-label="الخلفيات">
+<div id="g"></div>
+<p class="note">مبنية على Paper Shaders 0.0.84 (رخصة Apache-2.0). كل فريم بيطلع من الوقت، فالتصدير بيطلع نفسه كل مرة. مش لوب: بتضل تمشي طول الريل.</p>
+</section>
+</div>
+<script src="../identity/identity.js"></script>
+<script src="vendor/paper-shaders-0.0.84.js"></script>
+<script src="shaders.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search), still = q.has('t') ? +q.get('t') : null, solo = q.get('id');
+  const g = document.getElementById('g'), big = document.getElementById('big'), say = document.getElementById('say'), pal = document.getElementById('pal');
+  const list = Shader.meta();
+  let cur = solo && Shader.defs[solo] ? solo : list[0].id, palette = q.get('palette') || 'rawan', minis = [], hero = null;
+  (Identity.palettes || []).filter(p => !p.dark).forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; pal.append(o); });
+  pal.value = palette;
+  function build() {
+    minis.forEach(m => m.dispose()); minis = [];
+    g.textContent = '';
+    if (!solo) list.forEach(m => {
+      const b = document.createElement('button'); b.className = 'c'; b.type = 'button'; b.setAttribute('aria-pressed', m.id === cur);
+      const s = document.createElement('div'); s.className = 'st'; s.textContent = 'كلام';
+      const n = document.createElement('span'); n.textContent = m.ar;
+      b.append(s, n); g.append(b);
+      b.addEventListener('click', () => { cur = m.id; build(); });
+      minis.push(Shader.mount(s, m.id, { palette }));
+      if (m.text === 'light') s.style.color = '#fff';
+    });
+    if (hero) hero.dispose();
+    hero = Shader.mount(big, cur, { palette });
+    const m = Shader.defs[cur];
+    big.style.color = m.text === 'light' ? '#fff' : (Identity.palettes.find(p => p.id === palette) || {}).ink || '#171720';
+    say.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = m.ar; say.append(b, document.createTextNode(m.use + ' · id: ' + m.id));
+    tick(still ?? 0);
+  }
+  const tick = t => [hero, ...minis].forEach(s => s && s.seek(t));
+  pal.addEventListener('change', () => { palette = pal.value; build(); });
+  if (solo) { document.body.classList.add('solo'); const fit = () => big.style.transform = `scale(${Math.min(innerWidth / 1080, innerHeight / 1920)})`; fit(); addEventListener('resize', fit); }
+  if (q.has('text')) document.getElementById('bt').textContent = q.get('text');
+  build();
+  addEventListener('hf-seek', e => tick(e.detail.time));
+  if (still === null && !q.has('render') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now(); const loop = () => { tick((performance.now() - t0) / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+}
+</script>
+</body></html>

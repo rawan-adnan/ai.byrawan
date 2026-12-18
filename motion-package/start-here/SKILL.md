@@ -53,7 +53,7 @@ description: >-
 
 | المكان | شو فيه |
 |---|---|
-| `dashboard.html` | الداشبورد: تاب لكل مكتبة (القوالب، الحركات، الأصوات، الخلفيات، الانتقالات، الهوية، العناصر، الشخصيات، المعاينة). شرحه بـ`dashboard/README.md` |
+| `dashboard.html` | الداشبورد: تاب لكل مكتبة (القوالب، الحركات، الأصوات، الخلفيات، الخلفيات الحيّة، الانتقالات، الهوية، العناصر، الرسم بالإيد، الشخصيات، المعاينة). شرحه بـ`dashboard/README.md` |
 | `templates-v2/` | القوالب العشرة. كل قالب فولدر `NN-اسم/` فيه `index.html` (التصميم) و`data.js` (كل المحتوى). `runtime.js` ساعة القالب وقواعد الصوت، `sound-map.js` قياسات الأصوات، `README.md` و`بريف-القوالب.md` شرح القوالب وقواعدها |
 | `gallery/motion.js` | مكتبة الحركات (Motion). قائمتها `gallery/motions.json` |
 | `transitions/transitions.js` | الانتقالات والمؤثرات بين المشاهد |
@@ -64,6 +64,10 @@ description: >-
 | `sounds.json` و`sounds/` و`sounds-claude/` | الأصوات الـ123: الملفات وبياناتها. `REGISTRY.md` اسم كل صوت ومصدره ورخصته، `مكتبة-الأصوات.md` وين بينستعمل كل صوت |
 | `hear/` | «سمع الأصوات»: نموذج سمع (CLAP) بيصنّف كل صوت، وصاحبة الباكج بتأكد، و`SoundPick` بيختار صوت من وصف الحركة. شرحه بـ`hear/README.md` |
 | `ملفات-أصوات-الباكج-121.zip` | نفس الأصوات مضغوطة. إذا `sounds/` ناقص فكّه جواته |
+| `shaders/` | 10 خلفيات حيّة بتتنفس (Paper Shaders، Apache-2.0): تدرّجات، حبيبات، فقاعات، رخام، أشعة كشف. `Shader.mount`، شرحها بـ`shaders/README.md` |
+| `sketch/` | 10 علامات بخط الإيد بترسم حالها فوق الكلام (Rough.js، MIT): دايرة، خط تحت، تظليل، سهم، صح وغلط. `Sketch.mount`، شرحها بـ`sketch/README.md` |
+| `skills/emil-kowalski/` | 8 مهارات حركة لكلود (MIT): التوقيت والمنحنيات وترتيب الدخول. اقرأ `skills/README.md` قبل ما تبني حركة جديدة |
+| `tools/` | أدوات إضافية، كل وحدة بتنزل لحالها بـ`bash tools/install.sh`: rembg (قص الشخص)، WhisperX (وقت كل كلمة للكابشن)، earshot (صوت جديد من وصف)، ffmpeg-skill (تعديل التصوير)، anidoodle (رسم يدوي)، ACE-Step (موسيقى). شرحها بـ`tools/README.md` |
 | `start-here/` | هاد السكل: `setup.sh` و`export.mjs` و`lib/sound.mjs` و`package.json` و`requirements.txt` |
 
 الملفات المرجعية الطويلة (اقرأ يلي بتحتاجه بس):

@@ -182,6 +182,8 @@ license on its primary page, and apply Rule zero before any download.
 - Local dialect transcription upgrade: larger Whisper model or the
   Arabic fine-tune, glossary + correction memory, WhisperX (BSD) for
   timing alignment after correction. Hosted/paid ASR stays out.
+  (2026-12-18: the owner asked for it. WhisperX 3.8.6 is now `tools/captions.py`,
+  installed with `bash tools/install.sh whisperx`; see `tools/README.md`.)
 - Text behind/in front of speaker + scene depth: MediaPipe
   (Apache-2.0) + Depth Anything V2 **Small** (Apache-2.0; larger
   variants are non-commercial).

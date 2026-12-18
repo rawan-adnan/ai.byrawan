@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>رسم بخط الإيد</title>
+<meta name="claude:search" content="معرض لعشر علامات مرسومة بخط الإيد بترسم حالها فوق الكلام بالريلز: دايرة حوالين كلمة، خط تحت، تظليل بالقلم، شطب، سهم، صح وغلط. مبنية على Rough.js، وكل علامة بتنرسم بنفس الشكل بكل تصدير.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Beiruti;font-weight:200 900;src:url(../identity/fonts/beiruti/beiruti-arabic-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Playpen;font-weight:100 800;src:url(../identity/fonts/playpen-sans-arabic/playpen-sans-arabic-arabic-wght-normal.woff2) format('woff2')}
+:root{color-scheme:light;--ink:#24242e;--mut:#666675;--ln:#e6e4e0;--acc:#6a5dab;--sel:#efecfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f7f6f3;color:var(--ink);font:16px/1.5 Beiruti,Tahoma,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#app{display:grid;max-width:1360px;margin:auto;gap:20px;padding:20px}
+h1{margin:0;font-size:30px;font-weight:800}
+.st{position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;background:#fcfbf8;font-family:Playpen,Beiruti,sans-serif;font-weight:700;line-height:1.3}
+.st p{margin:0}.st .w{display:inline-block;position:relative}
+#big{aspect-ratio:9/16;border-radius:26px;font-size:clamp(26px,4vw,40px);padding:10%;background:#fcfbf8 linear-gradient(#e7e2fa55 1px,transparent 1px) 0 0/100% 2.2em}
+#pv{display:flex;flex-direction:column;gap:14px}
+.say{margin:0;color:var(--mut)}.say b{display:block;font-weight:700;font-size:20px;color:var(--ink)}
+#re{align-self:start;min-height:44px;padding:0 18px;border-radius:22px;background:var(--acc);color:#fff;font-weight:600}
+.pk{background:#fff;border-radius:22px;padding:16px 20px 24px}
+#g{display:grid;gap:16px 14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.c{display:flex;flex-direction:column;gap:6px;text-align:center;color:var(--mut)}
+.c .st{aspect-ratio:1;border-radius:16px;font-size:24px;border:1px solid var(--ln)}
+.c[aria-pressed=true] .st{outline:3px solid var(--acc);outline-offset:3px}
+.c span{font-weight:600;color:var(--ink)}
+.note{margin:14px 0 0;color:var(--mut);font-size:14px}
+@media(min-width:900px){#app{grid-template-columns:minmax(240px,300px) minmax(0,1fr)}#pv{position:sticky;top:20px;align-self:start}}
+</style></head><body>
+<div id="app">
+<section id="pv" aria-label="المعاينة">
+<h1>رسم بخط الإيد</h1>
+<div class="st" id="big"><p>كلود ما بيعمل الشغل عنك، بيعمل <span class="w" id="bw">الممل</span> عنك</p></div>
+<p class="say" id="say"><b></b></p>
+<button id="re" type="button">ارسمها من جديد</button>
+</section>
+<section class="pk" aria-label="العلامات"><div id="g"></div>
+<p class="note">مبنية على Rough.js 4.6.6 (رخصة MIT). نفس الرقم (seed) بيرسم نفس الرجفة بكل مرة، فالتصدير بيطلع نفسه. القلم بيمشي من اليمين لليسار متل الكتابة.</p>
+</section>
+</div>
+<script src="../identity/identity.js"></script>
+<script src="vendor/rough-4.6.6.js"></script>
+<script src="sketch.js"></script>
+<script>
+{
+  const q = new URLSearchParams(location.search), still = q.has('t') ? +q.get('t') : null;
+  const g = document.getElementById('g'), big = document.getElementById('big'), bw = document.getElementById('bw'), say = document.getElementById('say');
+  let cur = q.get('kind') && Sketch.kinds[q.get('kind')] ? q.get('kind') : 'circle', marks = [], t0 = performance.now();
+  const ids = Object.keys(Sketch.kinds);
+  const opts = (kind, stage, w) => kind === 'arrow' ? { from: [stage.offsetWidth * .82, stage.offsetHeight * .86], to: w, start: .3 }
+    : kind === 'check' || kind === 'cross' ? { rect: { x: stage.offsetWidth / 2 - 28, y: stage.offsetHeight * .7, w: 56, h: 56 }, start: .3, size: 56 }
+    : { target: w, start: .3 };
+  function build() {
+    marks.forEach(m => m.dispose()); marks = []; g.textContent = '';
+    ids.forEach((id, i) => {
+      const k = Sketch.kinds[id];
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'c'; b.setAttribute('aria-pressed', id === cur);
+      const s = document.createElement('div'); s.className = 'st'; const p = document.createElement('p'); const w = document.createElement('span'); w.className = 'w'; w.textContent = 'الممل';
+      p.append('شي ', w); s.append(p);
+      const n = document.createElement('span'); n.textContent = k.ar;
+      b.append(s, n); g.append(b);
+      b.addEventListener('click', () => { cur = id; build(); t0 = performance.now(); });
+      marks.push(Sketch.mount(s, id, { ...opts(id, s, w), width: 4, seed: 3 + i }));
+    });
+    marks.push(Sketch.mount(big, cur, { ...opts(cur, big, bw), width: 7, seed: 11 }));
+    const k = Sketch.kinds[cur]; say.innerHTML = ''; const b = document.createElement('b'); b.textContent = k.ar; say.append(b, document.createTextNode(k.use + ' · ' + cur));
+    tick(still ?? 0);
+  }
+  const tick = t => marks.forEach(m => m.seek(t));
+  document.getElementById('re').addEventListener('click', () => t0 = performance.now());
+  addEventListener('hf-seek', e => tick(e.detail.time));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    build();
+    addEventListener('resize', build);
+    if (still === null && !q.has('render')) { const loop = () => { const t = (performance.now() - t0) / 1000; tick(t % 3.2); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+  });
+}
+</script>
+</body></html>

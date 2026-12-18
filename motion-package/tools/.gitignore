@@ -1,0 +1,4 @@
+# installed by tools/install.sh, never committed
+.venv-*/
+ace-step/
+__pycache__/
