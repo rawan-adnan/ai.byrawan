@@ -23,7 +23,7 @@
   const lines = R.lines.map(l => ({ ...l, words: words(l.say) }));
 
   /* ── timing: a voice (words from tools/captions.py) sets every word; without one, length and pace do ── */
-  const HOLD = { bad: 3.1, tools: .6, pack: 2.2, good: 2.4, comment: 2.0 };
+  const HOLD = { bad: 3.1, tools: 1.2, pack: 2.2, good: 2.4, comment: 2.0 };
   const P = S.pace || {}, LEAD = P.lead ?? .4, GAP = P.gap ?? .55, K = P.speed ?? 1;
   const said = Array.isArray(R.words) ? R.words : (R.words && R.words.words) || [];
   const spoken = said.length ? said.slice() : null;
