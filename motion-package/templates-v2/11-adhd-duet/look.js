@@ -17,7 +17,7 @@
     3: { identity: { palette: 'y2k', font: 'baloo-bhaijaan-2', caption: 'baloo-bhaijaan-2' }, bg: 'aurora', word: 'pop-in', key: 'zoom-in-from-dot' }
   };
   const K = LOOKS[N];
-  const T_HOOK = .3, T_L1 = 3.9, T_L2 = 5.5, LOST = 7.1, DUR = 8.6;
+  const T_HOOK = .3, T_L1 = 3.9, T_L2 = 5.3, LOST = 7.35, DUR = 8.8;
   root.TEMPLATE = { id: 'adhd-look-' + N, name: 'ريل الـADHD: شكل ' + N, duration: DUR, identity: K.identity };
 
   /* the script's words: *x* is a key word; English words in a row stay together (right-to-left order) */
@@ -45,7 +45,7 @@
     stage.classList.add('L' + N);
     const bg = document.createElement('div'); bg.className = 'layer'; stage.append(bg);
     Background.drive([Background.mount(bg, K.bg, me.background)]);
-    const scene = (a, b) => { const s = document.createElement('div'); s.className = 'scene'; stage.append(s); TV2.between(s, a, b); return s; };
+    const scene = (a, b) => { const s = document.createElement('div'); s.className = 'scene'; stage.append(s); TV2.onTime(t => { s.style.display = t >= a && t < b ? '' : 'none'; }); return s; };
 
     /* one sentence, word by word, from time t; returns the spans and the time it ends */
     const say = (host, cls, text, t, step = .3) => {
@@ -63,23 +63,22 @@
     const h = say(s1, 'hook', HOOK, T_HOOK, .28);
     const keyWord = h.spans[h.spans.length - 1];
     if (N === 2) marks.push({ host: s1, kind: 'circle', el: keyWord, at: h.end + .1 }, { host: s1, kind: 'underline', el: h.spans[0], at: h.end + .45 });
-    if (N === 1) marks.push({ host: s1, kind: 'underline', el: keyWord, at: h.end + .1 });
 
     /* ── the noisy head ── */
     const s2 = scene(T_L1 - .1, 1e9);
     const top1 = say(s2, 'top', L1, T_L1, .26);
-    TV2.between(top1.box, T_L1, T_L2 - .05);
-    const top2 = say(s2, 'top', L2, T_L2, .24);
-    TV2.between(top2.box, T_L2 - .05, 1e9);
+    TV2.onTime(t => { top1.box.style.display = t < T_L2 - .05 ? '' : 'none'; });
+    const top2 = say(s2, 'top', L2, T_L2, .2);
+    TV2.onTime(t => { top2.box.style.display = t >= T_L2 - .05 ? '' : 'none'; });
 
     /* ideas arrive faster and faster */
     const times = IDEAS.map((_, i) => T_L1 + .35 + 3.0 * (1 - Math.pow(1 - i / IDEAS.length, 1.6)));
     const rnd = (i, k) => { const x = Math.sin((i + 1) * 12.9898 * k) * 43758.5453; return x - Math.floor(x); };
     const ideas = IDEAS.map((txt, i) => {
       const d = document.createElement('div'); d.className = 'idea'; s2.append(d);
-      let x, y, r = (rnd(i, 3) - .5) * 16;
+      let x, y, r = (rnd(i, 3) - .5) * 26;
       if (N === 3) { x = 0; y = 0; }
-      else { x = (i % 2 ? 50 : (N === 1 ? 560 : 640)) + rnd(i, 1) * 70; y = 560 + Math.floor(i / 2) * 260 + rnd(i, 2) * 60; }
+      else { x = (i % 2 ? 50 : (N === 1 ? 560 : 640)) + (rnd(i, 1) - .3) * 120; y = 560 + Math.floor(i / 2) * 260 + rnd(i, 2) * 60; }
       Object.assign(d.style, { left: x + 'px', top: y + 'px', transform: `rotate(${r}deg)` });
       if (N === 1) TV2.cue(Elements.mount(d, 'ui-notice', { start: times[i], text: txt, text2: 'هلق' }), 'إشعار: ' + txt);
       if (N === 3) TV2.cue(Elements.mount(d, 'ui-message', { start: times[i], text: txt, side: i % 2 ? 'left' : 'right' }), 'فكرة: ' + txt);
