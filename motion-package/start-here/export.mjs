@@ -89,7 +89,9 @@ let chromium;
 try { ({ chromium } = createRequire(path.join(HERE, 'package.json'))('playwright')); }
 catch (e) { console.error('Playwright is not installed here. Run: bash start-here/setup.sh'); process.exit(2); }
 
-const launch = { headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--font-render-hinting=none'] };
+const launch = { headless: true, args: ['--autoplay-policy=no-user-gesture-required', '--font-render-hinting=none',
+  /* WebGL on the CPU, so the live backgrounds (shaders/) render the same on any machine, with or without a graphics card */
+  '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
 if (process.env.CHROME_PATH) launch.executablePath = process.env.CHROME_PATH;
 let browser;
 try { browser = await chromium.launch(launch); }
