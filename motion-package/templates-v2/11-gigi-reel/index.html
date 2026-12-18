@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ريل جيجي</title>
+<link rel="stylesheet" href="../../identity/fonts.css"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../reel.css?v=2">
+<style>
+#stage{--cap-y:flex-start;--cap-pad:380px 80px 0;--word:96px;--key:165px;--outro:120px}
+/* a line with a scene: the words sit higher and a little smaller, the middle is the scene's */
+.line-scene.with-scene{--cap-pad:240px 70px 0;--word:80px;--key:132px}
+.scene-box{position:absolute;inset:0;pointer-events:none}
+/* the little screen that shows Gigi's result */
+.clip{position:absolute;left:210px;top:760px;width:660px;height:660px;border-radius:34px;box-sizing:border-box}
+.clip-screen{position:absolute;left:26px;right:26px;top:26px;bottom:134px;border-radius:20px;overflow:hidden}
+.clip-bad{background:#2b2b2b;box-shadow:0 18px 50px #0004}
+.clip-bad .clip-screen{background:#fff}
+.bad-fig{position:absolute;left:50%;bottom:-10px;width:300px;margin-left:-150px;transform-origin:50% 100%}
+.bad-cap{position:absolute;left:0;right:0;top:40px;text-align:center;direction:ltr;unicode-bidi:bidi-override;font:700 64px "Times New Roman",Times,serif;color:#e00000;text-shadow:3px 3px 0 #ffeb00}
+.bad-cap span{display:inline-block}
+.bad-bar{position:absolute;left:26px;right:26px;bottom:24px;height:86px;border-radius:12px;background:#1b1b1b;overflow:hidden}
+.bad-bar b{position:absolute;font:700 22px "Times New Roman",serif;color:#ddd;padding:3px 10px;border-radius:6px}
+.bad-bar b:first-of-type{top:8px;right:20px;background:#3a6}
+.bad-bar .bad-mot{bottom:8px;right:40px;background:#c63}
+.bad-wave{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#555 0 3px,transparent 3px 9px);opacity:.5}
+.bad-head{position:absolute;top:0;bottom:0;width:4px;background:#ff3b30}
+.clip-good{background:var(--m-ink);box-shadow:0 18px 50px #2e1d1233}
+.clip-good .clip-screen{background:var(--m-paper);bottom:26px}
+.good-fig{position:absolute;left:50%;bottom:-6px;width:330px;margin-left:-165px}
+.good-cap{position:absolute;left:0;right:0;top:46px;text-align:center;font-family:inherit;font-size:92px;color:var(--m-accent)}
+/* the tool names */
+.tool-col{position:absolute;left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.tool{direction:ltr;font-family:var(--m-caption-font),serif;font-weight:700;font-size:104px;line-height:1;padding:18px 46px 26px;border-radius:999px;background:var(--m-paper);color:var(--m-ink);border:5px solid var(--m-ink);box-shadow:8px 10px 0 var(--m-soft)}
+.tool-col .tool:nth-child(odd){color:var(--m-accent)}
+.tool.mini{position:absolute;left:50%;top:1060px;translate:-50% -50%;font-size:64px;padding:10px 30px 16px;border-width:4px;white-space:nowrap}
+/* the package */
+.pack-glow{position:absolute;left:90px;top:620px;width:900px;height:900px;border-radius:50%;overflow:hidden;isolation:isolate;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+.pack-box{position:absolute;left:340px;top:950px;width:400px}
+.pack-box svg{width:100%;display:block;overflow:visible}
+.pk-side{fill:var(--m-soft);stroke:var(--m-ink);stroke-width:5;stroke-linejoin:round}
+.pk-front{fill:var(--m-paper);stroke:var(--m-ink);stroke-width:5;stroke-linejoin:round}
+.pk-lid{fill:var(--m-soft);stroke:var(--m-ink);stroke-width:5;stroke-linejoin:round}
+.pk-label{position:absolute;left:64%;top:66%;font-family:inherit;font-size:74px;color:var(--m-accent);border:5px solid var(--m-accent);border-radius:14px;padding:0 18px 6px;background:var(--m-paper)}
+/* the comment */
+.cmt{position:absolute;left:170px;right:170px;top:860px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.cmt-icon{width:150px;height:150px;order:-1}
+.cmt-typing{width:260px}
+.cmt-msg{width:640px;margin-top:-150px;font-family:inherit}
+/* the closing card */
+.outro-col{display:flex;flex-direction:column;align-items:center;gap:90px;margin-top:-120px}
+.outro-line{--word:84px}
+.outro-heart{width:120px;height:120px;align-self:center}
+</style></head><body>
+<div id="stage" data-composition-id="main" data-no-timeline data-start="0" data-width="1080" data-height="1920"></div>
+<script src="style.js"></script><script src="data.js"></script>
+<script src="../../identity/identity.js"></script><script src="../../gallery/motion.js"></script>
+<script src="../../backgrounds/backgrounds.js"></script><script src="../../transitions/transitions.js"></script>
+<script src="../../elements/elements.js"></script>
+<script src="../../sketch/vendor/rough-4.6.6.js"></script><script src="../../sketch/sketch.js"></script>
+<script src="../../shaders/vendor/paper-shaders-0.0.84.js"></script><script src="../../shaders/shaders.js"></script>
+<script src="../sound-map.js?v=6"></script><script src="../runtime.js?v=10"></script>
+<script src="gigi.js"></script>
+</body></html>
