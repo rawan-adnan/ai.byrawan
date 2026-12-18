@@ -44,7 +44,7 @@ body.solo #big{width:1080px;height:1920px;aspect-ratio:auto;border-radius:0;font
 <script>addEventListener('error', e => { const w = document.getElementById('warn'); if (w) { w.hidden = false; w.textContent = 'خطأ: ' + e.message; } });</script>
 <script src="../identity/identity.js"></script>
 <script src="vendor/paper-shaders-0.0.84.js"></script>
-<script src="shaders.js"></script>
+<script src="shaders.js?v=2"></script>
 <script>
 {
   const q = new URLSearchParams(location.search), still = q.has('t') ? +q.get('t') : null, solo = q.get('id');

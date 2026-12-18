@@ -6,11 +6,11 @@
     { id: 'motions', name: 'الحركات', src: 'gallery/index.html' },
     { id: 'sounds', name: 'الأصوات', src: 'dashboard/sounds.html' },
     { id: 'backgrounds', name: 'الخلفيات', src: 'backgrounds/index.html' },
-    { id: 'live', name: 'خلفيات حيّة', src: 'shaders/index.html?v=1' },
+    { id: 'live', name: 'خلفيات حيّة', src: 'shaders/index.html?v=2' },
     { id: 'transitions', name: 'الانتقالات', src: 'transitions/index.html' },
     { id: 'identity', name: 'الهوية', src: 'identity/index.html' },
     { id: 'elements', name: 'العناصر', src: 'elements/index.html' },
-    { id: 'sketch', name: 'رسم بالإيد', src: 'sketch/index.html?v=1' },
+    { id: 'sketch', name: 'رسم بالإيد', src: 'sketch/index.html?v=2' },
     { id: 'characters', name: 'الشخصيات', src: 'characters-gallery.html' },
     { id: 'preview', name: 'المعاينة', src: 'dashboard/preview.html?v=7' },
     { id: 'hear', name: 'سمع الأصوات', src: 'hear/index.html?v=5' }
