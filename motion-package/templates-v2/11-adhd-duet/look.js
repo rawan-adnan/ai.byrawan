@@ -80,6 +80,7 @@
       if (N === 3) { x = 0; y = 0; }
       else { x = (i % 2 ? 50 : (N === 1 ? 560 : 640)) + (rnd(i, 1) - .3) * 120; y = 560 + Math.floor(i / 2) * 260 + rnd(i, 2) * 60; }
       Object.assign(d.style, { left: x + 'px', top: y + 'px', transform: `rotate(${r}deg)` });
+      if (N === 2) { r = (rnd(i, 3) - .5) * 10; Object.assign(d.style, i % 2 ? { left: 30 + rnd(i, 1) * 30 + 'px' } : { left: 'auto', right: 30 + rnd(i, 1) * 30 + 'px' }, { transform: `rotate(${r}deg)` }); }
       if (N === 1) TV2.cue(Elements.mount(d, 'ui-notice', { start: times[i], text: txt, text2: 'هلق' }), 'إشعار: ' + txt);
       if (N === 3) TV2.cue(Elements.mount(d, 'ui-message', { start: times[i], text: txt, side: i % 2 ? 'left' : 'right' }), 'فكرة: ' + txt);
       if (N === 2) { const sp = document.createElement('span'); d.append(sp); units.push(TV2.cue(Motion.mount(sp, 'pop-in', { text: txt, start: times[i] }), txt, { weight: 'small' })); }
@@ -107,7 +108,7 @@
       Object.assign(o.d.style, { left: x + 'px', top: y + 'px', opacity: Math.max(0, 1 - lost * 1.4) });
     }));
     /* look 2: a pen arrow from the head to each idea, and at the end every idea gets struck out */
-    if (N === 2) marks.push({ host: s2, kind: 'circle', rect: { x: 400, y: 1010, w: 280, h: 300 }, at: T_L1 + .1 });
+    if (N === 2) marks.push({ host: s2, kind: 'circle', rect: { x: 450, y: 1040, w: 180, h: 230 }, at: T_L1 + .1 });
     if (N === 2) ideas.forEach(o => {
       marks.push({ host: s2, kind: 'arrow', from: [540, 1160], el: o.d, at: times[o.i] - .05 });
       marks.push({ host: s2, kind: 'strike', el: o.d, at: LOST + o.i * .08 });
@@ -129,7 +130,7 @@
       if (m.kind === 'arrow') {
         const g = ghost(m.el), gx = parseFloat(g.style.left), gy = parseFloat(g.style.top), gw = parseFloat(g.style.width), gh = parseFloat(g.style.height);
         const to = [gx + gw / 2 < 540 ? gx + gw + 18 : gx - 18, gy + gh / 2], dx = to[0] - m.from[0], dy = to[1] - m.from[1], l = Math.hypot(dx, dy);
-        Object.assign(o, { from: [m.from[0] + dx / l * 175, m.from[1] + dy / l * 175], to, dur: .35 });
+        Object.assign(o, { from: [m.from[0] + dx / l * 135, m.from[1] + dy / l * 135], to, dur: .35 });
       }
       else if (m.rect) o.rect = m.rect;
       else o.target = ghost(m.el);
