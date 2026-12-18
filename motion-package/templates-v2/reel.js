@@ -155,7 +155,10 @@
     if (trs.length) root.Transition.drive(trs);
     /* hand-drawn marks need the words laid out first */
     if (marks.length && root.Sketch) {
-      const made = marks.map(m => { const s = root.Sketch.mount(m.host, m.kind, { target: m.el, start: m.at, color: p.accent, fill: p.soft }); root.TV2.cues.push({ motion: m.kind === 'box' ? 'sketch-box' : 'underline', start: m.at, impact: m.at + .1, end: m.at + .5, label: 'خط إيد حوالين الكلمة', sound: 68, strength: 'soft', why: 'قلم بيرسم حوالين الكلمة' }); return s; });
+      /* measure the word where it rests, not where its entrance animation has it now (offsets ignore transforms) */
+      const ghost = el => { let x = 0, y = 0, n = el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+        const g = document.createElement('div'); g.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px;visibility:hidden;pointer-events:none`; stage.append(g); return g; };
+      const made = marks.map(m => { const s = root.Sketch.mount(m.host, m.kind, { target: ghost(m.el), start: m.at, color: p.accent, fill: p.soft }); root.TV2.cues.push({ motion: m.kind === 'box' ? 'sketch-box' : 'underline', start: m.at, impact: m.at + .1, end: m.at + .5, label: 'خط إيد حوالين الكلمة', sound: 68, strength: 'soft', why: 'قلم بيرسم حوالين الكلمة' }); return s; });
       root.Sketch.drive(made);
     }
   });
