@@ -14,7 +14,7 @@
   const LOOKS = {
     1: { identity: { palette: 'ocean', font: 'alexandria', caption: 'ibm-plex-sans-arabic' }, bg: 'dot-wave', word: 'rise-in', key: 'pop-in' },
     2: { identity: { palette: 'newspaper', font: 'playpen-sans-arabic', caption: 'playpen-sans-arabic' }, bg: 'notebook-grid', word: 'rise-in', key: 'drop-in' },
-    3: { identity: { palette: 'y2k', font: 'baloo-bhaijaan-2', caption: 'baloo-bhaijaan-2' }, bg: 'aurora', word: 'pop-in', key: 'zoom-in-from-dot' }
+    3: { identity: { palette: 'y2k', font: 'baloo-bhaijaan-2', caption: 'baloo-bhaijaan-2' }, bg: 'glass-drops', word: 'pop-in', key: 'zoom-in-from-dot' }
   };
   const K = LOOKS[N];
   const T_HOOK = .3, T_L1 = 3.9, T_L2 = 5.3, LOST = 7.35, DUR = 8.8;
@@ -35,7 +35,7 @@
 .L1 .idea{width:430px}
 .L2 .idea{font-family:var(--m-caption-font),sans-serif;font-weight:700;font-size:52px;color:var(--m-ink);white-space:nowrap}
 .L3 .idea{width:380px}
-#fig{position:absolute;left:290px;top:930px;width:500px;z-index:3;transform-origin:50% 100%}
+#fig{position:absolute;left:330px;top:1010px;width:420px;z-index:3;transform-origin:50% 100%}
 .L1 .hook .first{display:inline-block;padding:.05em .45em .12em;border-radius:999px;background:var(--m-accent);color:var(--m-on)}
 `;
   document.head.append(css);
