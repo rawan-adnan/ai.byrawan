@@ -13,7 +13,7 @@
   const IDEAS = ['ردّي على ريم', 'فكرة ريل جديدة!', 'موعد الدكتور؟', 'اشتري حليب', 'كمّلي الباكج', 'شو اسم الفيلم؟', 'اتصلي بماما', 'فكرة تانية!', 'الفاتورة!'];
   const LOOKS = {
     1: { identity: { palette: 'ocean', font: 'alexandria', caption: 'ibm-plex-sans-arabic' }, bg: 'dot-wave', word: 'rise-in', key: 'pop-in' },
-    2: { identity: { palette: 'newspaper', font: 'playpen-sans-arabic', caption: 'playpen-sans-arabic' }, bg: 'notebook-grid', word: 'type-in', key: 'type-in' },
+    2: { identity: { palette: 'newspaper', font: 'playpen-sans-arabic', caption: 'playpen-sans-arabic' }, bg: 'notebook-grid', word: 'rise-in', key: 'drop-in' },
     3: { identity: { palette: 'y2k', font: 'baloo-bhaijaan-2', caption: 'baloo-bhaijaan-2' }, bg: 'aurora', word: 'pop-in', key: 'zoom-in-from-dot' }
   };
   const K = LOOKS[N];
@@ -82,7 +82,7 @@
       Object.assign(d.style, { left: x + 'px', top: y + 'px', transform: `rotate(${r}deg)` });
       if (N === 1) TV2.cue(Elements.mount(d, 'ui-notice', { start: times[i], text: txt, text2: 'هلق' }), 'إشعار: ' + txt);
       if (N === 3) TV2.cue(Elements.mount(d, 'ui-message', { start: times[i], text: txt, side: i % 2 ? 'left' : 'right' }), 'فكرة: ' + txt);
-      if (N === 2) { const sp = document.createElement('span'); d.append(sp); units.push(TV2.cue(Motion.mount(sp, 'type-in', { text: txt, start: times[i] }), txt, { weight: 'small' })); }
+      if (N === 2) { const sp = document.createElement('span'); d.append(sp); units.push(TV2.cue(Motion.mount(sp, 'pop-in', { text: txt, start: times[i] }), txt, { weight: 'small' })); }
       return { d, x, y, r, i };
     });
 
