@@ -254,7 +254,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       { const left=SC_DUR[si]-lt, bo=si<12?clamp((.15-left)/.15):0, bi=si>0?clamp(1-lt/.13):0, b=Math.max(bo,bi);
         svg.style.filter = b? `blur(${(b*8).toFixed(2)}px)` : ''; svg.style.opacity = (1-Math.max(bo*.9,bi*.6)).toFixed(3); }
       /* the Claude Duet logo (identity/claude-duet-logo.png): inside the empty bubble on the hook, then a badge on the bubble when she says «فبـClaude Duet» */
-      { const L = si===0 ? {x:560,y:762,s:200,at:.3} : si===3 ? {x:812,y:600,s:150,at:.15} : null;
+      { const L = si===0 ? {x:560,y:822,s:220,at:.3} : si===3 ? {x:822,y:640,s:150,at:.15} : si===4 ? {x:850,y:650,s:150,at:-1} : null;
         duet.style.display = L ? '' : 'none';
         if (L) { const a=pop(lt,L.at,.45); Object.assign(duet.style,{ left:(L.x-L.s/2)+'px', top:(L.y-L.s/2+Math.sin(lt*2.4)*6).toFixed(1)+'px', width:L.s+'px', height:L.s+'px',
           transform:`scale(${a.toFixed(3)}) rotate(${(Math.sin(lt*1.9)*3).toFixed(2)}deg)`, opacity:(clamp((lt-L.at)/.12)*(svg.style.opacity===''?1:+svg.style.opacity)).toFixed(2), filter:svg.style.filter||'' }); } }
