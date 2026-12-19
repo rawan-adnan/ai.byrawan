@@ -214,6 +214,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
 #art{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
 .cap{position:absolute;right:70px;left:70px;top:280px;font-family:'beiruti',sans-serif;font-weight:800;color:${INK};font-size:72px;line-height:1.18;z-index:5}
 .cap .k{color:${INK};background:linear-gradient(transparent 58%, rgba(229,173,69,.75) 58%, rgba(229,173,69,.75) 90%, transparent 90%);padding:0 .08em}
+#duet{position:absolute;z-index:3;pointer-events:none;background:center/contain no-repeat url(../../identity/claude-duet-logo.png)}
 #outro{position:absolute;left:0;right:0;top:0;height:1920px;z-index:4;pointer-events:none}
 #outro .ph{position:absolute;left:50%;top:640px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:center/cover url(../../identity/rawan-avatar.png);box-shadow:0 0 0 12px ${AMBER},0 0 0 18px ${INK}}
 #outro .hd{position:absolute;left:0;right:0;top:1080px;text-align:center;direction:ltr;font-family:'beiruti',sans-serif;font-weight:800;font-size:76px;color:${INK}}
@@ -232,6 +233,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     const caps=LINES.map((s,i)=>{ const c=document.createElement('div'); c.className='cap'; CaptionLayout.render(c,s); stage.append(c); return c; });
     /* the closing card: her official photo (identity/rawan-avatar.png), the handle and «تابعني» that gets pressed */
     const oc=document.createElement('div'); oc.id='outro'; oc.innerHTML=`<div class="ph"></div><div class="hd">${root.REEL.handle||'ai.byrawan'}</div><div class="bt"><span class="ic"><i></i><i style="rotate:90deg"></i><svg viewBox="0 0 100 80"><path d="M6 42 L36 72 L94 8" fill="none" stroke="${AMBER}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><span>${root.REEL.follow||'تابعني'}</span></div>`; stage.append(oc);
+    const duet=document.createElement('div'); duet.id='duet'; stage.append(duet);
     const ph=oc.querySelector('.ph'), hd=oc.querySelector('.hd'), bt=oc.querySelector('.bt'), plus=[...oc.querySelectorAll('.ic i')], tick=oc.querySelector('.ic path');
     const PRESS=[1.35,1.62];
     TV2.onTime(t=>{ const lt=t-SC_START[12]; oc.style.display=lt>=0?'':'none'; if(lt<0) return;
@@ -251,6 +253,11 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       /* scene seams: the drawing blurs out in the last 0.15 s and sharpens in the first 0.13 s; the paper never cuts */
       { const left=SC_DUR[si]-lt, bo=si<12?clamp((.15-left)/.15):0, bi=si>0?clamp(1-lt/.13):0, b=Math.max(bo,bi);
         svg.style.filter = b? `blur(${(b*8).toFixed(2)}px)` : ''; svg.style.opacity = (1-Math.max(bo*.9,bi*.6)).toFixed(3); }
+      /* the Claude Duet logo (identity/claude-duet-logo.png): inside the empty bubble on the hook, then a badge on the bubble when she says «فبـClaude Duet» */
+      { const L = si===0 ? {x:560,y:762,s:200,at:.3} : si===3 ? {x:812,y:600,s:150,at:.15} : null;
+        duet.style.display = L ? '' : 'none';
+        if (L) { const a=pop(lt,L.at,.45); Object.assign(duet.style,{ left:(L.x-L.s/2)+'px', top:(L.y-L.s/2+Math.sin(lt*2.4)*6).toFixed(1)+'px', width:L.s+'px', height:L.s+'px',
+          transform:`scale(${a.toFixed(3)}) rotate(${(Math.sin(lt*1.9)*3).toFixed(2)}deg)`, opacity:(clamp((lt-L.at)/.12)*(svg.style.opacity===''?1:+svg.style.opacity)).toFixed(2), filter:svg.style.filter||'' }); } }
       const key=si+':'+Math.round(t*30); if(key===lastKey) return; lastKey=key;
       seed = 11 + si*101 + Math.floor(t*12)*7;          /* the lines boil 12 times a second, like hand-drawn animation */
       svg.innerHTML = SCENES[si](lt,u);
@@ -267,7 +274,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     /* sounds, all from the package's sound map */
     /* the words arrive silently, per the package's rule that ordinary words make no sound */
     const S=(at,sound,label,why)=>TV2.cues.push({motion:'pop-in',start:at,impact:at+.06,end:at+.3,label,sound,strength:'soft',why});
-    S(SC_START[0]+.15,89,'الفقاعة بتطلع','فقاعة رسالة بتنفتح');
+    S(SC_START[0]+.15,89,'الفقاعة بتطلع','فقاعة رسالة بتنفتح'); S(SC_START[0]+.32,111,'لوغو Claude Duet بيطلع جوا الفقاعة','لمعة صغيرة');
     [0,1,2].forEach(i=>S(SC_START[1]+.2+i*.55,4,'فكرة بتطلع','فكرة صغيرة'));
     [0,1,2,3].forEach(i=>S(SC_START[2]+i*.28,4,'فكرة بتطلع','فكرة صغيرة'));
     S(SC_START[2]+1.3,28,'فكرة بتضيع','الفكرة بتوقع');
