@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخلفيات</title>
+<!-- تاب الخلفيات بالداشبورد: معرض الخلفيات المتحركة (backgrounds/) والخلفيات الحيّة (shaders/) بمكان واحد. -->
+<style>
+:root{color-scheme:light;--ink:#24242e;--mut:#666675;--ln:#e6e4e0;--acc:#6a5dab;--sel:#efecfa;--bg:#f7f6f3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.45 beiruti,Tahoma,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kinds{flex:none;display:flex;gap:4px;padding:10px 20px 0}
+.kinds button{min-height:42px;padding:0 14px;border-radius:10px;color:var(--mut)}
+.kinds [aria-pressed=true]{background:var(--sel);color:var(--acc);font-weight:600}
+.frames{flex:1;min-height:0;position:relative}
+.frames iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+.frames iframe[hidden]{display:none}
+</style></head><body>
+<div class="kinds" role="group" aria-label="نوع الخلفية">
+  <button type="button" data-k="moving" aria-pressed="true">متحركة</button>
+  <button type="button" data-k="live" aria-pressed="false">حيّة</button>
+</div>
+<div class="frames" id="frames"></div>
+<script>
+{
+  const SRC = { moving: '../backgrounds/index.html', live: '../shaders/index.html?v=2' }, frame = {};
+  const show = k => {
+    if (!SRC[k]) k = 'moving';
+    document.querySelectorAll('.kinds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+    if (!frame[k]) { const f = document.createElement('iframe'); f.src = SRC[k]; f.title = k === 'live' ? 'خلفيات حيّة' : 'خلفيات متحركة'; document.getElementById('frames').append(f); frame[k] = f; }
+    Object.keys(frame).forEach(x => frame[x].hidden = x !== k);
+  };
+  document.querySelectorAll('.kinds button').forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
+  show(new URLSearchParams(location.search).get('kind') || 'moving');
+}
+</script>
+</body></html>
