@@ -79,10 +79,12 @@
     const st = (t, k, o = {}) => ({ stroke: INK, strokeWidth: 9, roughness: 1, bowing: .8, seed: 1 + Math.floor(t * 8) * 13 + k, ...o });
 
     /* two-bone reach: from the joint to the target, the middle joint bends outward */
-    function ik(S, T, a, b, side) {
+    function ik(S, T, a, b, dir) {
+      /* two answers exist; keep the one whose middle joint points away from the body (dir -1 left, +1 right) */
       let dx = T[0] - S[0], dy = T[1] - S[1], d = Math.hypot(dx, dy); d = clamp(d, 1, a + b - 1);
-      const base = Math.atan2(dy, dx), off = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1)) * side;
-      return [S[0] + a * Math.cos(base + off), S[1] + a * Math.sin(base + off)];
+      const base = Math.atan2(dy, dx), off = Math.acos(clamp((a * a + d * d - b * b) / (2 * a * d), -1, 1));
+      const p1 = [S[0] + a * Math.cos(base + off), S[1] + a * Math.sin(base + off)], p2 = [S[0] + a * Math.cos(base - off), S[1] + a * Math.sin(base - off)];
+      return (p1[0] - S[0]) * dir >= (p2[0] - S[0]) * dir ? p1 : p2;
     }
 
     function drawAll(t) {
@@ -108,10 +110,10 @@
       rh = lerpPt(rh, [RH[0] + (head[0] - 540) - hx, RH[1] + (head[1] - 1005)], up);
       lh = lerpPt(lh, [LS[0] + lean, LS[1] + hipK(t) * .5], down * (1 - up));
       rh = lerpPt(rh, [RS[0] + lean, RS[1] + hipK(t) * .5], down * (1 - up));
-      const le = ik(shL, lh, 125, 125, 1), re = ik(shR, rh, 125, 125, -1);
+      const le = ik(shL, lh, 125, 125, -1), re = ik(shR, rh, 125, 125, 1);
       /* legs: feet stay on the ground, knees bend outward when the hip drops */
       const fl = [482, 1518], fr = [598, 1518], hl = [hip[0] - 14, hip[1]], hr = [hip[0] + 14, hip[1]];
-      const kl = ik(hl, fl, 104, 104, -1), kr = ik(hr, fr, 104, 104, 1);
+      const kl = ik(hl, fl, 112, 112, -1), kr = ik(hr, fr, 112, 112, 1);
       const B = [], s = k => st(t, k);
       B.push(gen.linearPath([hl, kl, fl], s(2)), gen.linearPath([hr, kr, fr], s(3)));
       B.push(gen.curve([hip, [(hip[0] + neck[0]) / 2 - lean * .3, (hip[1] + neck[1]) / 2], neck], s(4)));
