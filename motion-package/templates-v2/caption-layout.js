@@ -12,6 +12,7 @@
  *  الاستعمال:
  *    CaptionLayout.lines('لأنو مخ الـADHD ما [بيسكّر،]')  → [[{w,key,en}, …], …]  (سطور من كلمات)
  *    CaptionLayout.render(el, say, { target: 14 })         → بيعبّي el بسطور، كل كلمة <span class="w">
+ *    CaptionLayout.breaks([{w, key}, …])                    → كم كلمة بكل سطر، لمحرك عندو كلماتو (متل reel.js)
  *  وبعدين حرّكي الكلمات (.w) متل ما بدك: كلمة كلمة، أو سطر سطر (.cl-line).
  */
 (function (root) {
@@ -32,8 +33,16 @@
   }
 
   /* best line breaks by cost (like a typesetter, but for a phone screen) */
-  function lines(say, { target = 14, maxWords = 4 } = {}) {
-    const T = tokens(say), n = T.length;
+  function lines(say, opts = {}) { return group(tokens(say), breaks(tokens(say), opts)); }
+  const group = (T, sizes) => { const out = []; let i = 0; sizes.forEach(k => { out.push(T.slice(i, i + k)); i += k; }); return finish(out); };
+  function finish(out) {
+    // a comma at the end of a line is dropped on screen; the break says it
+    out.forEach((line, li) => line.forEach((x, xi) => { x.shown = (xi === line.length - 1 && li < out.length - 1) ? x.w.replace(/[،,]$/, '') : x.w; }));
+    return out;
+  }
+  /* breaks(words): words = [{ w, key }] in reading order → how many words go on each line, e.g. [2, 3, 3] */
+  function breaks(T, { target = 14, maxWords = 4 } = {}) {
+    const n = T.length;
     const L = T.map(t => len(t.w));
     const cost = (i, j) => {                 // one line with tokens i..j-1
       const words = j - i; let c = 0;
@@ -58,11 +67,8 @@
       best[j] = Infinity;
       for (let i = Math.max(0, j - maxWords - 1); i < j; i++) { const c = best[i] + cost(i, j); if (c < best[j]) { best[j] = c; from[j] = i; } }
     }
-    const out = []; for (let j = n; j > 0; j = from[j]) out.unshift(T.slice(from[j], j));
-    // a comma at the end of a line is dropped on screen; the break says it
-    out.forEach(line => { const t = line[line.length - 1]; t.shown = t.w.replace(/[،,]$/, ''); line.forEach(x => x.shown = x.shown ?? x.w); });
-    out[out.length - 1].forEach(x => x.shown = x.shown ?? x.w);
-    return out;
+    const sizes = []; for (let j = n; j > 0; j = from[j]) sizes.unshift(j - from[j]);
+    return sizes;
   }
 
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -86,5 +92,5 @@
 .cl .en{direction:ltr;unicode-bidi:isolate}`;
   document.head.append(css); }
 
-  root.CaptionLayout = { lines, render, tokens };
+  root.CaptionLayout = { lines, breaks, render, tokens };
 })(typeof window !== 'undefined' ? window : globalThis);

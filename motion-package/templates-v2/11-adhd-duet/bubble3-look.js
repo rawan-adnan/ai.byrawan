@@ -8,7 +8,7 @@
   const gen = rough.generator();
   /* Rawan's identity: the package palette 'rawan' (بنفسجي روان) and her account font Beiruti. Only her colours:
      ground #e7e2fa, ink #171720, accent #776bb5, soft #cfc6f5, paper #fcfbf8, plus the deep purple and green of the same family. */
-  const BG='#e7e2fa', PAPER='#fcfbf8', INK='#171720', GOLD='#776bb5', RED='#4b4186', BLUE='#776bb5', GREEN='#2f6b55', SOFT='#cfc6f5', BLUSH='#b3a7ea';
+  const BG='#f4f1fd', PAPER='#ffffff', INK='#2b2640', GOLD='#e5ad45', RED='#776bb5', BLUE='#776bb5', GREEN='#5d5677', SOFT='#d6cff0', BLUSH='#f2c97a', AMBER='#e5ad45';
 let seed = 7;
 function P(d, o={}) { // drawable -> svg paths
   return gen.toPaths(d).map(p => `<path d="${p.d}" stroke="${p.stroke==='none'?'none':p.stroke}" stroke-width="${p.strokeWidth}" fill="${p.fill||'none'}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
@@ -85,7 +85,7 @@ function face(f,ex,ey,lt,blinkNow){
   if(f.spark) [[-110,-110],[110,-120],[0,-170]].forEach(([x,y],i)=>{ const k=.6+.4*Math.abs(Math.sin(lt*5+i)); o+=g(line(-14,0,14,0,{stroke:GOLD,strokeWidth:5})+line(0,-14,0,14,{stroke:GOLD,strokeWidth:5}),`translate(${x} ${y}) scale(${k})`); });
   return o;
 }
-function person(x,y,s=1,{mood='calm',arms='down',hood=BLUE,look=0,lt=0,take=9,wave=0}={}){
+function person(x,y,s=1,{mood='calm',arms='down',hood=AMBER,look=0,lt=0,take=9,wave=0}={}){
   if(mood==='busy') mood='cry'; if(mood==='sleep') mood='sleepy';
   const f=FACES[mood]||FACES.calm;
   /* the take: blink 0–0.08 s, squash, then the new face with a small overshoot, settled by 0.4 s */
@@ -139,7 +139,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
   const pop=(lt,at,d=.35)=>back(clamp((lt-at)/d));            // 0→1 with a small overshoot
   const LINES = root.REEL.lines.map(l=>l.say);
   const plain = s => s.replace(/[*\[\]]/g,'');
-  const DURS = LINES.map((s,i)=> i===11 ? 2.0 : i===12 ? 2.8 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
+  const DURS = LINES.map((s,i)=> i===11 ? 2.0 : i===12 ? 3.4 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
   const STARTS = DURS.reduce((a,d,i)=>(a.push(i?a[i-1]+DURS[i-1]:0),a),[]);
   const DUR = STARTS[12]+DURS[12];
   root.TEMPLATE = { id:'adhd-bubble-rawan', name:'ريل الـADHD: فقاعة الرسالة بهوية روان', duration: DUR, identity:{ palette:{bg:PAPER,accent:GOLD}, font:'beiruti', caption:'beiruti' } };
@@ -187,8 +187,8 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       + [0,1,2].map(i=> lt>.8+i*.3 ? at(690,900+i*131,.82*pop(lt,.8+i*.3),0,card(0,0,CARDS[[0,1,3][i]][0],CARDS[[0,1,3][i]][1],{checked:lt>1.6+i*.3})) : '').join(''),
     /* 12 quiet: phone down, she's happy, hold */
     (lt,u)=> person(540,1200,1,{mood:'laugh',lt,take:lt})+floor(1600) + at(lerp(700,800,io(clamp(lt/.6))),lerp(1450,1570,io(clamp(lt/.6))),1,lerp(20,90,io(clamp(lt/.6))), rect(-30,-50,60,100,{fill:'#fff',fillStyle:'solid'})+line(-10,34,10,34)),
-    /* 13 the bubble comes back, with a heart */
-    (lt,u)=> person(540,1250,.85,{mood:'wave',arms:'wave',wave:clamp((lt-.3)*3),lt,take:lt}) + floor(1600) + at(540,760,pop(lt,.05,.45),0,bubble(0,0,620,300)) + (lt>.7? `<text x="540" y="${(840+ (1-out(clamp((lt-.7)/.4)))*20).toFixed(1)}" text-anchor="middle" direction="ltr" font-family="beiruti" font-weight="800" font-size="64" fill="${INK}" opacity="${clamp((lt-.7)/.3).toFixed(2)}">ai.byrawan</text>` : '') + (lt>.45? at(540,690,1.4*pop(lt,.45)*(1+Math.max(0,Math.sin((lt-.9)*7))*.08),0,curve([[0,32],[-42,-2],[-28,-36],[0,-14],[28,-36],[42,-2],[0,32]],{stroke:RED,fill:RED,fillStyle:'solid'})) : ''),
+    /* 13 the closing card: her photo, her handle, the follow button (drawn in HTML below); the thoughts float calmly around it */
+    (lt,u)=> [['bulb',200,760,AMBER,-10],['heart',880,800,RED,8],['clock',190,1240,GREEN,6],['mail',890,1260,AMBER,-8]].map(([k,x,y,c,r],i)=>{ const p=pop(lt,.35+i*.12); return p>0? at(x,y+Math.sin(lt*2+i)*8,.8*p,r+Math.sin(lt*1.6+i)*4,D[k](c)) : ''; }).join(''),
   ];
 
   const css=document.createElement('style');
@@ -196,7 +196,14 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
 #dots{position:absolute;inset:0;background-image:radial-gradient(rgba(23,23,32,.13) 2.2px,transparent 2.6px);background-size:34px 34px}
 #art{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
 .cap{position:absolute;right:70px;left:70px;top:280px;font-family:'beiruti',sans-serif;font-weight:800;color:${INK};font-size:72px;line-height:1.18;z-index:5}
-.cap .k{color:${GOLD}}`;
+.cap .k{color:${INK};background:linear-gradient(transparent 58%, rgba(229,173,69,.75) 58%, rgba(229,173,69,.75) 90%, transparent 90%);padding:0 .08em}
+#outro{position:absolute;left:0;right:0;top:0;height:1920px;z-index:4;pointer-events:none}
+#outro .ph{position:absolute;left:50%;top:640px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:center/cover url(../../identity/rawan-avatar.png);box-shadow:0 0 0 12px ${AMBER},0 0 0 18px ${INK}}
+#outro .hd{position:absolute;left:0;right:0;top:1080px;text-align:center;direction:ltr;font-family:'beiruti',sans-serif;font-weight:800;font-size:76px;color:${INK}}
+#outro .bt{position:absolute;left:50%;top:1210px;height:120px;min-width:340px;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:22px;direction:rtl;border-radius:60px;background:${AMBER};color:${INK};font-family:'beiruti',sans-serif;font-weight:800;font-size:60px;box-shadow:0 8px 0 ${INK}}
+#outro .ic{position:relative;width:52px;height:52px;border-radius:14px;background:${INK}}
+#outro .ic i{position:absolute;left:12px;right:12px;top:24px;height:5px;border-radius:3px;background:${AMBER}}
+#outro .ic svg{position:absolute;inset:10px;overflow:visible}`;
   document.head.append(css);
 
   TV2.boot(()=>{
@@ -206,6 +213,16 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     const words = say => say.replace(/Claude Duet/g,'CLAUDEDUET').split(/ +/).map(w=>`<span class="w">${T(w).replace(/CLAUDEDUET/,'<span class=en>Claude Duet</span>')}</span>`).join(' ');
     /* video-style lines from the package's caption-layout.js: short, centred, broken where the meaning breaks */
     const caps=LINES.map((s,i)=>{ const c=document.createElement('div'); c.className='cap'; CaptionLayout.render(c,s); stage.append(c); return c; });
+    /* the closing card: her official photo (identity/rawan-avatar.png), the handle and «تابعني» that gets pressed */
+    const oc=document.createElement('div'); oc.id='outro'; oc.innerHTML=`<div class="ph"></div><div class="hd">${root.REEL.handle||'ai.byrawan'}</div><div class="bt"><span class="ic"><i></i><i style="rotate:90deg"></i><svg viewBox="0 0 100 80"><path d="M6 42 L36 72 L94 8" fill="none" stroke="${AMBER}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><span>${root.REEL.follow||'تابعني'}</span></div>`; stage.append(oc);
+    const ph=oc.querySelector('.ph'), hd=oc.querySelector('.hd'), bt=oc.querySelector('.bt'), plus=[...oc.querySelectorAll('.ic i')], tick=oc.querySelector('.ic path');
+    const PRESS=[1.35,1.62];
+    TV2.onTime(t=>{ const lt=t-STARTS[12]; oc.style.display=lt>=0?'':'none'; if(lt<0) return;
+      const a=pop(lt,.05,.5); ph.style.transform=`scale(${a.toFixed(3)})`; ph.style.opacity=clamp(lt/.15).toFixed(2);
+      const h=out(clamp((lt-.35)/.4)); hd.style.opacity=h.toFixed(2); hd.style.transform=`translateY(${((1-h)*30).toFixed(1)}px)`;
+      const b=pop(lt,.6,.45), dip=PRESS.reduce((m,p)=>m+(lt>p&&lt<p+.18?Math.sin((lt-p)/.18*Math.PI)*.08:0),0);
+      bt.style.transform=`scale(${(b*(1-dip)).toFixed(3)})`; bt.style.opacity=clamp((lt-.6)/.12).toFixed(2);
+      const on=clamp((lt-1.72)/.25); plus.forEach(x=>x.style.opacity=(1-on).toFixed(2)); tick.style.strokeDashoffset=(1-on).toFixed(3); });
     let lastKey='';
     TV2.onTime(t=>{
       let i=STARTS.findIndex((s,j)=>t>=s && t<s+DURS[j]); if(i<0) i=t<0?0:12;
@@ -233,6 +250,6 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     S(STARTS[7]+.45,97,'التذكير بيرن','تذكير');
     S(STARTS[9]+.9,20,'صح لحالها','تاسك خلص');
     S(STARTS[10]+1.6,20,'صح','تاسك خلص');
-    S(STARTS[12]+.45,111,'القلب','نهاية حلوة');
+    S(STARTS[12]+.08,89,'صورتك بتطلع','بطاقة الختام'); S(STARTS[12]+1.35,20,'زر تابعني بينكبس','كبسة زر مرتين');
   });
 })(window);
