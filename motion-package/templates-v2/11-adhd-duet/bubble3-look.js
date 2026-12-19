@@ -140,8 +140,20 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
   const LINES = root.REEL.lines.map(l=>l.say);
   const plain = s => s.replace(/[*\[\]]/g,'');
   const NL = LINES.length;
-  const DURS = LINES.map((s,i)=> i===NL-2 ? 2.0 : i===NL-1 ? 3.4 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
-  const STARTS = DURS.reduce((a,d,i)=>(a.push(i?a[i-1]+DURS[i-1]:0),a),[]);
+  let DURS = LINES.map((s,i)=> i===NL-2 ? 2.0 : i===NL-1 ? 3.4 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
+  let STARTS = DURS.reduce((a,d,i)=>(a.push(i?a[i-1]+DURS[i-1]:0),a),[]);
+  /* with her voice: every line starts when she says its first word, and every word shows on its own time.
+     words is the list from tools/captions.py ({word,start,end}); a line marked silent (the closing card) isn't said. */
+  const SAID = Array.isArray(root.REEL.words) ? root.REEL.words : (root.REEL.words && root.REEL.words.words) || null;
+  const WT = [];
+  if (SAID && SAID.length && root.CaptionLayout) {
+    let q = 0, end = 0;
+    root.REEL.lines.forEach((l,i)=>{ if(l.silent) return; const k=CaptionLayout.tokens(l.say).length;
+      WT[i] = SAID.slice(q,q+k).map(w=>+w.start); end = Math.max(end, ...SAID.slice(q,q+k).map(w=>+w.end)); q += k; });
+    const st = LINES.map((_,i)=> WT[i] ? (i ? Math.max(0, WT[i][0]-.12) : 0) : null);
+    st.forEach((v,i)=>{ if(v===null) st[i] = end + .35; if(i && st[i] < st[i-1] + .3) st[i] = st[i-1] + .3; });
+    STARTS = st; DURS = st.map((v,i)=> i<NL-1 ? st[i+1]-v : 3.4);
+  }
   /* one drawn scene can carry several lines of the script: REEL.scenes says which scene each line plays over (13 scenes) */
   const SCENE_OF = root.REEL.scenes || LINES.map((_,i)=>i);
   const SC_START = [], SC_DUR = [];
@@ -234,7 +246,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       const ll=t-STARTS[i], si=SCENE_OF[i], lt=t-SC_START[si], u=clamp(lt/SC_DUR[si]);
       caps.forEach((c,j)=>{ const on=j===i; c.style.display=on?'':'none'; if(!on) return;
         const ws=c.querySelectorAll('.w'), left=DURS[j]-ll;
-        ws.forEach((w,n)=>{ const k=clamp((ll-.05-n*.085)/.16), x=j<NL-1? clamp((.16-left)/.16) : 0;
+        ws.forEach((w,n)=>{ const k = WT[j] && WT[j][n]!==undefined ? clamp((t-WT[j][n]+.08)/.16) : clamp((ll-.05-n*.085)/.16), x=j<NL-1? clamp((.16-left)/.16) : 0;
           w.style.opacity=(k*(1-x)).toFixed(3); w.style.filter=`blur(${((1-k)*6+x*8).toFixed(2)}px)`; }); });
       /* scene seams: the drawing blurs out in the last 0.15 s and sharpens in the first 0.13 s; the paper never cuts */
       { const left=SC_DUR[si]-lt, bo=si<12?clamp((.15-left)/.15):0, bi=si>0?clamp(1-lt/.13):0, b=Math.max(bo,bi);
@@ -243,6 +255,15 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       seed = 11 + si*101 + Math.floor(t*12)*7;          /* the lines boil 12 times a second, like hand-drawn animation */
       svg.innerHTML = SCENES[si](lt,u);
     });
+    /* her voice follows the reel's clock while it plays (not when rendering or on a still; export.mjs mixes it in) */
+    const q=location.search;
+    if (root.REEL.voice && !/[?&]render\b/.test(q) && !/[?&]t=/.test(q)) {
+      const a=new Audio(root.REEL.voice); a.preload='auto'; let last=-1, idle;
+      root.addEventListener('hf-seek', e=>{ const t=e.detail.time, dt=t-last; last=t;
+        clearTimeout(idle); idle=setTimeout(()=>a.pause(),250);
+        if(!(dt>0 && dt<.25) || t>=DUR){ a.pause(); return; }
+        if(a.paused){ a.currentTime=t; a.play().catch(()=>{}); } else if(Math.abs(a.currentTime-t)>.2) a.currentTime=t; });
+    }
     /* sounds, all from the package's sound map */
     /* the words arrive silently, per the package's rule that ordinary words make no sound */
     const S=(at,sound,label,why)=>TV2.cues.push({motion:'pop-in',start:at,impact:at+.06,end:at+.3,label,sound,strength:'soft',why});
