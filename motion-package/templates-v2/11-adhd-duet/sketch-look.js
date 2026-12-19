@@ -33,7 +33,7 @@
     function pen(shapes, { start, dur = .5, end = 1e9, color = INK, width = 9, rough: r = 1.1, seed = 3, group = null }) {
       const g = document.createElementNS(NS, 'g'); (group || svg).append(g);
       const paths = [];
-      shapes(gen, { stroke: color, strokeWidth: width, roughness: r, seed, bowing: 1.1 }).forEach(d => rc.draw(d).querySelectorAll('path').forEach(p => { p.setAttribute('stroke-linecap', 'round'); p.setAttribute('pathLength', '1'); g.append(p); paths.push(p); }));
+      shapes(gen, { stroke: color, strokeWidth: width, roughness: r, seed, bowing: 1.1 }).forEach(d => rc.draw(d).querySelectorAll('path').forEach(p => { p.setAttribute('stroke-linecap', 'round'); p.setAttribute('pathLength', '1'); if ((p.getAttribute('stroke') || 'none') !== 'none') { p.setAttribute('stroke-width', width); p.setAttribute('stroke', color); } g.append(p); paths.push(p); }));
       draws.push({ g, paths, start, dur, end });
       return g;
     }
