@@ -14,7 +14,7 @@
   const css = document.createElement('style');
   css.textContent = `
 #stage{background:${PAPER} !important}
-#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(31,42,68,.13) 1.6px,transparent 1.9px);background-size:34px 34px}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(31,42,68,.2) 2px,transparent 2.4px);background-size:34px 34px}
 .cap{position:absolute;right:90px;left:90px;top:250px;direction:rtl;text-align:right;font-family:'ibm-plex-sans-arabic',sans-serif;font-weight:700;color:${INK};font-size:66px;line-height:1.35;z-index:5}
 .cap .k{color:${GOLD}}
 .cap .ln{display:block;white-space:nowrap}
@@ -30,7 +30,7 @@
     const draws = [];   /* every pen stroke: drawn from its start over its dur, shown until its end */
 
     /* a group of rough shapes that the pen draws in order, from start, over dur */
-    function pen(shapes, { start, dur = .5, end = 1e9, color = INK, width = 5, rough: r = 1.1, seed = 3, group = null }) {
+    function pen(shapes, { start, dur = .5, end = 1e9, color = INK, width = 9, rough: r = 1.1, seed = 3, group = null }) {
       const g = document.createElementNS(NS, 'g'); (group || svg).append(g);
       const paths = [];
       shapes(gen, { stroke: color, strokeWidth: width, roughness: r, seed, bowing: 1.1 }).forEach(d => rc.draw(d).querySelectorAll('path').forEach(p => { p.setAttribute('stroke-linecap', 'round'); p.setAttribute('pathLength', '1'); g.append(p); paths.push(p); }));
@@ -45,7 +45,7 @@
 
     /* ── the person: ground, body, then the face ── */
     const cx = 540, hy = 1010;
-    pen(g => [g.line(150, 1500, 930, 1500)], { start: T.hook, dur: .5, width: 4, rough: .8 });
+    pen(g => [g.line(150, 1500, 930, 1500)], { start: T.hook, dur: .5, width: 6, rough: .8 });
     TV2.cues.push({ motion: 'draw', start: T.hook, impact: T.hook + .1, end: T.hook + 1.1, label: 'القلم عم يرسم الشخص', sound: 67, strength: 'soft', why: 'قلم رصاص عالورق' });
     const body = document.createElementNS(NS, 'g'); svg.append(body);
     pen(g => [g.circle(cx, hy, 150), g.line(cx, hy + 75, cx, 1300), g.line(cx, 1300, cx - 62, 1497), g.line(cx, 1300, cx + 62, 1497)], { start: T.hook + .25, dur: .9, group: body, seed: 5 });
@@ -64,14 +64,13 @@
       { at: .85, x: 190, y: 1010, c: RED, d: (g, s, x, y) => [g.circle(x, y, 84, s), g.line(x, y, x, y - 28, s), g.line(x, y, x + 22, y + 10, s)] },                                                                      /* clock */
       { at: 1.15, x: 890, y: 980, c: GREEN, d: (g, s, x, y) => [g.rectangle(x - 46, y - 32, 92, 64, s), g.line(x - 46, y - 32, x, y + 6, s), g.line(x, y + 6, x + 46, y - 32, s)] },                                     /* mail */
       { at: 1.4, x: 420, y: 650, c: RED, d: (g, s, x, y) => [g.curve([[x - 22, y - 20], [x - 10, y - 42], [x + 14, y - 40], [x + 22, y - 18], [x + 4, y + 4], [x, y + 20]], s), g.circle(x, y + 44, 8, { ...s, fill: s.stroke, fillStyle: 'solid' })] },  /* ? */
-      { at: 1.6, x: 680, y: 630, c: GOLD, d: (g, s, x, y) => [g.line(x - 34, y + 30, x + 34, y - 30, s), g.line(x + 34, y - 30, x + 44, y - 22, s), g.line(x - 34, y + 30, x - 44, y + 38, s)] },                         /* pencil */
       { at: 1.78, x: 230, y: 1250, c: BLUE, d: (g, s, x, y) => [g.line(x - 40, y - 30, x - 26, y - 30, s), g.line(x - 26, y - 30, x - 14, y + 18, s), g.line(x - 14, y + 18, x + 38, y + 18, s), g.line(x + 38, y + 18, x + 46, y - 14, s), g.line(x + 46, y - 14, x - 20, y - 14, s), g.circle(x - 6, y + 36, 14, s), g.circle(x + 30, y + 36, 14, s)] },  /* cart */
       { at: 1.93, x: 850, y: 1230, c: RED, d: (g, s, x, y) => [g.curve([[x, y + 30], [x - 40, y - 4], [x - 26, y - 34], [x, y - 14], [x + 26, y - 34], [x + 40, y - 4], [x, y + 30]], s)] },                             /* heart */
-      { at: 2.05, x: 560, y: 800, c: INK, d: (g, s, x, y) => [g.curve([[x - 60, y], [x - 30, y - 30], [x, y + 10], [x + 30, y - 30], [x + 60, y], [x + 20, y + 20], [x - 20, y - 10], [x - 50, y + 10]], s)] }       /* scribble */
+      { at: 2.05, x: 660, y: 700, c: INK, d: (g, s, x, y) => [g.curve([[x - 60, y], [x - 30, y - 30], [x, y + 10], [x + 30, y - 30], [x + 60, y], [x + 20, y + 20], [x - 20, y - 10], [x - 50, y + 10]], s)] }       /* scribble */
     ];
     const T0 = T.l1 + .25, held = [];
     things.forEach((o, i) => {
-      const at = T0 + o.at * 1.55, g = pen((gen, s) => o.d(gen, { ...s, stroke: o.c }, o.x, o.y), { start: at, dur: .28, color: o.c, width: 5, seed: 20 + i });
+      const at = T0 + o.at * 1.55, g = pen((gen, s) => o.d(gen, { ...s, stroke: o.c }, o.x, o.y), { start: at, dur: .28, color: o.c, width: 8, seed: 20 + i });
       held.push({ g, o, i });
       TV2.cues.push({ motion: 'doodle', start: at, impact: at + .08, end: at + .3, label: 'فكرة مرسومة', sound: 4, strength: 'soft', why: 'فكرة صغيرة بتطلع' });
     });
@@ -105,7 +104,7 @@
     marks.forEach((m, i) => {
       let x = 0, y = 0, n = m.el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
       const w = m.el.offsetWidth, h = m.el.offsetHeight;
-      pen(g => [g.line(x + w + 6, y + h - 4, x - 6, y + h - 2), g.line(x + w - 30, y + h + 12, x + 20, y + h + 14)], { start: m.at, dur: .45, end: m.until, color: GOLD, width: 5, rough: .9, seed: 40 + i });
+      pen(g => [g.line(x + w + 6, y + h - 4, x - 6, y + h - 2), g.line(x + w - 30, y + h + 12, x + 20, y + h + 14)], { start: m.at, dur: .45, end: m.until, color: GOLD, width: 7, rough: .9, seed: 40 + i });
       TV2.cues.push({ motion: 'underline', start: m.at, impact: m.at + .1, end: m.at + .45, label: 'خطين تحت الكلمة', sound: 68, strength: 'soft', why: 'قلم بيخط تحت الكلمة' });
     });
   });
