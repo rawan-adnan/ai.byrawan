@@ -1,7 +1,7 @@
 /* ريل الـADHD بهوية روان: السكربت. روان سجّلتو بصوتها (2026-12-19، voice.m4a)، والكلام هون متل ما انقال بالتسجيل. آخر سطر (تابعني) ما بينقال، بيطلع ع بطاقة الختام.
  * [كلمة] = الكلمة المهمة (عليها هايلايتر دهبي). *كلمة* = كلمة بنبرة أعلى.
  * scenes: كل سطر بأي مشهد مرسوم بيمشي (13 مشهد، من 0 لـ12).
- * voice: لما تسجّلي، حطي الملف هون واكتبي اسمو ('voice.mp3'). words: من tools/captions.py لتمشي كل كلمة على صوتها.
+ * voice: ملف صوتك بنفس المجلد. words: وقت كل كلمة، الدقيق بيجي من tools/captions.py.
  */
 window.TEMPLATE_NAME = 'ريل الـADHD: بهوية روان';
 window.REEL = {
@@ -28,22 +28,21 @@ window.REEL = {
     { word: "فكرة", start: 7.29, end: 7.75 },
     { word: "جديدة", start: 7.75, end: 8.20 },
     { word: "براسه", start: 8.20, end: 8.88 },
-    { word: "بتضيع", start: 9.10, end: 9.63 },
-    { word: "الفكرة", start: 9.63, end: 10.15 },
-    { word: "اللي", start: 10.15, end: 10.50 },
-    { word: "قبلها", start: 10.50, end: 11.03 },
-    { word: "فبـClaude", start: 11.03, end: 11.38 },
-    { word: "Duet", start: 11.38, end: 11.56 },
-    { word: "بترمي", start: 11.56, end: 12.08 },
-    { word: "كل", start: 12.08, end: 12.26 },
-    { word: "اللي", start: 12.26, end: 12.61 },
-    { word: "براسك", start: 12.61, end: 13.13 },
-    { word: "بمسج", start: 13.13, end: 13.49 },
-    { word: "واحدة", start: 13.49, end: 13.84 },
-    { word: "وهو", start: 13.84, end: 14.01 },
-    { word: "بيرتب", start: 14.01, end: 14.54 },
-    { word: "لك", start: 14.54, end: 14.71 },
-    { word: "أفكارك", start: 14.71, end: 15.24 },
+    { word: "بتضيع", start: 9.10, end: 9.61 },
+    { word: "الفكرة", start: 9.61, end: 10.12 },
+    { word: "اللي", start: 10.12, end: 10.46 },
+    { word: "قبلها", start: 10.46, end: 10.98 },
+    { word: "فبـClaude Duet", start: 10.98, end: 11.66 },
+    { word: "بترمي", start: 11.66, end: 12.17 },
+    { word: "كل", start: 12.17, end: 12.34 },
+    { word: "اللي", start: 12.34, end: 12.68 },
+    { word: "براسك", start: 12.68, end: 13.19 },
+    { word: "بمسج", start: 13.19, end: 13.53 },
+    { word: "واحدة", start: 13.53, end: 13.88 },
+    { word: "وهو", start: 13.88, end: 14.05 },
+    { word: "بيرتب", start: 14.05, end: 14.56 },
+    { word: "لك", start: 14.56, end: 14.73 },
+    { word: "أفكارك", start: 14.73, end: 15.24 },
     { word: "وكل", start: 15.55, end: 15.75 },
     { word: "فكرة", start: 15.75, end: 16.14 },
     { word: "بيفتح", start: 16.14, end: 16.73 },

@@ -25,8 +25,8 @@
     const out = [];
     raw.forEach(w => {
       const p = out[out.length - 1];
-      // two Latin words in a row (a name like Claude Duet) stay one token
-      if (p && /^[*\[]?[A-Za-z][A-Za-z0-9.]*[*\]]?[،,]?$/.test(w) && /[A-Za-z0-9]$/.test(clean(p.raw)) && /^[*\[]?[A-Za-z]/.test(p.raw)) { p.raw += ' ' + w; return; }
+      // two Latin words in a row (a name like Claude Duet, also فبـClaude Duet) stay one token, or right-to-left swaps them
+      if (p && /^[*\[]?[A-Za-z][A-Za-z0-9.]*[*\]]?[،,]?$/.test(w) && /[A-Za-z0-9]$/.test(clean(p.raw))) { p.raw += ' ' + w; return; }
       out.push({ raw: w });
     });
     return out.map(t => ({ w: clean(t.raw), key: /\[[^\]]+\]/.test(t.raw), soft: /\*[^*]+\*/.test(t.raw), en: /^[A-Za-z]/.test(clean(t.raw)) }));
