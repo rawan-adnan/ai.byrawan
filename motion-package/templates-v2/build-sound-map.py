@@ -43,22 +43,24 @@ lib = {s['id']: s for s in json.loads((pkg / 'sounds.json').read_text(encoding='
 WORD = None   # an ordinary word coming in: silent
 CUT = 129     # ووش-قطع-مشهد: a short rising whoosh on a scene cut
 KEY_DEFAULT = 124  # نغمة-عنصر-جديد: an important word or a new element
-KEY = {        # rule v2: what an important moment sounds like, by its motion
-    'type-in': 131, 'ui-prompt': 131, 'ui-typing': 131,       # typed: real keystrokes
-    'morph-word': 128,                                        # an idea turns into another: quiet sweep
-    'outro-lock': 126, 'conclusion-press': 126,               # the outro / the conclusion
-    'count-up': 132, 'bar-grow': 132,                         # a number counting
-    'touch-tap': 130, 'button': 130,                          # a finger presses a button
+KEY = {        # rule v2: what an important moment plays, as a job; the template's palette picks the sound
+    'type-in': 'typing', 'ui-prompt': 'typing', 'ui-typing': 'typing',
+    'morph-word': 'swell',
+    'outro-lock': 'outro', 'conclusion-press': 'outro',
+    'count-up': 'counter', 'bar-grow': 'counter',
+    'touch-tap': 'press', 'button': 'press',
 }
-# every old sound id → the new sound that does its job, or 0 = silent (foley, booms, stamps, small-word ticks)
+# every old sound id → the job it now plays (resolved through the template's palette), or 0 = silent
+# (code-generated sounds, foley, booms, stamps, small-word ticks)
 REMAP = {**{i: 0 for i in range(1, 124)},
-         1: 130, 7: 130, 11: 130, 19: 130, 39: 130,          # presses and clicks → a real click
-         8: 126, 12: 126, 20: 126, 97: 126,                   # outro / success patterns → rising tones
-         9: 131, 49: 131,                                      # typing → real keystrokes
-         27: 124, 89: 124, 90: 124, 37: 124, 101: 124, 29: 124, 14: 124,   # something important appears / lands
-         88: 129, 96: 129, 103: 129, 105: 129, 106: 129, 109: 129, 118: 129, 121: 129, 95: 129,   # whooshes → one whoosh
-         123: 128, 6: 128, 99: 128,                          # morph / rising transitions → the sweep
-         122: 132, 10: 132}                                   # counting
+         1: 'press', 7: 'press', 11: 'press', 19: 'press', 39: 'press',   # presses and clicks
+         8: 'outro', 12: 'outro', 20: 'outro', 97: 'outro',                # outro / success patterns
+         9: 'typing', 49: 'typing',                                         # typing
+         27: 'element', 89: 'element', 90: 'element', 37: 'element', 101: 'element', 29: 'element', 14: 'element',
+         88: 'cut', 96: 'cut', 103: 'cut', 105: 'cut', 106: 'cut', 109: 'cut', 118: 'cut', 121: 'cut', 95: 'cut',
+         123: 'swell', 6: 'swell', 99: 'swell',
+         122: 'counter', 10: 'counter'}
+PALETTES = json.loads((pkg / 'sounds.json').read_text(encoding='utf-8')).get('palettes', {})
 HOLD = {9, 49, 67, 68, 122, 131, 132}   # only typing lasts as long as its motion; every other sound is a short touch (Rawan: the rest was far too much)
 LEVEL = {'word': -40, 'key': -34, 'cut': -42}   # loudness each kind aims for (RMS dB), so a word stays quiet
 TAIL = {'word': .1, 'key': .14, 'cut': .16}     # how long a sound rings after its peak before it fades
@@ -96,16 +98,18 @@ for i in sorted(lib):
     if not path(lib[i]['file']).exists():
         continue
     kind = 'cut' if 'ووش' in lib[i]['name'] or i in (CUT, 105) else 'key'
-    onset, peak, rms, dur, pdb, attack, end = measure(i, i in HOLD or i in WHOLE)
-    if i in (124, 125, 126, 127): peak = onset   # a tone starts on the frame, not its loudest note
+    whole = i in WHOLE or lib[i].get('job') in ('element', 'bubble', 'check', 'error', 'swell', 'cut', 'sting', 'sparkle', 'riser', 'hit', 'pop')
+    onset, peak, rms, dur, pdb, attack, end = measure(i, i in HOLD or whole)
+    if i in (124, 125, 126, 127) or lib[i].get('job') in ('element', 'bubble', 'check', 'error', 'pop', 'press', 'toggle'): peak = onset   # a tone starts on the frame, not its loudest note
     f = lib[i]['file']
     out[i] = {'name': lib[i]['name'], 'src': f if f.startswith('sounds-claude/') else 'sounds/' + f,
               'onset': onset, 'peak': peak, 'tail': TAIL[kind], 'hold': i in HOLD,
-              'full': round(min(.8, dur - onset), 3) if i in FULL else 0,
+              'full': round(min(.8, dur - onset), 3) if i in FULL else (round(min(3.0, dur - onset), 3) if whole and i > 132 else 0),
+              'job': lib[i].get('job', ''),
               # measured: loudness of the part that plays (RMS dB), its loudest point (peak dB), how fast it hits (attack ms), file length
               'end': end, 'rms': round(float(rms), 1), 'pdb': round(float(pdb), 1), 'attack': int(attack), 'dur': round(dur, 2), 'kind': kind}
 
-rules = {'v': 2, 'word': WORD, 'cut': CUT, 'keyDefault': KEY_DEFAULT, 'key': KEY, 'remap': REMAP, 'lib': out}
+rules = {'v': 2, 'word': WORD, 'cut': CUT, 'keyDefault': KEY_DEFAULT, 'key': KEY, 'remap': REMAP, 'palettes': PALETTES, 'lib': out}
 js = ('/* generated by build-sound-map.py — do not edit by hand. The rule is written at the top of that file. */\n'
       'window.SOUND_RULES = ' + json.dumps(rules, ensure_ascii=False) + ';\n')
 (here / 'sound-map.js').write_text(js, encoding='utf-8')

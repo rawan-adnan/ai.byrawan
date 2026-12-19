@@ -120,26 +120,42 @@
      an idea turning into another a quiet sweep (#128); a cut a short whoosh (#129); the outro rising tones (#126).
      Old ids named by templates are mapped through SOUND_RULES.remap (0 = silent). ?snd=old plays the old rule. */
   const V2 = () => R().v === 2 && q.get('snd') !== 'old';
-  const LEVEL2 = { 124: -27, 125: -28, 126: -26, 127: -28, 128: -36, 129: -29, 130: -30, 131: -34, 132: -36 };
-  const gain2 = (s, id, st) => Math.min(1, Math.max(.02, Math.pow(10, ((LEVEL2[id] ?? -30) + (st === 'max' ? 2 : 0) - s.rms) / 20)));
+  /* the template's sound style picks one sound per job from SOUND_RULES.palettes (soft = Rawan's reels, the default) */
+  const feel2 = () => (root.TEMPLATE || {}).sound || (root.STYLE || {}).sound || 'soft';
+  const J = job => { const P = R().palettes || {}; const v = (P[feel2()] || {})[job]; return v === undefined ? ((P.soft || {})[job] || 0) : v; };
+  const JOB_OF = id => { if (id == null) return ''; const P = R().palettes || {}, f = P[feel2()] || {}, s = P.soft || {};
+    for (const k in f) if (f[k] === id) return k; for (const k in s) if (s[k] === id) return k; return ((R().lib || {})[id] || {}).job || ''; };
+  const LEVEL2 = { element: -27, bubble: -28, outro: -26, check: -28, swell: -36, cut: -29, press: -30, typing: -34, counter: -36,
+                   land: -28, error: -28, sparkle: -32, hit: -26 };
+  const gain2 = (s, id, st) => Math.min(1, Math.max(.02, Math.pow(10, ((LEVEL2[JOB_OF(id)] ?? -30) + (st === 'max' ? 2 : 0) - s.rms) / 20)));
   const SILENT2 = new Set(['character', 'icon-save', 'icon-image', 'arrow-down', 'ui-phone', 'page-turn', 'underline', 'strike', 'marker', 'circle', 'sketch-box']);
-  const ELEMENT2 = { 'outro-lock': [{ t: .4, sound: 126 }], 'conclusion-press': [{ t: .2, sound: 126 }] };
+  const ELEMENT2 = { 'outro-lock': [{ t: .4, job: 'outro' }], 'conclusion-press': [{ t: .2, job: 'outro' }] };
   function remap2(id, motion) {
     if (id == null) return 0;
-    if (motion === 'ui-chat' && id === 89) return 125;
+    if (typeof id === 'string') return J(id);
+    if (motion === 'ui-chat' && id === 89) return J('bubble');
+    if (id >= 124) return id;
     const m = (R().remap || {})[id];
-    return m === undefined ? id : m;
+    if (m === undefined) return id;
+    return typeof m === 'string' ? J(m) : m;
   }
   function eventsOf(c) {
     if (!V2()) return eventsOld(c);
     if (c.role === 'quiet' || SILENT2.has(c.motion)) return [];
     const land = c.impact - c.start;
-    if (c.weight) return c.weight === 'big' || c.weight === 'box' ? [{ t: land, sound: remap2(c.sound, c.motion) || 124, strength: c.weight === 'box' ? 'max' : 'strong', why: 'كلمة مهمة: نغمة وحدة' }] : [];
-    if (ELEMENT2[c.motion] && !c.sounds && c.sound == null) return ELEMENT2[c.motion];
+    if (c.weight) {
+      if (c.weight !== 'big' && c.weight !== 'box') return [];
+      const id = c.sound != null ? remap2(c.sound, c.motion) : J(c.weight === 'box' && J('land') ? 'land' : 'element');
+      return id ? [{ t: land, sound: id, strength: c.weight === 'box' ? 'max' : 'strong', why: 'كلمة مهمة: صوت واحد' }] : [];
+    }
+    if (ELEMENT2[c.motion] && !c.sounds && c.sound == null) return ELEMENT2[c.motion].map(e => ({ t: e.t, sound: J(e.job) })).filter(e => e.sound);
     let ev = eventsOld(c);
     const textWord = !c.sounds && c.sound == null && (c.role || 'word') === 'word' && !/^(ui-|touch-|mark-|outro|count|bar-|morph)/.test(c.motion || '');
     if (textWord) return [];
-    if (c.role === 'key' && !c.sounds && c.sound == null) ev = [{ t: (ev[0] || {}).t ?? land, sound: (R().key || {})[c.motion] || 124 }];
+    if (c.role === 'key' && !c.sounds && c.sound == null) {
+      const k = (R().key || {})[c.motion];
+      ev = [{ t: (ev[0] || {}).t ?? land, sound: k ? remap2(k, c.motion) : J('element') }];
+    }
     return ev.map(e => ({ ...e, sound: remap2(e.sound, c.motion) })).filter(e => e.sound);
   }
   function eventsOld(c) {
@@ -190,11 +206,12 @@
        The sweep, the outro, typing and counting always play. A whoosh needs 6 s since the last whoosh and 1 s from any sound;
        any other sound needs 4 s since the last sound. */
     if (V2()) {
-      const always = o => o.id === 128 || o.id === 126 || o.loop || o.id === 131 || o.id === 132;
+      const job = o => JOB_OF(o.id);
+      const always = o => ['swell', 'outro', 'typing', 'counter', 'hit'].includes(job(o)) || o.loop;
       let lastAt = -1e9, lastCut = -1e9;
       plan = plan.filter(o => {
-        if (always(o)) { if (!o.loop && o.id !== 131 && o.id !== 132) lastAt = o.at; return true; }
-        if (o.id === 129) { if (o.at - lastCut < 6 || o.at - lastAt < 1) return false; lastCut = lastAt = o.at; return true; }
+        if (always(o)) { if (!o.loop && !['typing', 'counter'].includes(job(o))) lastAt = o.at; return true; }
+        if (job(o) === 'cut') { if (o.at - lastCut < 6 || o.at - lastAt < 1) return false; lastCut = lastAt = o.at; return true; }
         if (o.at - lastAt < 4) return false;
         lastAt = o.at; return true;
       });

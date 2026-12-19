@@ -2,6 +2,7 @@
  * خط رقعة للكلمات المهمة بتنزل وبتثبت ومركزي للكلام، ورق دافي بضو قديم، والبنت بتعيش القصة جملة جملة. الإيقاع بطيء. */
 window.STYLE = {
   id: 'story', name: 'حكاية',
+  sound: 'story',   // the sound palette (sounds.json palettes): soft, story, tech, playful, cinematic
   fits: 'قصص شخصية، «صار معي»، تجربة، درس تعلمته',
   identity: { palette: 'coffee', font: 'aref-ruqaa', caption: 'markazi-text' },
   background: ['paper-soft', 'light-leak'],

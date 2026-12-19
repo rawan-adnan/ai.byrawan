@@ -2,6 +2,7 @@
  * خط واضح جدًا، خلفية فاضية تقريبًا، أيقونة فوق كل فكرة، وخطوط بخط الإيد تحت المهم. البلوب مرشد صغير بالزاوية. */
 window.STYLE = {
   id: 'explain', name: 'لوح الشرح',
+  sound: 'soft',   // the sound palette (sounds.json palettes): soft, story, tech, playful, cinematic
   fits: 'شرح، خطوات، نصايح، كيف تعمل شي',
   identity: { palette: 'clinic', font: 'readex-pro', caption: 'readex-pro' },
   background: [],

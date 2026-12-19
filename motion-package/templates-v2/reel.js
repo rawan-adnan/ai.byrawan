@@ -73,7 +73,7 @@
   const outroAt = lines[lines.length - 1].end, OUTRO = R.handle ? 2.6 : 0;
   const duration = +(outroAt + OUTRO + .2).toFixed(2);
 
-  root.TEMPLATE = { id: S.id, name: R.name || S.name, duration, identity: S.identity, reel: true };
+  root.TEMPLATE = { id: S.id, name: R.name || S.name, duration, identity: S.identity, sound: S.sound || 'soft', reel: true };
 
   /* ── characters: a mood, in any family, finds its nearest pose ─────────── */
   const POSES = {
