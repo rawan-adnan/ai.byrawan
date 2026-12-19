@@ -104,7 +104,7 @@
     marks.forEach((m, i) => {
       let x = 0, y = 0, n = m.el; while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
       const w = m.el.offsetWidth, h = m.el.offsetHeight;
-      pen(g => [g.line(x + w + 6, y + h - 4, x - 6, y + h - 2), g.line(x + w - 30, y + h + 12, x + 20, y + h + 14)], { start: m.at, dur: .45, end: m.until, color: GOLD, width: 7, rough: .9, seed: 40 + i });
+      pen(g => [g.line(x + w + 6, y + h + 6, x - 6, y + h + 8), g.line(x + w - 30, y + h + 24, x + 20, y + h + 26)], { start: m.at, dur: .45, end: m.until, color: GOLD, width: 7, rough: .9, seed: 40 + i });
       TV2.cues.push({ motion: 'underline', start: m.at, impact: m.at + .1, end: m.at + .45, label: 'خطين تحت الكلمة', sound: 68, strength: 'soft', why: 'قلم بيخط تحت الكلمة' });
     });
   });
