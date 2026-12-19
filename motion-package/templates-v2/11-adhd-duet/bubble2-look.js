@@ -201,7 +201,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     const stage=document.getElementById('stage');
     const dots=document.createElement('div'); dots.id='dots'; stage.append(dots);
     const svg=document.createElementNS(NS,'svg'); svg.id='art'; svg.setAttribute('viewBox','0 0 1080 1920'); stage.append(svg);
-    const words = say => say.replace(/Claude Duet/g,'Claude\u00a0Duet').split(/\s+/).map(w=>`<span class="w">${T(w).replace(/Claude\u00a0Duet/,'<span class=en>Claude Duet</span>')}</span>`).join(' ');
+    const words = say => say.replace(/Claude Duet/g,'CLAUDEDUET').split(/ +/).map(w=>`<span class="w">${T(w).replace(/CLAUDEDUET/,'<span class=en>Claude Duet</span>')}</span>`).join(' ');
     const caps=LINES.map((s,i)=>{ const c=document.createElement('div'); c.className='cap'; c.innerHTML=words(s); stage.append(c); return c; });
     let lastKey='';
     TV2.onTime(t=>{
