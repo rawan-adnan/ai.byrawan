@@ -125,7 +125,7 @@ const card=(x,y,icon,c,{checked=false,loop=false,faded=false,hot=false}={})=>{
   o+=rect(200,-26,52,52,{stroke:ink,strokeWidth:6});
   if(checked) o+=lpath([[208,0],[224,18],[250,-24]],{stroke:GREEN,strokeWidth:9});
   o+=g(D[icon](ic),'translate(120 0) scale(.5)');
-  o+=line(-240,-14,40,-14,{stroke:ink,strokeWidth:6,roughness:.6})+line(-240,18,-60,18,{stroke:ink==INK?'#b9b0a0':ink,strokeWidth:6,roughness:.6});
+  o+=line(-240,-14,40,-14,{stroke:ink,strokeWidth:6,roughness:.6})+line(-240,18,-60,18,{stroke:ink==INK?SOFT:ink,strokeWidth:6,roughness:.6});
   if(loop) o+=curve([[-290,-70],[-330,-110],[-260,-130],[-230,-90]],{stroke:BLUE,strokeWidth:7})+lpath([[-244,-104],[-230,-90],[-214,-104]],{stroke:BLUE,strokeWidth:7});
   return g(o,`translate(${x} ${y})`);
 };
@@ -196,7 +196,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
 #dots{position:absolute;inset:0;background-image:radial-gradient(rgba(23,23,32,.13) 2.2px,transparent 2.6px);background-size:34px 34px}
 #art{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
 .cap{position:absolute;right:90px;left:90px;top:300px;direction:rtl;text-align:right;font-family:'beiruti',sans-serif;font-weight:800;color:${INK};font-size:74px;line-height:1.3;z-index:5}
-.cap .k{color:${GOLD}} .cap .en{direction:ltr;unicode-bidi:isolate} .cap .w{display:inline-block;will-change:filter,opacity}`;
+.cap .k{color:${GOLD}} .cap .en{direction:ltr;unicode-bidi:isolate} .cap .w{display:inline-block;margin:0 .1em;will-change:filter,opacity}`;
   document.head.append(css);
 
   TV2.boot(()=>{
