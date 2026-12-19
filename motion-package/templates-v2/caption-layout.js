@@ -41,9 +41,9 @@
     return out;
   }
   /* breaks(words): words = [{ w, key }] in reading order → how many words go on each line, e.g. [2, 3, 3] */
-  function breaks(T, { target = 14, maxWords = 4 } = {}) {
+  function breaks(T, { target = 14, maxWords = 4, keyScale = 1 } = {}) {
     const n = T.length;
-    const L = T.map(t => len(t.w));
+    const L = T.map(t => len(t.w) * (t.key ? keyScale : 1));   // a bigger key word takes more room
     const cost = (i, j) => {                 // one line with tokens i..j-1
       const words = j - i; let c = 0;
       const width = L.slice(i, j).reduce((a, b) => a + b, 0) + (words - 1) * 0.6;

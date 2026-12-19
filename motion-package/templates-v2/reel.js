@@ -132,8 +132,20 @@
         root.TV2.cue(root.Elements.mount(ic, l.icon, { start: l.start }), 'أيقونة');
       }
       const cap = document.createElement('div'); cap.className = 'cap-block'; sc.append(cap);
+      /* video-style lines (caption-layout.js, Rawan's rule from 2026-12-19): short centred lines broken where the meaning
+         breaks, not a paragraph that wraps when space runs out. STYLE.captions = 'flow' keeps the old wrapping. */
+      let rowOf = null;
+      if (root.CaptionLayout && S.captions !== 'flow') {
+        const sizes = root.CaptionLayout.breaks(l.words.map(w => ({ w: w.w, key: w.kind !== 'word' })), { keyScale: 1.6, ...(S.captionLayout || {}) });
+        rowOf = []; sizes.forEach((k, r) => { for (let n = 0; n < k; n++) rowOf.push(r); });
+        cap.classList.add('cl-rows');
+        const last = new Set(); sizes.reduce((i, k) => { last.add(i + k - 1); return i + k; }, 0);
+        l.words.forEach((w, wi) => { if (last.has(wi) && wi < l.words.length - 1) w.w = w.w.replace(/[،,]$/, ''); });   // a comma at a line end: the break says it
+      }
+      const rows = [];
+      const host = wi => { if (!rowOf) return cap; const r = rowOf[wi]; if (!rows[r]) { rows[r] = document.createElement('div'); rows[r].className = 'cl-row'; cap.append(rows[r]); } return rows[r]; };
       l.words.forEach((w, wi) => {
-        const sp = document.createElement('span'); sp.className = 'w ' + w.kind; cap.append(sp);
+        const sp = document.createElement('span'); sp.className = 'w ' + w.kind; host(wi).append(sp);
         const motion = (S.motion || {})[w.kind] || 'rise-in';
         const m = root.Motion.mount(sp, motion, { text: w.w, start: w.at });
         units.push(root.TV2.cue(m, w.w, { weight: { word: 'small', key: 'big', box: 'box' }[w.kind] }));

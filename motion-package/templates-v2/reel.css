@@ -2,6 +2,8 @@
 .line-scene{display:flex;flex-direction:column;align-items:center;justify-content:var(--cap-y,center);gap:var(--cap-gap,46px);padding:var(--cap-pad,0 70px);box-sizing:border-box;z-index:2}
 .cap-block{font-size:var(--word,84px);display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.12em .3em;direction:rtl;max-width:var(--cap-w,920px);text-align:center;line-height:1.18}
 .w{display:inline-block}
+.cap-block.cl-rows{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:.06em}
+.cl-row{display:flex;flex-wrap:nowrap;justify-content:center;align-items:baseline;gap:.3em;direction:rtl;white-space:nowrap}
 .w.word{font-family:var(--m-caption-font),sans-serif;font-size:var(--word,84px);font-weight:700;color:var(--word-ink,var(--m-ink))}
 .w.key,.w.box{font-size:var(--key,140px);color:var(--key-ink,var(--m-accent));line-height:1.05}
 .icon{width:var(--icon,230px);height:var(--icon,230px)}
