@@ -195,8 +195,8 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
   css.textContent=`#stage{background:${BG} !important}
 #dots{position:absolute;inset:0;background-image:radial-gradient(rgba(23,23,32,.13) 2.2px,transparent 2.6px);background-size:34px 34px}
 #art{position:absolute;inset:0;width:1080px;height:1920px;z-index:2}
-.cap{position:absolute;right:90px;left:90px;top:300px;direction:rtl;text-align:right;font-family:'beiruti',sans-serif;font-weight:800;color:${INK};font-size:74px;line-height:1.3;z-index:5}
-.cap .k{color:${GOLD}} .cap .en{direction:ltr;unicode-bidi:isolate} .cap .w{display:inline-block;margin:0 .1em;will-change:filter,opacity}`;
+.cap{position:absolute;right:70px;left:70px;top:280px;font-family:'beiruti',sans-serif;font-weight:800;color:${INK};font-size:72px;line-height:1.18;z-index:5}
+.cap .k{color:${GOLD}}`;
   document.head.append(css);
 
   TV2.boot(()=>{
@@ -204,7 +204,8 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     const dots=document.createElement('div'); dots.id='dots'; stage.append(dots);
     const svg=document.createElementNS(NS,'svg'); svg.id='art'; svg.setAttribute('viewBox','0 0 1080 1920'); stage.append(svg);
     const words = say => say.replace(/Claude Duet/g,'CLAUDEDUET').split(/ +/).map(w=>`<span class="w">${T(w).replace(/CLAUDEDUET/,'<span class=en>Claude Duet</span>')}</span>`).join(' ');
-    const caps=LINES.map((s,i)=>{ const c=document.createElement('div'); c.className='cap'; c.innerHTML=words(s); stage.append(c); return c; });
+    /* video-style lines from the package's caption-layout.js: short, centred, broken where the meaning breaks */
+    const caps=LINES.map((s,i)=>{ const c=document.createElement('div'); c.className='cap'; CaptionLayout.render(c,s); stage.append(c); return c; });
     let lastKey='';
     TV2.onTime(t=>{
       let i=STARTS.findIndex((s,j)=>t>=s && t<s+DURS[j]); if(i<0) i=t<0?0:12;
