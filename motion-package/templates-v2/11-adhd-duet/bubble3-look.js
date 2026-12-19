@@ -152,7 +152,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       WT[i] = SAID.slice(q,q+k).map(w=>+w.start); end = Math.max(end, ...SAID.slice(q,q+k).map(w=>+w.end)); q += k; });
     const st = LINES.map((_,i)=> WT[i] ? (i ? Math.max(0, WT[i][0]-.12) : 0) : null);
     st.forEach((v,i)=>{ if(v===null) st[i] = end + .35; if(i && st[i] < st[i-1] + .3) st[i] = st[i-1] + .3; });
-    STARTS = st; DURS = st.map((v,i)=> i<NL-1 ? st[i+1]-v : 3.4);
+    STARTS = st; DURS = st.map((v,i)=> i<NL-1 ? st[i+1]-v : Math.max(3.4, end+.9-v));   // the closing card stays until her last word and a beat more
   }
   /* one drawn scene can carry several lines of the script: REEL.scenes says which scene each line plays over (13 scenes) */
   const SCENE_OF = root.REEL.scenes || LINES.map((_,i)=>i);
@@ -160,7 +160,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
   SCENE_OF.forEach((k,i)=>{ if(SC_START[k]===undefined) SC_START[k]=STARTS[i]; SC_DUR[k]=(SC_DUR[k]||0)+DURS[i]; });
   const DUR = STARTS[NL-1]+DURS[NL-1];
   root.TEMPLATE = { id:'adhd-bubble-rawan', name:'ريل الـADHD: فقاعة الرسالة بهوية روان', duration: DUR, identity:{ palette:{bg:PAPER,accent:GOLD}, font:'beiruti', caption:'beiruti' } };
-  const T = say => say.replace(/\*([^*]+)\*/g,'$1').replace(/\[([^\]]+)\]/g,'<b class=k>$1</b>').replace(/ADHD/g,'<span class=en>ADHD</span>').replace(/Claude Duet/g,'<span class=en>Claude Duet</span>').replace(/schedule/g,'<span class=en>schedule</span>');
+  const T = say => say.replace(/\*([^*]+)\*/g,'$1').replace(/\[([^\]]+)\]/g,'<b class=k>$1</b>').replace(/ADHD/g,'<span class=en>ADHD</span>').replace(/Claude Duet/g,'<span class=en>Claude Duet</span>').replace(/schedule/g,'<span class=en>schedule</span>').replace(/\bAI\b/g,'<span class=en>AI</span>');
 
   /* ── the people move: breathing, a small bob, eyes follow ── */
   const breathe = lt => Math.sin(lt*Math.PI*2*.5)*5;
