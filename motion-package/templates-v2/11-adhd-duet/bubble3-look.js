@@ -139,9 +139,14 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
   const pop=(lt,at,d=.35)=>back(clamp((lt-at)/d));            // 0→1 with a small overshoot
   const LINES = root.REEL.lines.map(l=>l.say);
   const plain = s => s.replace(/[*\[\]]/g,'');
-  const DURS = LINES.map((s,i)=> i===11 ? 2.0 : i===12 ? 3.4 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
+  const NL = LINES.length;
+  const DURS = LINES.map((s,i)=> i===NL-2 ? 2.0 : i===NL-1 ? 3.4 : Math.min(3.4, Math.max(2.1, 1.2 + plain(s).length*0.048)));
   const STARTS = DURS.reduce((a,d,i)=>(a.push(i?a[i-1]+DURS[i-1]:0),a),[]);
-  const DUR = STARTS[12]+DURS[12];
+  /* one drawn scene can carry several lines of the script: REEL.scenes says which scene each line plays over (13 scenes) */
+  const SCENE_OF = root.REEL.scenes || LINES.map((_,i)=>i);
+  const SC_START = [], SC_DUR = [];
+  SCENE_OF.forEach((k,i)=>{ if(SC_START[k]===undefined) SC_START[k]=STARTS[i]; SC_DUR[k]=(SC_DUR[k]||0)+DURS[i]; });
+  const DUR = STARTS[NL-1]+DURS[NL-1];
   root.TEMPLATE = { id:'adhd-bubble-rawan', name:'ريل الـADHD: فقاعة الرسالة بهوية روان', duration: DUR, identity:{ palette:{bg:PAPER,accent:GOLD}, font:'beiruti', caption:'beiruti' } };
   const T = say => say.replace(/\*([^*]+)\*/g,'$1').replace(/\[([^\]]+)\]/g,'<b class=k>$1</b>').replace(/ADHD/g,'<span class=en>ADHD</span>').replace(/Claude Duet/g,'<span class=en>Claude Duet</span>').replace(/schedule/g,'<span class=en>schedule</span>');
 
@@ -217,7 +222,7 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
     const oc=document.createElement('div'); oc.id='outro'; oc.innerHTML=`<div class="ph"></div><div class="hd">${root.REEL.handle||'ai.byrawan'}</div><div class="bt"><span class="ic"><i></i><i style="rotate:90deg"></i><svg viewBox="0 0 100 80"><path d="M6 42 L36 72 L94 8" fill="none" stroke="${AMBER}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></span><span>${root.REEL.follow||'تابعني'}</span></div>`; stage.append(oc);
     const ph=oc.querySelector('.ph'), hd=oc.querySelector('.hd'), bt=oc.querySelector('.bt'), plus=[...oc.querySelectorAll('.ic i')], tick=oc.querySelector('.ic path');
     const PRESS=[1.35,1.62];
-    TV2.onTime(t=>{ const lt=t-STARTS[12]; oc.style.display=lt>=0?'':'none'; if(lt<0) return;
+    TV2.onTime(t=>{ const lt=t-SC_START[12]; oc.style.display=lt>=0?'':'none'; if(lt<0) return;
       const a=pop(lt,.05,.5); ph.style.transform=`scale(${a.toFixed(3)})`; ph.style.opacity=clamp(lt/.15).toFixed(2);
       const h=out(clamp((lt-.35)/.4)); hd.style.opacity=h.toFixed(2); hd.style.transform=`translateY(${((1-h)*30).toFixed(1)}px)`;
       const b=pop(lt,.6,.45), dip=PRESS.reduce((m,p)=>m+(lt>p&&lt<p+.18?Math.sin((lt-p)/.18*Math.PI)*.08:0),0);
@@ -225,31 +230,31 @@ const zz=(x,y)=>g(lpath([[0,0],[40,0],[0,40],[40,40]],{strokeWidth:6})+lpath([[5
       const on=clamp((lt-1.72)/.25); plus.forEach(x=>x.style.opacity=(1-on).toFixed(2)); tick.style.strokeDashoffset=(1-on).toFixed(3); });
     let lastKey='';
     TV2.onTime(t=>{
-      let i=STARTS.findIndex((s,j)=>t>=s && t<s+DURS[j]); if(i<0) i=t<0?0:12;
-      const lt=t-STARTS[i], u=clamp(lt/DURS[i]);
+      let i=STARTS.findIndex((s,j)=>t>=s && t<s+DURS[j]); if(i<0) i=t<0?0:NL-1;
+      const ll=t-STARTS[i], si=SCENE_OF[i], lt=t-SC_START[si], u=clamp(lt/SC_DUR[si]);
       caps.forEach((c,j)=>{ const on=j===i; c.style.display=on?'':'none'; if(!on) return;
-        const ws=c.querySelectorAll('.w'), left=DURS[j]-lt;
-        ws.forEach((w,n)=>{ const k=clamp((lt-.05-n*.085)/.16), x=j<12? clamp((.16-left)/.16) : 0;
+        const ws=c.querySelectorAll('.w'), left=DURS[j]-ll;
+        ws.forEach((w,n)=>{ const k=clamp((ll-.05-n*.085)/.16), x=j<NL-1? clamp((.16-left)/.16) : 0;
           w.style.opacity=(k*(1-x)).toFixed(3); w.style.filter=`blur(${((1-k)*6+x*8).toFixed(2)}px)`; }); });
       /* scene seams: the drawing blurs out in the last 0.15 s and sharpens in the first 0.13 s; the paper never cuts */
-      { const left=DURS[i]-lt, bo=i<12?clamp((.15-left)/.15):0, bi=i>0?clamp(1-lt/.13):0, b=Math.max(bo,bi);
+      { const left=SC_DUR[si]-lt, bo=si<12?clamp((.15-left)/.15):0, bi=si>0?clamp(1-lt/.13):0, b=Math.max(bo,bi);
         svg.style.filter = b? `blur(${(b*8).toFixed(2)}px)` : ''; svg.style.opacity = (1-Math.max(bo*.9,bi*.6)).toFixed(3); }
-      const key=i+':'+Math.round(t*30); if(key===lastKey) return; lastKey=key;
-      seed = 11 + i*101 + Math.floor(t*12)*7;          /* the lines boil 12 times a second, like hand-drawn animation */
-      svg.innerHTML = SCENES[i](lt,u);
+      const key=si+':'+Math.round(t*30); if(key===lastKey) return; lastKey=key;
+      seed = 11 + si*101 + Math.floor(t*12)*7;          /* the lines boil 12 times a second, like hand-drawn animation */
+      svg.innerHTML = SCENES[si](lt,u);
     });
     /* sounds, all from the package's sound map */
     /* the words arrive silently, per the package's rule that ordinary words make no sound */
     const S=(at,sound,label,why)=>TV2.cues.push({motion:'pop-in',start:at,impact:at+.06,end:at+.3,label,sound,strength:'soft',why});
-    S(STARTS[0]+.15,89,'الفقاعة بتطلع','فقاعة رسالة بتنفتح');
-    [0,1,2].forEach(i=>S(STARTS[1]+.2+i*.55,4,'فكرة بتطلع','فكرة صغيرة'));
-    [0,1,2,3].forEach(i=>S(STARTS[2]+i*.28,4,'فكرة بتطلع','فكرة صغيرة'));
-    S(STARTS[2]+1.3,28,'فكرة بتضيع','الفكرة بتوقع');
-    S(STARTS[3]+.15,110,'الأفكار بتطير للفقاعة','حركة سريعة');
-    S(STARTS[5],90,'الفقاعة بتنفتح تاسكات','شي بينفتح');
-    S(STARTS[7]+.45,97,'التذكير بيرن','تذكير');
-    S(STARTS[9]+.9,20,'صح لحالها','تاسك خلص');
-    S(STARTS[10]+1.6,20,'صح','تاسك خلص');
-    S(STARTS[12]+.08,89,'صورتك بتطلع','بطاقة الختام'); S(STARTS[12]+1.35,20,'زر تابعني بينكبس','كبسة زر مرتين');
+    S(SC_START[0]+.15,89,'الفقاعة بتطلع','فقاعة رسالة بتنفتح');
+    [0,1,2].forEach(i=>S(SC_START[1]+.2+i*.55,4,'فكرة بتطلع','فكرة صغيرة'));
+    [0,1,2,3].forEach(i=>S(SC_START[2]+i*.28,4,'فكرة بتطلع','فكرة صغيرة'));
+    S(SC_START[2]+1.3,28,'فكرة بتضيع','الفكرة بتوقع');
+    S(SC_START[3]+.15,110,'الأفكار بتطير للفقاعة','حركة سريعة');
+    S(SC_START[5],90,'الفقاعة بتنفتح تاسكات','شي بينفتح');
+    S(SC_START[7]+.45,97,'التذكير بيرن','تذكير');
+    S(SC_START[9]+.9,20,'صح لحالها','تاسك خلص');
+    S(SC_START[10]+1.6,20,'صح','تاسك خلص');
+    S(SC_START[12]+.08,89,'صورتك بتطلع','بطاقة الختام'); S(SC_START[12]+1.35,20,'زر تابعني بينكبس','كبسة زر مرتين');
   });
 })(window);

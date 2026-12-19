@@ -140,7 +140,7 @@
         rowOf = []; sizes.forEach((k, r) => { for (let n = 0; n < k; n++) rowOf.push(r); });
         cap.classList.add('cl-rows');
         const last = new Set(); sizes.reduce((i, k) => { last.add(i + k - 1); return i + k; }, 0);
-        l.words.forEach((w, wi) => { if (last.has(wi) && wi < l.words.length - 1) w.w = w.w.replace(/[،,]$/, ''); });   // a comma at a line end: the break says it
+        l.words.forEach((w, wi) => { if (last.has(wi)) w.w = w.w.replace(/[،,]$/, ''); });   // a comma at a line end: the break says it
       }
       const rows = [];
       const host = wi => { if (!rowOf) return cap; const r = rowOf[wi]; if (!rows[r]) { rows[r] = document.createElement('div'); rows[r].className = 'cl-row'; cap.append(rows[r]); } return rows[r]; };
