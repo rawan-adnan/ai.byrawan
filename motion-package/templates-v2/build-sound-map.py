@@ -1,5 +1,19 @@
 """Builds sound-map.js: the sound rule the templates play by, with the files it needs measured.
 
+Rule v2 (2026-12-19), measured on Rawan's own published reels (5 reels, ai.byrawan) — it replaces the 2026-12-16 rule below:
+  * few sounds: her reels have 3-6 sounds in 40-50 s. Ordinary words are silent, small words are silent;
+  * a new element or an important word coming in → one soft short tone (#124, about 1.4 kHz);
+  * an idea turning into another (morph) → a quiet rising airy sweep (#128), well under the voice;
+  * a scene cut → a short rising whoosh (#129); the outro card → quick rising tones (#126);
+  * a chat bubble → #125, a check mark → #127, a button → a real click (#130), typing → real keystrokes (#131),
+    a counter → light ticks (#132);
+  * no paper, pencils or desk foley, no booms or stamps: those moments stay silent;
+  * every old library id is mapped to one of these or to silence in REMAP, so templates that name an old sound
+    follow the new rule too. ?snd=old in a template's address plays the old rule, to compare.
+  The new files are CC0 (sounds/cc0/, sources in sounds.json).
+
+The 2026-12-16 rule (kept for reference):
+
 Rawan's rule (2026-12-16):
   * a sound plays only if it says what the element is doing at that moment. Typed text → typing,
     never a tick or a zoom. A button pressed → a button press, never a whoosh or a zoom.
@@ -26,28 +40,30 @@ here = pathlib.Path(__file__).resolve().parent
 pkg = here.parent
 lib = {s['id']: s for s in json.loads((pkg / 'sounds.json').read_text(encoding='utf-8'))['sounds']}
 
-WORD = None   # an ordinary word coming in: silent, no library sound says "a word came in"
-CUT = 105     # ووش-ناعم-فرو-قصير: a short soft whoosh on a scene cut
-KEY_DEFAULT = 1  # كبسة-زر-أساسية: an important word whose motion is not in the table
-KEY = {        # an important word: its sound follows how it moves
-    'type-in': 9, 'ui-prompt': 9, 'ui-typing': 9,            # typed
-    'drop-in': 21, 'letters-fall': 21,                        # falls from above and lands
-    'push-in-right': 22, 'push-in-left': 23,                  # pushed in from a side
-    'rise-in': 31, 'letters-rise': 31,                        # comes up from below
-    'pop-in': 27, 'zoom-in-from-dot': 27, 'keyword-grow': 27, 'zoom-punch': 27,  # grows / zoom in
-    'shrink-away': 28,                                        # shrinks / zoom out
-    'stamp-in': 37,                                           # stamped
-    'slam': 1, 'press-land': 1,                               # lands hard
-    'conclusion-press': 7, 'outro-lock': 8, 'morph-word': 123,
-    'count-up': 122, 'bar-grow': 122,                         # a number counting
-    'strike': 67, 'underline': 67, 'circle': 67, 'marker': 68,
-    'page-turn': 52,                                          # a newspaper page
-    'touch-tap': 1, 'button': 1,                              # a finger presses a button
+WORD = None   # an ordinary word coming in: silent
+CUT = 129     # ووش-قطع-مشهد: a short rising whoosh on a scene cut
+KEY_DEFAULT = 124  # نغمة-عنصر-جديد: an important word or a new element
+KEY = {        # rule v2: what an important moment sounds like, by its motion
+    'type-in': 131, 'ui-prompt': 131, 'ui-typing': 131,       # typed: real keystrokes
+    'morph-word': 128,                                        # an idea turns into another: quiet sweep
+    'outro-lock': 126, 'conclusion-press': 126,               # the outro / the conclusion
+    'count-up': 132, 'bar-grow': 132,                         # a number counting
+    'touch-tap': 130, 'button': 130,                          # a finger presses a button
 }
-HOLD = {9, 49, 67, 68, 122}   # only typing lasts as long as its motion; every other sound is a short touch (Rawan: the rest was far too much)
+# every old sound id → the new sound that does its job, or 0 = silent (foley, booms, stamps, small-word ticks)
+REMAP = {**{i: 0 for i in range(1, 124)},
+         1: 130, 7: 130, 11: 130, 19: 130, 39: 130,          # presses and clicks → a real click
+         8: 126, 12: 126, 20: 126, 97: 126,                   # outro / success patterns → rising tones
+         9: 131, 49: 131,                                      # typing → real keystrokes
+         27: 124, 89: 124, 90: 124, 37: 124, 101: 124, 29: 124, 14: 124,   # something important appears / lands
+         88: 129, 96: 129, 103: 129, 105: 129, 106: 129, 109: 129, 118: 129, 121: 129, 95: 129,   # whooshes → one whoosh
+         123: 128, 6: 128, 99: 128,                          # morph / rising transitions → the sweep
+         122: 132, 10: 132}                                   # counting
+HOLD = {9, 49, 67, 68, 122, 131, 132}   # only typing lasts as long as its motion; every other sound is a short touch (Rawan: the rest was far too much)
 LEVEL = {'word': -40, 'key': -34, 'cut': -42}   # loudness each kind aims for (RMS dB), so a word stays quiet
 TAIL = {'word': .1, 'key': .14, 'cut': .16}     # how long a sound rings after its peak before it fades
-FULL = {7, 8, 12, 18, 20}   # a short pattern (two presses, ticks into a press): played whole, at most 0.8 s
+FULL = {7, 8, 12, 18, 20, 124, 125, 126, 127, 128, 129}
+WHOLE = {124, 125, 126, 127, 128, 129}   # rule v2 tones and sweeps: start at their real onset (no cut build-up), the peak lands on the frame   # a short pattern (two presses, ticks into a press): played whole, at most 0.8 s
 CLICKS = {1, 7, 8}   # the button clicks Rawan liked keep their fuller level
 LEAD = .1   # a long sound (a drag, a slide, a pen) is cut to its last tenth of a second before the peak
 
@@ -79,8 +95,9 @@ out = {}
 for i in sorted(lib):
     if not path(lib[i]['file']).exists():
         continue
-    kind = 'cut' if 'ووش' in lib[i]['name'] or i == CUT else 'key'
-    onset, peak, rms, dur, pdb, attack, end = measure(i, i in HOLD)
+    kind = 'cut' if 'ووش' in lib[i]['name'] or i in (CUT, 105) else 'key'
+    onset, peak, rms, dur, pdb, attack, end = measure(i, i in HOLD or i in WHOLE)
+    if i in (124, 125, 126, 127): peak = onset   # a tone starts on the frame, not its loudest note
     f = lib[i]['file']
     out[i] = {'name': lib[i]['name'], 'src': f if f.startswith('sounds-claude/') else 'sounds/' + f,
               'onset': onset, 'peak': peak, 'tail': TAIL[kind], 'hold': i in HOLD,
@@ -88,10 +105,10 @@ for i in sorted(lib):
               # measured: loudness of the part that plays (RMS dB), its loudest point (peak dB), how fast it hits (attack ms), file length
               'end': end, 'rms': round(float(rms), 1), 'pdb': round(float(pdb), 1), 'attack': int(attack), 'dur': round(dur, 2), 'kind': kind}
 
-rules = {'word': WORD, 'cut': CUT, 'keyDefault': KEY_DEFAULT, 'key': KEY, 'lib': out}
+rules = {'v': 2, 'word': WORD, 'cut': CUT, 'keyDefault': KEY_DEFAULT, 'key': KEY, 'remap': REMAP, 'lib': out}
 js = ('/* generated by build-sound-map.py — do not edit by hand. The rule is written at the top of that file. */\n'
       'window.SOUND_RULES = ' + json.dumps(rules, ensure_ascii=False) + ';\n')
 (here / 'sound-map.js').write_text(js, encoding='utf-8')
 print(f'{len(out)} sounds: word #{WORD}, cut #{CUT}, {len(KEY)} motions with their own sound')
-for i in [9, 67, 122, 89, 72, 69, 4, 95]:
+for i in [124, 125, 126, 127, 128, 129, 130, 131, 132]:
     s = out[i]; print(i, s['name'], s['onset'], s['peak'], s['end'], s['rms'], s['dur'])

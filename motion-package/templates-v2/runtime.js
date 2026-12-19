@@ -115,7 +115,34 @@
   const WEIGHT = { small: [4, 'soft'], mid: [null, 'mid'], big: [101, 'strong'], box: [37, 'max'] };
   const TARGET = { soft: -44, mid: -33, strong: -24, max: -18 };
   const gainOf = (s, st) => Math.min(1, Math.max(.02, Math.pow(10, (TARGET[st] - s.rms) / 20)));
+  /* ── rule v2 (2026-12-19), measured on Rawan's own reels: few, soft sounds, well under the voice.
+     Ordinary and small words are silent; an important word or a new element gets one soft tone (#124);
+     an idea turning into another a quiet sweep (#128); a cut a short whoosh (#129); the outro rising tones (#126).
+     Old ids named by templates are mapped through SOUND_RULES.remap (0 = silent). ?snd=old plays the old rule. */
+  const V2 = () => R().v === 2 && q.get('snd') !== 'old';
+  const LEVEL2 = { 124: -27, 125: -28, 126: -26, 127: -28, 128: -36, 129: -29, 130: -30, 131: -34, 132: -36 };
+  const gain2 = (s, id, st) => Math.min(1, Math.max(.02, Math.pow(10, ((LEVEL2[id] ?? -30) + (st === 'max' ? 2 : 0) - s.rms) / 20)));
+  const SILENT2 = new Set(['character', 'icon-save', 'icon-image', 'arrow-down', 'ui-phone', 'page-turn', 'underline', 'strike', 'marker', 'circle', 'sketch-box']);
+  const ELEMENT2 = { 'outro-lock': [{ t: .4, sound: 126 }], 'conclusion-press': [{ t: .2, sound: 126 }] };
+  function remap2(id, motion) {
+    if (id == null) return 0;
+    if (motion === 'ui-chat' && id === 89) return 125;
+    const m = (R().remap || {})[id];
+    return m === undefined ? id : m;
+  }
   function eventsOf(c) {
+    if (!V2()) return eventsOld(c);
+    if (c.role === 'quiet' || SILENT2.has(c.motion)) return [];
+    const land = c.impact - c.start;
+    if (c.weight) return c.weight === 'big' || c.weight === 'box' ? [{ t: land, sound: remap2(c.sound, c.motion) || 124, strength: c.weight === 'box' ? 'max' : 'strong', why: 'كلمة مهمة: نغمة وحدة' }] : [];
+    if (ELEMENT2[c.motion] && !c.sounds && c.sound == null) return ELEMENT2[c.motion];
+    let ev = eventsOld(c);
+    const textWord = !c.sounds && c.sound == null && (c.role || 'word') === 'word' && !/^(ui-|touch-|mark-|outro|count|bar-|morph)/.test(c.motion || '');
+    if (textWord) return [];
+    if (c.role === 'key' && !c.sounds && c.sound == null) ev = [{ t: (ev[0] || {}).t ?? land, sound: (R().key || {})[c.motion] || 124 }];
+    return ev.map(e => ({ ...e, sound: remap2(e.sound, c.motion) })).filter(e => e.sound);
+  }
+  function eventsOld(c) {
     if (c.role === 'quiet') return [];
     let ev = c.sounds || (MOMENTS[c.motion] || []).map(([t, sound, strength, len, fit]) => ({ t, sound, strength, len, fit }));
     if (c.sound != null && !c.sounds) ev = ev.length ? ev.map((e, i) => i ? e : { ...e, sound: c.sound }) : [{ t: c.impact - c.start, sound: c.sound }];
@@ -156,9 +183,22 @@
       } else if (e.body) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = Math.min(.6, Math.max(.2, s.end - s.onset)); }
       else if (s.full) { at = Math.max(c.start, hit - (s.peak - s.onset)); len = s.full; }
       else { at = Math.max(c.start, hit - (s.peak - s.onset)); len = (s.peak - s.onset) + s.tail; }
-      out.push({ at, len, off, rate, loop, end: s.end, id: e.sound, vol: gainOf(s, st), st, label: c.label, motion: c.motion, why: e.why || c.why || '' });
+      out.push({ at, len, off, rate, loop, end: s.end, id: e.sound, vol: V2() ? gain2(s, e.sound, st) : gainOf(s, st), st, label: c.label, motion: c.motion, role: c.role, why: e.why || c.why || '' });
     }));
     plan = out.sort((a, b) => a.at - b.at).filter((o, i, A) => !A.some((p, j) => j < i && p.id === o.id && Math.abs(p.at - o.at) < .05));
+    /* rule v2: room between sounds, like her reels (one sound every 8-12 s there; a template moves more, so about every 4 s).
+       The sweep, the outro, typing and counting always play. A whoosh needs 6 s since the last whoosh and 1 s from any sound;
+       any other sound needs 4 s since the last sound. */
+    if (V2()) {
+      const always = o => o.id === 128 || o.id === 126 || o.loop || o.id === 131 || o.id === 132;
+      let lastAt = -1e9, lastCut = -1e9;
+      plan = plan.filter(o => {
+        if (always(o)) { if (!o.loop && o.id !== 131 && o.id !== 132) lastAt = o.at; return true; }
+        if (o.id === 129) { if (o.at - lastCut < 6 || o.at - lastAt < 1) return false; lastCut = lastAt = o.at; return true; }
+        if (o.at - lastAt < 4) return false;
+        lastAt = o.at; return true;
+      });
+    }
     plan.forEach(o => { if (!(o.id in bufs)) bufs[o.id] = null; });
   }
   async function load() {
@@ -192,7 +232,7 @@
     const L = R().lib, st = { soft: 'خفيفة', mid: 'متوسطة', strong: 'قوية', max: 'أقوى شي' };
     const rows = plan.map(o => { const s = L[o.id]; return `<tr><td>${o.at.toFixed(2)}<br><small>${o.len.toFixed(2)} ث</small></td><td><b>${o.label || o.motion}</b><br><small>${o.motion} · ${st[o.st]}${o.loop ? ' · بيتكرر' : ''}${o.rate !== 1 ? ' · ممطوط' : ''}</small></td><td>#${o.id} ${s.name}<br><small>${o.why ? o.why + '<br>' : ''}${s.rms} dB · قمة ${s.pdb} dB · ضربة ${s.attack} ms · ${s.dur} ث</small></td></tr>`; }).join('');
     const quiet = cues.filter(c => !eventsOf(c).length).map(c => c.label || c.motion).join('، ');
-    return `<b>ورقة الأصوات</b><br><small>كل كلمة وكل عنصر بيظهر إلو صوت بيعبّر عن طريقة ظهوره، بقوة حركته وطولها. الجدول بـruntime.js (MOMENTS) والقياسات من build-sound-map.py.</small><table><tr><th>ثانية</th><th>شو عم يصير</th><th>الصوت</th></tr>${rows}</table>${quiet ? '<small>بلا صوت: ' + quiet + '</small>' : ''}`;
+    return `<b>ورقة الأصوات</b><br><small>${V2() ? 'القاعدة الجديدة: أصوات قليلة وناعمة متل ريلز روان. الكلمات العادية ساكتة، الكلمة المهمة نغمة وحدة، التحويل سويب، القطع ووش. ?snd=old بيشغّل القديمة.' : 'كل كلمة وكل عنصر بيظهر إلو صوت بيعبّر عن طريقة ظهوره، بقوة حركته وطولها.'} الجدول بـruntime.js (MOMENTS) والقياسات من build-sound-map.py.</small><table><tr><th>ثانية</th><th>شو عم يصير</th><th>الصوت</th></tr>${rows}</table>${quiet ? '<small>بلا صوت: ' + quiet + '</small>' : ''}`;
   }
 
   function boot(build) {

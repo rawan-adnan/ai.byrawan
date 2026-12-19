@@ -164,3 +164,19 @@
 | 119 | ووش-مرور-ويب | إعلاني-منتج | إعلاني | مرور سريع حاد/انتقال | أساسي | `sound-audition-8/119-whip-pass-whoosh.mp3` | https://freesound.org/people/FairhavenCollection/sounds/372899/ |
 | 120 | ووش-مرور-فولي | إعلاني-منتج | إعلاني | مرور منتج طبيعي | أساسي | `sound-audition-8/120-foley-pass-whoosh.mp3` | https://freesound.org/people/falcospizaetus/sounds/489997/ |
 | 121 | ووش-مرور-جيت | إعلاني-منتج | إعلاني | مرور سريع هوائي قوي | أساسي | `sound-audition-8/121-jet-pass-whoosh.mp3` | https://freesound.org/people/florianreichelt/sounds/683101/ |
+
+## أصوات CC0 للقاعدة الجديدة (19 كانون الأول 2026)
+
+كلها CC0 1.0. القاعدة بأول `قواعد-صوت-الحركة-rawanalyze.md`، والتفاصيل بـ`sounds/cc0/README.md`.
+
+| # | الاسم | العائلة | لشو | الملف | المصدر |
+|---|---|---|---|---|---|
+| 124 | نغمة-عنصر-جديد | tone | عنصر أو كلمة مهمة بتطلع: نغمة ناعمة قصيرة (حوالي 1.4 kHz) | `cc0/124-element-tone.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — confirm-ui-chime |
+| 125 | نغمة-فقاعة | tone | فقاعة شات أو إشعار بيطلع | `cc0/125-bubble-tone.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — chime-notification |
+| 126 | نغمة-خاتمة-صاعدة | tone | بطاقة الخاتمة أو نجاح: نغمات صاعدة سريعة | `cc0/126-outro-rise.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — affirmative-decision-chime |
+| 127 | نغمة-صح | tone | علامة صح بتنرسم | `cc0/127-check-tone.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — confirmation-1 (Kenney Interface Sounds, CC0) |
+| 128 | سويب-تحويل-فكرة | sweep | فكرة بتتحول لفكرة: سويب هوائي صاعد، أوطى بكتير من الصوت | `cc0/128-idea-sweep.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — reversing-noise-sweep |
+| 129 | ووش-قطع-مشهد | whoosh | قطع أو انتقال مشهد: ووش صاعد قصير | `cc0/129-cut-whoosh.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — reverse-whoosh |
+| 130 | كبسة-زر-حقيقية | press | زر بينكبس | `cc0/130-button-click.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — switch-1 (Kenney UI Audio, CC0) |
+| 131 | كتابة-كيبورد-حقيقي | typing | نص بينكتب: كبسات كيبورد حقيقية بإيقاع إنسان | `cc0/131-typing.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — computer-keyboard-click + soft-keyboard-click + clicky-keyboard-click + spacebar-keystroke, مركبين |
+| 132 | تكات-عداد | count | رقم بيعد أو شريط بيتعبى: تكات خفيفة بتسرع | `cc0/132-counter-ticks.mp3` | SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — tick-1 (Kenney, CC0)، متكرر |

@@ -1,6 +1,6 @@
 {
  "library": "مكتبة أصوات rawanalyze — باكج الموشن",
- "count": 123,
+ "count": 132,
  "gaps": [],
  "sounds": [
   {
@@ -2542,6 +2542,200 @@
    "file": "sounds-claude/morph-word.wav",
    "approved_by": "روان",
    "approved_on": "2026-12-15"
+  },
+  {
+   "id": 124,
+   "name": "نغمة-عنصر-جديد",
+   "family": "tone",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "عنصر أو كلمة مهمة بتطلع: نغمة ناعمة قصيرة (حوالي 1.4 kHz)",
+   "expresses": [
+    "نغمة",
+    "عنصر جديد",
+    "كلمة مهمة",
+    "لابل",
+    "كارد"
+   ],
+   "movements": [
+    "pop-in",
+    "keyword-grow",
+    "zoom-in-from-dot",
+    "stamp-in",
+    "slam",
+    "press-land",
+    "ui-card",
+    "mark-steps"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — confirm-ui-chime",
+   "licence": "CC0 1.0",
+   "file": "cc0/124-element-tone.mp3"
+  },
+  {
+   "id": 125,
+   "name": "نغمة-فقاعة",
+   "family": "tone",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "فقاعة شات أو إشعار بيطلع",
+   "expresses": [
+    "فقاعة",
+    "شات",
+    "إشعار",
+    "رسالة"
+   ],
+   "movements": [
+    "ui-chat"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — chime-notification",
+   "licence": "CC0 1.0",
+   "file": "cc0/125-bubble-tone.mp3"
+  },
+  {
+   "id": 126,
+   "name": "نغمة-خاتمة-صاعدة",
+   "family": "tone",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "بطاقة الخاتمة أو نجاح: نغمات صاعدة سريعة",
+   "expresses": [
+    "خاتمة",
+    "فولو",
+    "نجاح",
+    "صعود"
+   ],
+   "movements": [
+    "outro-lock",
+    "conclusion-press"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — affirmative-decision-chime",
+   "licence": "CC0 1.0",
+   "file": "cc0/126-outro-rise.mp3"
+  },
+  {
+   "id": 127,
+   "name": "نغمة-صح",
+   "family": "tone",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "علامة صح بتنرسم",
+   "expresses": [
+    "صح",
+    "تم",
+    "نجاح"
+   ],
+   "movements": [
+    "check",
+    "tick"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — confirmation-1 (Kenney Interface Sounds, CC0)",
+   "licence": "CC0 1.0",
+   "file": "cc0/127-check-tone.mp3"
+  },
+  {
+   "id": 128,
+   "name": "سويب-تحويل-فكرة",
+   "family": "sweep",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "فكرة بتتحول لفكرة: سويب هوائي صاعد، أوطى بكتير من الصوت",
+   "expresses": [
+    "تحويل",
+    "مورف",
+    "فكرة",
+    "سويب"
+   ],
+   "movements": [
+    "morph-word"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — reversing-noise-sweep",
+   "licence": "CC0 1.0",
+   "file": "cc0/128-idea-sweep.mp3"
+  },
+  {
+   "id": 129,
+   "name": "ووش-قطع-مشهد",
+   "family": "whoosh",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "قطع أو انتقال مشهد: ووش صاعد قصير",
+   "expresses": [
+    "انتقال",
+    "قطع",
+    "ووش",
+    "مشهد"
+   ],
+   "movements": [
+    "cut"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — reverse-whoosh",
+   "licence": "CC0 1.0",
+   "file": "cc0/129-cut-whoosh.mp3"
+  },
+  {
+   "id": 130,
+   "name": "كبسة-زر-حقيقية",
+   "family": "press",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "زر بينكبس",
+   "expresses": [
+    "زر",
+    "كبسة",
+    "كليك"
+   ],
+   "movements": [
+    "touch-tap",
+    "button",
+    "ui-prompt"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — switch-1 (Kenney UI Audio, CC0)",
+   "licence": "CC0 1.0",
+   "file": "cc0/130-button-click.mp3"
+  },
+  {
+   "id": 131,
+   "name": "كتابة-كيبورد-حقيقي",
+   "family": "typing",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "نص بينكتب: كبسات كيبورد حقيقية بإيقاع إنسان",
+   "expresses": [
+    "كتابة",
+    "كيبورد",
+    "typing"
+   ],
+   "movements": [
+    "type-in",
+    "ui-prompt",
+    "ui-typing",
+    "ui-chat"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — computer-keyboard-click + soft-keyboard-click + clicky-keyboard-click + spacebar-keystroke, مركبين",
+   "licence": "CC0 1.0",
+   "file": "cc0/131-typing.mp3"
+  },
+  {
+   "id": 132,
+   "name": "تكات-عداد",
+   "family": "count",
+   "group": "مجموعة 9: أصوات CC0 على قياس ريلز روان (القاعدة الجديدة)",
+   "grade": "أساسي",
+   "use": "رقم بيعد أو شريط بيتعبى: تكات خفيفة بتسرع",
+   "expresses": [
+    "عداد",
+    "شريط",
+    "تقدم",
+    "تكات"
+   ],
+   "movements": [
+    "count-up",
+    "bar-grow",
+    "ui-progress"
+   ],
+   "source": "SoundKit by Soundza (github.com/soundza/soundkit, registry/soundza/sounds) — tick-1 (Kenney, CC0)، متكرر",
+   "licence": "CC0 1.0",
+   "file": "cc0/132-counter-ticks.mp3"
   }
  ]
 }
